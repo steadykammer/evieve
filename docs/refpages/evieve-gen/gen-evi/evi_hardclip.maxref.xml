@@ -65,5 +65,6 @@
         <seealso name='evi_squeeze' display='evi_squeeze' type='genrefpage' />
         <seealso name='evi_clipper' display='evi_clipper' type='genrefpage' />
         <seealso name='evi_valve' display='evi_valve' type='genrefpage' />
+        <seealso name='evi_transient' display='evi_transient' type='genrefpage' />
     </seealsolist>
 </c74object>

@@ -1017,6 +1017,2360 @@
             "type": "FunctionDeclaration",
             "id": {
                 "type": "Identifier",
+                "name": "detector",
+                "raw": "detector"
+            },
+            "params": [
+                {
+                    "type": "Identifier",
+                    "name": "xL",
+                    "raw": "xL"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "xR",
+                    "raw": "xR"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "pwr",
+                    "raw": "pwr"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "mul",
+                    "raw": "mul"
+                }
+            ],
+            "defaults": [
+                null,
+                null,
+                {
+                    "type": "Literal",
+                    "value": 0.1717,
+                    "raw": "0.1717",
+                    "gen_kind": "float"
+                },
+                {
+                    "type": "Literal",
+                    "value": 0.51814,
+                    "raw": "0.51814",
+                    "gen_kind": "float"
+                }
+            ],
+            "decls": [],
+            "body": {
+                "type": "BlockStatement",
+                "body": [
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "maxAbs",
+                                "raw": "maxAbs"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Identifier",
+                                        "name": "xL",
+                                        "raw": "xL"
+                                    },
+                                    {
+                                        "type": "Identifier",
+                                        "name": "xR",
+                                        "raw": "xR"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "getMax",
+                                    "raw": "getMax"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ReturnStatement",
+                        "argument": {
+                            "type": "BinaryExpression",
+                            "operator": "*",
+                            "left": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Identifier",
+                                        "name": "maxAbs",
+                                        "raw": "maxAbs"
+                                    },
+                                    {
+                                        "type": "Identifier",
+                                        "name": "pwr",
+                                        "raw": "pwr"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "fastpow",
+                                    "raw": "fastpow"
+                                }
+                            },
+                            "right": {
+                                "type": "Identifier",
+                                "name": "mul",
+                                "raw": "mul"
+                            }
+                        },
+                        "isjump": true
+                    }
+                ]
+            },
+            "generator": false,
+            "expression": false
+        },
+        {
+            "type": "FunctionDeclaration",
+            "id": {
+                "type": "Identifier",
+                "name": "attackFilter",
+                "raw": "attackFilter"
+            },
+            "params": [
+                {
+                    "type": "Identifier",
+                    "name": "s",
+                    "raw": "s"
+                }
+            ],
+            "defaults": [
+                null
+            ],
+            "decls": [
+                [
+                    {
+                        "type": "VariableDeclaration",
+                        "kind": "let",
+                        "declarations": [
+                            {
+                                "type": "VariableDeclarator",
+                                "id": {
+                                    "type": "Identifier",
+                                    "name": "tsadummy",
+                                    "raw": "tsadummy"
+                                },
+                                "init": {
+                                    "type": "NewExpression",
+                                    "callee": {
+                                        "type": "Identifier",
+                                        "name": "History",
+                                        "raw": "History"
+                                    },
+                                    "arguments": [
+                                        {
+                                            "type": "Literal",
+                                            "value": 0,
+                                            "raw": "0",
+                                            "gen_kind": "integer"
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                ]
+            ],
+            "body": {
+                "type": "BlockStatement",
+                "body": [
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "vRise",
+                                "raw": "vRise"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Literal",
+                                        "value": 0.004354,
+                                        "raw": "0.004354",
+                                        "gen_kind": "float"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "mstosamps",
+                                    "raw": "mstosamps"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "vFall",
+                                "raw": "vFall"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Literal",
+                                        "value": 1.768707,
+                                        "raw": "1.768707",
+                                        "gen_kind": "float"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "mstosamps",
+                                    "raw": "mstosamps"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "dec",
+                                "raw": "dec"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Literal",
+                                        "value": 95.7,
+                                        "raw": "95.7",
+                                        "gen_kind": "float"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "mstosamps",
+                                    "raw": "mstosamps"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "env1",
+                                "raw": "env1"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Identifier",
+                                        "name": "s",
+                                        "raw": "s"
+                                    },
+                                    {
+                                        "type": "CallExpression",
+                                        "arguments": [
+                                            {
+                                                "type": "Literal",
+                                                "value": 0.026,
+                                                "raw": "0.026",
+                                                "gen_kind": "float"
+                                            }
+                                        ],
+                                        "callee": {
+                                            "type": "Identifier",
+                                            "name": "mstosamps",
+                                            "raw": "mstosamps"
+                                        }
+                                    },
+                                    {
+                                        "type": "Identifier",
+                                        "name": "dec",
+                                        "raw": "dec"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "slide",
+                                    "raw": "slide"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "env2",
+                                "raw": "env2"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Identifier",
+                                        "name": "s",
+                                        "raw": "s"
+                                    },
+                                    {
+                                        "type": "CallExpression",
+                                        "arguments": [
+                                            {
+                                                "type": "Literal",
+                                                "value": 9.57,
+                                                "raw": "9.57",
+                                                "gen_kind": "float"
+                                            }
+                                        ],
+                                        "callee": {
+                                            "type": "Identifier",
+                                            "name": "mstosamps",
+                                            "raw": "mstosamps"
+                                        }
+                                    },
+                                    {
+                                        "type": "Identifier",
+                                        "name": "dec",
+                                        "raw": "dec"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "slide",
+                                    "raw": "slide"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "diff",
+                                "raw": "diff"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "BinaryExpression",
+                                        "operator": "-",
+                                        "left": {
+                                            "type": "BinaryExpression",
+                                            "operator": "-",
+                                            "left": {
+                                                "type": "Identifier",
+                                                "name": "env1",
+                                                "raw": "env1"
+                                            },
+                                            "right": {
+                                                "type": "Identifier",
+                                                "name": "env2",
+                                                "raw": "env2"
+                                            }
+                                        },
+                                        "right": {
+                                            "type": "Literal",
+                                            "value": 0.0594,
+                                            "raw": "0.0594",
+                                            "gen_kind": "float"
+                                        }
+                                    },
+                                    {
+                                        "type": "Literal",
+                                        "value": 0,
+                                        "raw": "0",
+                                        "gen_kind": "integer"
+                                    },
+                                    {
+                                        "type": "Literal",
+                                        "value": 0.124,
+                                        "raw": "0.124",
+                                        "gen_kind": "float"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "clip",
+                                    "raw": "clip"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ReturnStatement",
+                        "argument": {
+                            "type": "CallExpression",
+                            "arguments": [
+                                {
+                                    "type": "Identifier",
+                                    "name": "diff",
+                                    "raw": "diff"
+                                },
+                                {
+                                    "type": "AssignmentExpression",
+                                    "operator": "=",
+                                    "left": {
+                                        "type": "Identifier",
+                                        "name": "rise",
+                                        "raw": "rise"
+                                    },
+                                    "right": {
+                                        "type": "Identifier",
+                                        "name": "vRise",
+                                        "raw": "vRise"
+                                    },
+                                    "gen_kind": "attribute"
+                                },
+                                {
+                                    "type": "AssignmentExpression",
+                                    "operator": "=",
+                                    "left": {
+                                        "type": "Identifier",
+                                        "name": "fall",
+                                        "raw": "fall"
+                                    },
+                                    "right": {
+                                        "type": "Identifier",
+                                        "name": "vFall",
+                                        "raw": "vFall"
+                                    },
+                                    "gen_kind": "attribute"
+                                }
+                            ],
+                            "callee": {
+                                "type": "Identifier",
+                                "name": "vactrolBuchla",
+                                "raw": "vactrolBuchla"
+                            }
+                        },
+                        "isjump": true
+                    }
+                ]
+            },
+            "generator": false,
+            "expression": false
+        },
+        {
+            "type": "FunctionDeclaration",
+            "id": {
+                "type": "Identifier",
+                "name": "attackFilterEnv",
+                "raw": "attackFilterEnv"
+            },
+            "params": [
+                {
+                    "type": "Identifier",
+                    "name": "s",
+                    "raw": "s"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "aA1",
+                    "raw": "aA1"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "aA2",
+                    "raw": "aA2"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "aD",
+                    "raw": "aD"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "aMul",
+                    "raw": "aMul"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "aMin",
+                    "raw": "aMin"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "aClip",
+                    "raw": "aClip"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "aDc",
+                    "raw": "aDc"
+                }
+            ],
+            "defaults": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+            ],
+            "decls": [
+                [
+                    {
+                        "type": "VariableDeclaration",
+                        "kind": "let",
+                        "declarations": [
+                            {
+                                "type": "VariableDeclarator",
+                                "id": {
+                                    "type": "Identifier",
+                                    "name": "tsaedummy",
+                                    "raw": "tsaedummy"
+                                },
+                                "init": {
+                                    "type": "NewExpression",
+                                    "callee": {
+                                        "type": "Identifier",
+                                        "name": "History",
+                                        "raw": "History"
+                                    },
+                                    "arguments": [
+                                        {
+                                            "type": "Literal",
+                                            "value": 0,
+                                            "raw": "0",
+                                            "gen_kind": "integer"
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                ]
+            ],
+            "body": {
+                "type": "BlockStatement",
+                "body": [
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "vRise",
+                                "raw": "vRise"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Literal",
+                                        "value": 0.004354,
+                                        "raw": "0.004354",
+                                        "gen_kind": "float"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "mstosamps",
+                                    "raw": "mstosamps"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "vFall",
+                                "raw": "vFall"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Literal",
+                                        "value": 1.768707,
+                                        "raw": "1.768707",
+                                        "gen_kind": "float"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "mstosamps",
+                                    "raw": "mstosamps"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "dec",
+                                "raw": "dec"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Identifier",
+                                        "name": "aD",
+                                        "raw": "aD"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "mstosamps",
+                                    "raw": "mstosamps"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "env1",
+                                "raw": "env1"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Identifier",
+                                        "name": "s",
+                                        "raw": "s"
+                                    },
+                                    {
+                                        "type": "CallExpression",
+                                        "arguments": [
+                                            {
+                                                "type": "Identifier",
+                                                "name": "aA1",
+                                                "raw": "aA1"
+                                            }
+                                        ],
+                                        "callee": {
+                                            "type": "Identifier",
+                                            "name": "mstosamps",
+                                            "raw": "mstosamps"
+                                        }
+                                    },
+                                    {
+                                        "type": "Identifier",
+                                        "name": "dec",
+                                        "raw": "dec"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "slide",
+                                    "raw": "slide"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "env2",
+                                "raw": "env2"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Identifier",
+                                        "name": "s",
+                                        "raw": "s"
+                                    },
+                                    {
+                                        "type": "CallExpression",
+                                        "arguments": [
+                                            {
+                                                "type": "Identifier",
+                                                "name": "aA2",
+                                                "raw": "aA2"
+                                            }
+                                        ],
+                                        "callee": {
+                                            "type": "Identifier",
+                                            "name": "mstosamps",
+                                            "raw": "mstosamps"
+                                        }
+                                    },
+                                    {
+                                        "type": "Identifier",
+                                        "name": "dec",
+                                        "raw": "dec"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "slide",
+                                    "raw": "slide"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "diff",
+                                "raw": "diff"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "BinaryExpression",
+                                        "operator": "-",
+                                        "left": {
+                                            "type": "BinaryExpression",
+                                            "operator": "*",
+                                            "left": {
+                                                "type": "BinaryExpression",
+                                                "operator": "-",
+                                                "left": {
+                                                    "type": "Identifier",
+                                                    "name": "env1",
+                                                    "raw": "env1"
+                                                },
+                                                "right": {
+                                                    "type": "Identifier",
+                                                    "name": "env2",
+                                                    "raw": "env2"
+                                                }
+                                            },
+                                            "right": {
+                                                "type": "Identifier",
+                                                "name": "aMul",
+                                                "raw": "aMul"
+                                            }
+                                        },
+                                        "right": {
+                                            "type": "Identifier",
+                                            "name": "aMin",
+                                            "raw": "aMin"
+                                        }
+                                    },
+                                    {
+                                        "type": "Literal",
+                                        "value": 0,
+                                        "raw": "0",
+                                        "gen_kind": "integer"
+                                    },
+                                    {
+                                        "type": "Identifier",
+                                        "name": "aClip",
+                                        "raw": "aClip"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "clip",
+                                    "raw": "clip"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "dcdiff",
+                                "raw": "dcdiff"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Identifier",
+                                        "name": "diff",
+                                        "raw": "diff"
+                                    },
+                                    {
+                                        "type": "Identifier",
+                                        "name": "aDc",
+                                        "raw": "aDc"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "varDcblock",
+                                    "raw": "varDcblock"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ReturnStatement",
+                        "argument": {
+                            "type": "CallExpression",
+                            "arguments": [
+                                {
+                                    "type": "Identifier",
+                                    "name": "dcdiff",
+                                    "raw": "dcdiff"
+                                },
+                                {
+                                    "type": "AssignmentExpression",
+                                    "operator": "=",
+                                    "left": {
+                                        "type": "Identifier",
+                                        "name": "rise",
+                                        "raw": "rise"
+                                    },
+                                    "right": {
+                                        "type": "Identifier",
+                                        "name": "vRise",
+                                        "raw": "vRise"
+                                    },
+                                    "gen_kind": "attribute"
+                                },
+                                {
+                                    "type": "AssignmentExpression",
+                                    "operator": "=",
+                                    "left": {
+                                        "type": "Identifier",
+                                        "name": "fall",
+                                        "raw": "fall"
+                                    },
+                                    "right": {
+                                        "type": "Identifier",
+                                        "name": "vFall",
+                                        "raw": "vFall"
+                                    },
+                                    "gen_kind": "attribute"
+                                }
+                            ],
+                            "callee": {
+                                "type": "Identifier",
+                                "name": "vactrolBuchla",
+                                "raw": "vactrolBuchla"
+                            }
+                        },
+                        "isjump": true
+                    }
+                ]
+            },
+            "generator": false,
+            "expression": false
+        },
+        {
+            "type": "FunctionDeclaration",
+            "id": {
+                "type": "Identifier",
+                "name": "sustainFilter",
+                "raw": "sustainFilter"
+            },
+            "params": [
+                {
+                    "type": "Identifier",
+                    "name": "s",
+                    "raw": "s"
+                }
+            ],
+            "defaults": [
+                null
+            ],
+            "decls": [
+                [
+                    {
+                        "type": "VariableDeclaration",
+                        "kind": "let",
+                        "declarations": [
+                            {
+                                "type": "VariableDeclarator",
+                                "id": {
+                                    "type": "Identifier",
+                                    "name": "tssdummy",
+                                    "raw": "tssdummy"
+                                },
+                                "init": {
+                                    "type": "NewExpression",
+                                    "callee": {
+                                        "type": "Identifier",
+                                        "name": "History",
+                                        "raw": "History"
+                                    },
+                                    "arguments": [
+                                        {
+                                            "type": "Literal",
+                                            "value": 0,
+                                            "raw": "0",
+                                            "gen_kind": "integer"
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                ]
+            ],
+            "body": {
+                "type": "BlockStatement",
+                "body": [
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "vRise",
+                                "raw": "vRise"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Literal",
+                                        "value": 0.002735,
+                                        "raw": "0.002735",
+                                        "gen_kind": "float"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "mstosamps",
+                                    "raw": "mstosamps"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "vFall",
+                                "raw": "vFall"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Literal",
+                                        "value": 1837.505,
+                                        "raw": "1837.505",
+                                        "gen_kind": "float"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "mstosamps",
+                                    "raw": "mstosamps"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "env1",
+                                "raw": "env1"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Identifier",
+                                        "name": "s",
+                                        "raw": "s"
+                                    },
+                                    {
+                                        "type": "AssignmentExpression",
+                                        "operator": "=",
+                                        "left": {
+                                            "type": "Identifier",
+                                            "name": "rise",
+                                            "raw": "rise"
+                                        },
+                                        "right": {
+                                            "type": "Identifier",
+                                            "name": "vRise",
+                                            "raw": "vRise"
+                                        },
+                                        "gen_kind": "attribute"
+                                    },
+                                    {
+                                        "type": "AssignmentExpression",
+                                        "operator": "=",
+                                        "left": {
+                                            "type": "Identifier",
+                                            "name": "fall",
+                                            "raw": "fall"
+                                        },
+                                        "right": {
+                                            "type": "Identifier",
+                                            "name": "vFall",
+                                            "raw": "vFall"
+                                        },
+                                        "gen_kind": "attribute"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "vactrolBuchla",
+                                    "raw": "vactrolBuchla"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "env2",
+                                "raw": "env2"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Identifier",
+                                        "name": "s",
+                                        "raw": "s"
+                                    },
+                                    {
+                                        "type": "CallExpression",
+                                        "arguments": [
+                                            {
+                                                "type": "Literal",
+                                                "value": 0.62,
+                                                "raw": "0.62",
+                                                "gen_kind": "float"
+                                            }
+                                        ],
+                                        "callee": {
+                                            "type": "Identifier",
+                                            "name": "mstosamps",
+                                            "raw": "mstosamps"
+                                        }
+                                    },
+                                    {
+                                        "type": "CallExpression",
+                                        "arguments": [
+                                            {
+                                                "type": "Literal",
+                                                "value": 88.02,
+                                                "raw": "88.02",
+                                                "gen_kind": "float"
+                                            }
+                                        ],
+                                        "callee": {
+                                            "type": "Identifier",
+                                            "name": "mstosamps",
+                                            "raw": "mstosamps"
+                                        }
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "slide",
+                                    "raw": "slide"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ReturnStatement",
+                        "argument": {
+                            "type": "CallExpression",
+                            "arguments": [
+                                {
+                                    "type": "BinaryExpression",
+                                    "operator": "*",
+                                    "left": {
+                                        "type": "BinaryExpression",
+                                        "operator": "-",
+                                        "left": {
+                                            "type": "BinaryExpression",
+                                            "operator": "-",
+                                            "left": {
+                                                "type": "Identifier",
+                                                "name": "env1",
+                                                "raw": "env1"
+                                            },
+                                            "right": {
+                                                "type": "Identifier",
+                                                "name": "env2",
+                                                "raw": "env2"
+                                            }
+                                        },
+                                        "right": {
+                                            "type": "Literal",
+                                            "value": 0.001612,
+                                            "raw": "0.001612",
+                                            "gen_kind": "float"
+                                        }
+                                    },
+                                    "right": {
+                                        "type": "Literal",
+                                        "value": 1.182,
+                                        "raw": "1.182",
+                                        "gen_kind": "float"
+                                    }
+                                },
+                                {
+                                    "type": "Literal",
+                                    "value": 0,
+                                    "raw": "0",
+                                    "gen_kind": "integer"
+                                }
+                            ],
+                            "callee": {
+                                "type": "Identifier",
+                                "name": "maximum",
+                                "raw": "maximum"
+                            }
+                        },
+                        "isjump": true
+                    }
+                ]
+            },
+            "generator": false,
+            "expression": false
+        },
+        {
+            "type": "FunctionDeclaration",
+            "id": {
+                "type": "Identifier",
+                "name": "sustainFilterEnv",
+                "raw": "sustainFilterEnv"
+            },
+            "params": [
+                {
+                    "type": "Identifier",
+                    "name": "s",
+                    "raw": "s"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "sD2",
+                    "raw": "sD2"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "sMul",
+                    "raw": "sMul"
+                }
+            ],
+            "defaults": [
+                null,
+                null,
+                null
+            ],
+            "decls": [
+                [
+                    {
+                        "type": "VariableDeclaration",
+                        "kind": "let",
+                        "declarations": [
+                            {
+                                "type": "VariableDeclarator",
+                                "id": {
+                                    "type": "Identifier",
+                                    "name": "tssedummy",
+                                    "raw": "tssedummy"
+                                },
+                                "init": {
+                                    "type": "NewExpression",
+                                    "callee": {
+                                        "type": "Identifier",
+                                        "name": "History",
+                                        "raw": "History"
+                                    },
+                                    "arguments": [
+                                        {
+                                            "type": "Literal",
+                                            "value": 0,
+                                            "raw": "0",
+                                            "gen_kind": "integer"
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                ]
+            ],
+            "body": {
+                "type": "BlockStatement",
+                "body": [
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "vRise",
+                                "raw": "vRise"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Literal",
+                                        "value": 0.002735,
+                                        "raw": "0.002735",
+                                        "gen_kind": "float"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "mstosamps",
+                                    "raw": "mstosamps"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "vFall",
+                                "raw": "vFall"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Literal",
+                                        "value": 1837.505,
+                                        "raw": "1837.505",
+                                        "gen_kind": "float"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "mstosamps",
+                                    "raw": "mstosamps"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "env1",
+                                "raw": "env1"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Identifier",
+                                        "name": "s",
+                                        "raw": "s"
+                                    },
+                                    {
+                                        "type": "AssignmentExpression",
+                                        "operator": "=",
+                                        "left": {
+                                            "type": "Identifier",
+                                            "name": "rise",
+                                            "raw": "rise"
+                                        },
+                                        "right": {
+                                            "type": "Identifier",
+                                            "name": "vRise",
+                                            "raw": "vRise"
+                                        },
+                                        "gen_kind": "attribute"
+                                    },
+                                    {
+                                        "type": "AssignmentExpression",
+                                        "operator": "=",
+                                        "left": {
+                                            "type": "Identifier",
+                                            "name": "fall",
+                                            "raw": "fall"
+                                        },
+                                        "right": {
+                                            "type": "Identifier",
+                                            "name": "vFall",
+                                            "raw": "vFall"
+                                        },
+                                        "gen_kind": "attribute"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "vactrolBuchla",
+                                    "raw": "vactrolBuchla"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "env2",
+                                "raw": "env2"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Identifier",
+                                        "name": "s",
+                                        "raw": "s"
+                                    },
+                                    {
+                                        "type": "CallExpression",
+                                        "arguments": [
+                                            {
+                                                "type": "Literal",
+                                                "value": 0.62,
+                                                "raw": "0.62",
+                                                "gen_kind": "float"
+                                            }
+                                        ],
+                                        "callee": {
+                                            "type": "Identifier",
+                                            "name": "mstosamps",
+                                            "raw": "mstosamps"
+                                        }
+                                    },
+                                    {
+                                        "type": "CallExpression",
+                                        "arguments": [
+                                            {
+                                                "type": "Identifier",
+                                                "name": "sD2",
+                                                "raw": "sD2"
+                                            }
+                                        ],
+                                        "callee": {
+                                            "type": "Identifier",
+                                            "name": "mstosamps",
+                                            "raw": "mstosamps"
+                                        }
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "slide",
+                                    "raw": "slide"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ReturnStatement",
+                        "argument": {
+                            "type": "CallExpression",
+                            "arguments": [
+                                {
+                                    "type": "BinaryExpression",
+                                    "operator": "*",
+                                    "left": {
+                                        "type": "BinaryExpression",
+                                        "operator": "-",
+                                        "left": {
+                                            "type": "BinaryExpression",
+                                            "operator": "-",
+                                            "left": {
+                                                "type": "Identifier",
+                                                "name": "env1",
+                                                "raw": "env1"
+                                            },
+                                            "right": {
+                                                "type": "Identifier",
+                                                "name": "env2",
+                                                "raw": "env2"
+                                            }
+                                        },
+                                        "right": {
+                                            "type": "Literal",
+                                            "value": 0.001612,
+                                            "raw": "0.001612",
+                                            "gen_kind": "float"
+                                        }
+                                    },
+                                    "right": {
+                                        "type": "Identifier",
+                                        "name": "sMul",
+                                        "raw": "sMul"
+                                    }
+                                },
+                                {
+                                    "type": "Literal",
+                                    "value": 0,
+                                    "raw": "0",
+                                    "gen_kind": "integer"
+                                }
+                            ],
+                            "callee": {
+                                "type": "Identifier",
+                                "name": "maximum",
+                                "raw": "maximum"
+                            }
+                        },
+                        "isjump": true
+                    }
+                ]
+            },
+            "generator": false,
+            "expression": false
+        },
+        {
+            "type": "FunctionDeclaration",
+            "id": {
+                "type": "Identifier",
+                "name": "tsBallistics",
+                "raw": "tsBallistics"
+            },
+            "params": [
+                {
+                    "type": "Identifier",
+                    "name": "sLR",
+                    "raw": "sLR"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "attackAmount",
+                    "raw": "attackAmount"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "sustainAmount",
+                    "raw": "sustainAmount"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "link",
+                    "raw": "link"
+                }
+            ],
+            "defaults": [
+                null,
+                null,
+                null,
+                null
+            ],
+            "decls": [
+                [
+                    {
+                        "type": "VariableDeclaration",
+                        "kind": "let",
+                        "declarations": [
+                            {
+                                "type": "VariableDeclarator",
+                                "id": {
+                                    "type": "Identifier",
+                                    "name": "tsbdummy",
+                                    "raw": "tsbdummy"
+                                },
+                                "init": {
+                                    "type": "NewExpression",
+                                    "callee": {
+                                        "type": "Identifier",
+                                        "name": "History",
+                                        "raw": "History"
+                                    },
+                                    "arguments": [
+                                        {
+                                            "type": "Literal",
+                                            "value": 0,
+                                            "raw": "0",
+                                            "gen_kind": "integer"
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                ]
+            ],
+            "body": {
+                "type": "BlockStatement",
+                "body": [
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "aP",
+                                "raw": "aP"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Identifier",
+                                        "name": "sLR",
+                                        "raw": "sLR"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "attackFilter",
+                                    "raw": "attackFilter"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "sP",
+                                "raw": "sP"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Identifier",
+                                        "name": "sLR",
+                                        "raw": "sLR"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "sustainFilter",
+                                    "raw": "sustainFilter"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "attDb",
+                                "raw": "attDb"
+                            },
+                            "right": {
+                                "type": "BinaryExpression",
+                                "operator": "*",
+                                "left": {
+                                    "type": "Identifier",
+                                    "name": "attackAmount",
+                                    "raw": "attackAmount"
+                                },
+                                "right": {
+                                    "type": "Literal",
+                                    "value": 124,
+                                    "raw": "124",
+                                    "gen_kind": "integer"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "attEnvDb",
+                                "raw": "attEnvDb"
+                            },
+                            "right": {
+                                "type": "BinaryExpression",
+                                "operator": "*",
+                                "left": {
+                                    "type": "Identifier",
+                                    "name": "aP",
+                                    "raw": "aP"
+                                },
+                                "right": {
+                                    "type": "Identifier",
+                                    "name": "attDb",
+                                    "raw": "attDb"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "susDb",
+                                "raw": "susDb"
+                            },
+                            "right": {
+                                "type": "BinaryExpression",
+                                "operator": "*",
+                                "left": {
+                                    "type": "Identifier",
+                                    "name": "sustainAmount",
+                                    "raw": "sustainAmount"
+                                },
+                                "right": {
+                                    "type": "Literal",
+                                    "value": 92,
+                                    "raw": "92",
+                                    "gen_kind": "integer"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "susEnvDb",
+                                "raw": "susEnvDb"
+                            },
+                            "right": {
+                                "type": "BinaryExpression",
+                                "operator": "*",
+                                "left": {
+                                    "type": "Identifier",
+                                    "name": "sP",
+                                    "raw": "sP"
+                                },
+                                "right": {
+                                    "type": "Identifier",
+                                    "name": "susDb",
+                                    "raw": "susDb"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "fullEnvDb",
+                                "raw": "fullEnvDb"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "BinaryExpression",
+                                        "operator": "+",
+                                        "left": {
+                                            "type": "Identifier",
+                                            "name": "attEnvDb",
+                                            "raw": "attEnvDb"
+                                        },
+                                        "right": {
+                                            "type": "CallExpression",
+                                            "arguments": [
+                                                {
+                                                    "type": "Identifier",
+                                                    "name": "susEnvDb",
+                                                    "raw": "susEnvDb"
+                                                },
+                                                {
+                                                    "type": "BinaryExpression",
+                                                    "operator": "-",
+                                                    "left": {
+                                                        "type": "Identifier",
+                                                        "name": "susEnvDb",
+                                                        "raw": "susEnvDb"
+                                                    },
+                                                    "right": {
+                                                        "type": "BinaryExpression",
+                                                        "operator": "*",
+                                                        "left": {
+                                                            "type": "Identifier",
+                                                            "name": "aP",
+                                                            "raw": "aP"
+                                                        },
+                                                        "right": {
+                                                            "type": "BinaryExpression",
+                                                            "operator": "*",
+                                                            "left": {
+                                                                "type": "Identifier",
+                                                                "name": "susDb",
+                                                                "raw": "susDb"
+                                                            },
+                                                            "right": {
+                                                                "type": "Literal",
+                                                                "value": 0.33333333,
+                                                                "raw": "0.33333333",
+                                                                "gen_kind": "float"
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "type": "Identifier",
+                                                    "name": "link",
+                                                    "raw": "link"
+                                                }
+                                            ],
+                                            "callee": {
+                                                "type": "Identifier",
+                                                "name": "mix",
+                                                "raw": "mix"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "UnaryExpression",
+                                        "operator": "-",
+                                        "argument": {
+                                            "type": "Literal",
+                                            "value": 126,
+                                            "raw": "126",
+                                            "gen_kind": "integer"
+                                        },
+                                        "prefix": true
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "maximum",
+                                    "raw": "maximum"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "fullEnvLin",
+                                "raw": "fullEnvLin"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Identifier",
+                                        "name": "fullEnvDb",
+                                        "raw": "fullEnvDb"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "dbtoaApprox",
+                                    "raw": "dbtoaApprox"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ReturnStatement",
+                        "argument": {
+                            "type": "ArrayExpression",
+                            "elements": [
+                                {
+                                    "type": "Identifier",
+                                    "name": "fullEnvLin",
+                                    "raw": "fullEnvLin"
+                                },
+                                {
+                                    "type": "Identifier",
+                                    "name": "fullEnvDb",
+                                    "raw": "fullEnvDb"
+                                },
+                                {
+                                    "type": "Identifier",
+                                    "name": "attEnvDb",
+                                    "raw": "attEnvDb"
+                                },
+                                {
+                                    "type": "Identifier",
+                                    "name": "susEnvDb",
+                                    "raw": "susEnvDb"
+                                }
+                            ]
+                        },
+                        "isjump": true
+                    }
+                ]
+            },
+            "generator": false,
+            "expression": false
+        },
+        {
+            "type": "FunctionDeclaration",
+            "id": {
+                "type": "Identifier",
+                "name": "tsBallisticsEnv",
+                "raw": "tsBallisticsEnv"
+            },
+            "params": [
+                {
+                    "type": "Identifier",
+                    "name": "sLR",
+                    "raw": "sLR"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "attackAmount",
+                    "raw": "attackAmount"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "sustainAmount",
+                    "raw": "sustainAmount"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "attackMul",
+                    "raw": "attackMul"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "sustainMul",
+                    "raw": "sustainMul"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "aA1",
+                    "raw": "aA1"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "aA2",
+                    "raw": "aA2"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "aD",
+                    "raw": "aD"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "aMul",
+                    "raw": "aMul"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "aMin",
+                    "raw": "aMin"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "aClip",
+                    "raw": "aClip"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "aDc",
+                    "raw": "aDc"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "sD2",
+                    "raw": "sD2"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "sMul",
+                    "raw": "sMul"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "link",
+                    "raw": "link"
+                }
+            ],
+            "defaults": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null
+            ],
+            "decls": [
+                [
+                    {
+                        "type": "VariableDeclaration",
+                        "kind": "let",
+                        "declarations": [
+                            {
+                                "type": "VariableDeclarator",
+                                "id": {
+                                    "type": "Identifier",
+                                    "name": "tsbedummy",
+                                    "raw": "tsbedummy"
+                                },
+                                "init": {
+                                    "type": "NewExpression",
+                                    "callee": {
+                                        "type": "Identifier",
+                                        "name": "History",
+                                        "raw": "History"
+                                    },
+                                    "arguments": [
+                                        {
+                                            "type": "Literal",
+                                            "value": 0,
+                                            "raw": "0",
+                                            "gen_kind": "integer"
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    }
+                ]
+            ],
+            "body": {
+                "type": "BlockStatement",
+                "body": [
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "aP",
+                                "raw": "aP"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Identifier",
+                                        "name": "sLR",
+                                        "raw": "sLR"
+                                    },
+                                    {
+                                        "type": "Identifier",
+                                        "name": "aA1",
+                                        "raw": "aA1"
+                                    },
+                                    {
+                                        "type": "Identifier",
+                                        "name": "aA2",
+                                        "raw": "aA2"
+                                    },
+                                    {
+                                        "type": "Identifier",
+                                        "name": "aD",
+                                        "raw": "aD"
+                                    },
+                                    {
+                                        "type": "Identifier",
+                                        "name": "aMul",
+                                        "raw": "aMul"
+                                    },
+                                    {
+                                        "type": "Identifier",
+                                        "name": "aMin",
+                                        "raw": "aMin"
+                                    },
+                                    {
+                                        "type": "Identifier",
+                                        "name": "aClip",
+                                        "raw": "aClip"
+                                    },
+                                    {
+                                        "type": "Identifier",
+                                        "name": "aDc",
+                                        "raw": "aDc"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "attackFilterEnv",
+                                    "raw": "attackFilterEnv"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "sP",
+                                "raw": "sP"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Identifier",
+                                        "name": "sLR",
+                                        "raw": "sLR"
+                                    },
+                                    {
+                                        "type": "Identifier",
+                                        "name": "sD2",
+                                        "raw": "sD2"
+                                    },
+                                    {
+                                        "type": "Identifier",
+                                        "name": "sMul",
+                                        "raw": "sMul"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "sustainFilterEnv",
+                                    "raw": "sustainFilterEnv"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "attDb",
+                                "raw": "attDb"
+                            },
+                            "right": {
+                                "type": "BinaryExpression",
+                                "operator": "*",
+                                "left": {
+                                    "type": "Identifier",
+                                    "name": "attackAmount",
+                                    "raw": "attackAmount"
+                                },
+                                "right": {
+                                    "type": "Identifier",
+                                    "name": "attackMul",
+                                    "raw": "attackMul"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "attEnvDb",
+                                "raw": "attEnvDb"
+                            },
+                            "right": {
+                                "type": "BinaryExpression",
+                                "operator": "*",
+                                "left": {
+                                    "type": "Identifier",
+                                    "name": "aP",
+                                    "raw": "aP"
+                                },
+                                "right": {
+                                    "type": "Identifier",
+                                    "name": "attDb",
+                                    "raw": "attDb"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "susDb",
+                                "raw": "susDb"
+                            },
+                            "right": {
+                                "type": "BinaryExpression",
+                                "operator": "*",
+                                "left": {
+                                    "type": "Identifier",
+                                    "name": "sustainAmount",
+                                    "raw": "sustainAmount"
+                                },
+                                "right": {
+                                    "type": "Identifier",
+                                    "name": "sustainMul",
+                                    "raw": "sustainMul"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "susEnvDb",
+                                "raw": "susEnvDb"
+                            },
+                            "right": {
+                                "type": "BinaryExpression",
+                                "operator": "*",
+                                "left": {
+                                    "type": "Identifier",
+                                    "name": "sP",
+                                    "raw": "sP"
+                                },
+                                "right": {
+                                    "type": "Identifier",
+                                    "name": "susDb",
+                                    "raw": "susDb"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "fullEnvDb",
+                                "raw": "fullEnvDb"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "BinaryExpression",
+                                        "operator": "+",
+                                        "left": {
+                                            "type": "Identifier",
+                                            "name": "attEnvDb",
+                                            "raw": "attEnvDb"
+                                        },
+                                        "right": {
+                                            "type": "CallExpression",
+                                            "arguments": [
+                                                {
+                                                    "type": "Identifier",
+                                                    "name": "susEnvDb",
+                                                    "raw": "susEnvDb"
+                                                },
+                                                {
+                                                    "type": "BinaryExpression",
+                                                    "operator": "-",
+                                                    "left": {
+                                                        "type": "Identifier",
+                                                        "name": "susEnvDb",
+                                                        "raw": "susEnvDb"
+                                                    },
+                                                    "right": {
+                                                        "type": "BinaryExpression",
+                                                        "operator": "*",
+                                                        "left": {
+                                                            "type": "Identifier",
+                                                            "name": "aP",
+                                                            "raw": "aP"
+                                                        },
+                                                        "right": {
+                                                            "type": "BinaryExpression",
+                                                            "operator": "*",
+                                                            "left": {
+                                                                "type": "Identifier",
+                                                                "name": "susDb",
+                                                                "raw": "susDb"
+                                                            },
+                                                            "right": {
+                                                                "type": "Literal",
+                                                                "value": 0.66666667,
+                                                                "raw": "0.66666667",
+                                                                "gen_kind": "float"
+                                                            }
+                                                        }
+                                                    }
+                                                },
+                                                {
+                                                    "type": "Identifier",
+                                                    "name": "link",
+                                                    "raw": "link"
+                                                }
+                                            ],
+                                            "callee": {
+                                                "type": "Identifier",
+                                                "name": "mix",
+                                                "raw": "mix"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "UnaryExpression",
+                                        "operator": "-",
+                                        "argument": {
+                                            "type": "Literal",
+                                            "value": 126,
+                                            "raw": "126",
+                                            "gen_kind": "integer"
+                                        },
+                                        "prefix": true
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "maximum",
+                                    "raw": "maximum"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "fullEnvLin",
+                                "raw": "fullEnvLin"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Identifier",
+                                        "name": "fullEnvDb",
+                                        "raw": "fullEnvDb"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "dbtoaApprox",
+                                    "raw": "dbtoaApprox"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ReturnStatement",
+                        "argument": {
+                            "type": "ArrayExpression",
+                            "elements": [
+                                {
+                                    "type": "Identifier",
+                                    "name": "fullEnvLin",
+                                    "raw": "fullEnvLin"
+                                },
+                                {
+                                    "type": "Identifier",
+                                    "name": "fullEnvDb",
+                                    "raw": "fullEnvDb"
+                                },
+                                {
+                                    "type": "Identifier",
+                                    "name": "attEnvDb",
+                                    "raw": "attEnvDb"
+                                },
+                                {
+                                    "type": "Identifier",
+                                    "name": "susEnvDb",
+                                    "raw": "susEnvDb"
+                                }
+                            ]
+                        },
+                        "isjump": true
+                    }
+                ]
+            },
+            "generator": false,
+            "expression": false
+        },
+        {
+            "type": "FunctionDeclaration",
+            "id": {
+                "type": "Identifier",
                 "name": "companderAverager",
                 "raw": "companderAverager"
             },

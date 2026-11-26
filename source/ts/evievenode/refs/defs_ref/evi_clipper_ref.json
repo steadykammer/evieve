@@ -127,6 +127,7 @@
     "seealso": [
         "evi.valve~",
         "evi.limiterfast~",
+        "evi.transient~",
         "evi.hardclip~",
         "evi.softclip~",
         "evi.clipasym~",

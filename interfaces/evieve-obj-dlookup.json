@@ -654,6 +654,11 @@
         "digest": "Three point quadratic map \n",
         "description": "A utility abstraction that allows for value scaling from a linear input map to a linear output map. Map three input points to three output points and linearly scale between them."
     },
+    "evi.transient~": {
+        "type": "define",
+        "digest": "Simple Transient Shaper with Attack and Sustain",
+        "description": "evi.transient~ is a 'max define' for the evi_transient.gendsp gen~ abstraction. Because evi.transient~ is a 'max define' it also accepts all messages and attributes that a gen~ object does. \n\nA classic anlog style Transient Shaper by differentiating envelope detectors. A dynamic shaping device whereby the attack and sustain portions of incoming audio can be artificially attenuated or boosted."
+    },
     "evi.transratio": {
         "type": "abstraction",
         "digest": "Convert semitones to pitch and vica versa \n",

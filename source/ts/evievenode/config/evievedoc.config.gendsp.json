@@ -4343,6 +4343,28 @@
                 "auto": false
             }
         },
+        "evi_transient.gendsp": {
+            "define": {
+                "object": true,
+                "msp": "evi.transient~",
+                "mcwrapper": true
+            },
+            "ref": {
+                "gen": true,
+                "msp": true
+            },
+            "helpfile": {
+                "msp": true,
+                "gentab": true,
+                "genexprtab": false,
+                "areaonly": false,
+                "areas": []
+            },
+            "db": {
+                "browser": true,
+                "auto": true
+            }
+        },
         "evi_transratio.gendsp": {
             "define": {
                 "object": false,

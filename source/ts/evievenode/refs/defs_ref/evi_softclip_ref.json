@@ -46,6 +46,7 @@
     "seealso": [
         "evi.clipper~",
         "evi.hardclip~",
+        "evi.transient~",
         "evi.clipasym~",
         "evi.shaper~",
         "evi.warmer~",

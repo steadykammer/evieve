@@ -40,6 +40,111 @@
 
       </description>
     </entry>
+    <entry name="detector ( )">
+      <description>
+        Fast approximated envelope follower for the Transient Shapers <br />
+        <br />
+        <b>In 1</b>: type=<i>input</i>: xL, <i>Audio in left</i> <br />
+        <b>In 2</b>: type=<i>input</i>: xR, <i>Audio in right</i> <br />
+        <b>In 3</b>: type=<i>param</i> (optional): pwr, default: <b>0.1717</b>, <i>Power, default is set specifically for use of &#x27;fastpow()&#x27;</i> <br />
+        <b>In 4</b>: type=<i>param</i> (optional): mul, default: <b>0.51814</b>, <i>Post power multiplier, default is set specifically for use of &#x27;fastpow()&#x27;</i> <br />
+
+        <b>Return 1</b>: Env, <i>Detected envelope</i> <br />
+
+      </description>
+    </entry>
+    <entry name="attackFilter ( )">
+      <description>
+        Differentiated attack stage envelope follower/creator <br />
+        <br />
+        <b>In 1</b>: type=<i>input</i>: s, <i>Audio input from which to derive attack envelope</i> <br />
+
+        <b>Return 1</b>: Env, <i>Attack portion envelope</i> <br />
+
+      </description>
+    </entry>
+    <entry name="attackFilterEnv ( )">
+      <description>
+        Differentiated attack stage envelope follower/creator, specifically for use with multiple 'shaping' controls, macroised in the 'evi_transient.gendsp' <br />
+        <br />
+        <b>In 1</b>: type=<i>input</i>: s, <i>Audio input from which to derive attack envelope</i> <br />
+        <b>In 2</b>: type=<i>input</i>: aA1, <i>aA1</i> <br />
+        <b>In 3</b>: type=<i>input</i>: aA2, <i>aA2</i> <br />
+        <b>In 4</b>: type=<i>input</i>: aD, <i>aD</i> <br />
+        <b>In 5</b>: type=<i>input</i>: aMul, <i>aMul</i> <br />
+        <b>In 6</b>: type=<i>input</i>: aMin, <i>aMin</i> <br />
+        <b>In 7</b>: type=<i>input</i>: aClip, <i>aClip</i> <br />
+        <b>In 8</b>: type=<i>input</i>: aDc, <i>aDc</i> <br />
+
+        <b>Return 1</b>: Env, <i>Attack portion envelope</i> <br />
+
+      </description>
+    </entry>
+    <entry name="sustainFilter ( )">
+      <description>
+        Differentiated sustain stage envelope follower/creator <br />
+        <br />
+        <b>In 1</b>: type=<i>input</i>: s, <i>Audio input from which to derive sustain envelope</i> <br />
+
+        <b>Return 1</b>: Env, <i>Sustain portion envelope</i> <br />
+
+      </description>
+    </entry>
+    <entry name="sustainFilterEnv ( )">
+      <description>
+        Differentiated sustain stage envelope follower/creator, specifically for use with multiple 'shaping' controls, macroised in the 'evi_transient.gendsp' <br />
+        <br />
+        <b>In 1</b>: type=<i>input</i>: s, <i>Audio input from which to derive sustain envelope</i> <br />
+        <b>In 2</b>: type=<i>input</i>: sD2, <i>sD2</i> <br />
+        <b>In 3</b>: type=<i>input</i>: sMul, <i>sMul</i> <br />
+
+        <b>Return 1</b>: Env, <i>Sustain portion envelope</i> <br />
+
+      </description>
+    </entry>
+    <entry name="tsBallistics ( )">
+      <description>
+        Transient Shaper ballistics calculator for use with 'attackFilter()' and 'sustainFilter()' <br />
+        <br />
+        <b>In 1</b>: type=<i>input</i>: sLR, <i>Monoised audio input</i> <br />
+        <b>In 2</b>: type=<i>input</i>: attackAmount, <i>Amount of attack to produce, -1..1 (represents -15..15 dB internally)</i> <br />
+        <b>In 3</b>: type=<i>input</i>: sustainAmount, <i>Amount of sustain to produce, -1..1 (represents -20..20 dB internally)</i> <br />
+        <b>In 4</b>: type=<i>input</i>: link, <i>Link attack/sustain 0..1, produces excessive pumping effects, somewhat esoteric</i> <br />
+
+        <b>Return 1</b>: fullEnvLin, <i>Full transient shaping envelope linear</i> <br />
+        <b>Return 2</b>: fullEnvDb, <i>Full transient shaping envelope in dB</i> <br />
+        <b>Return 3</b>: attEnvDb, <i>Attack-only transient shaping envelope in dB</i> <br />
+        <b>Return 4</b>: susEnvDb, <i>Sustain-only transient shaping envelope in dB</i> <br />
+
+      </description>
+    </entry>
+    <entry name="tsBallisticsEnv ( )">
+      <description>
+        Transient Shaper ballistics calculator for use with 'attackFilterEnv()' and 'sustainFilterEnv()', specifically for use with multiple 'shaping' controls, macroised in the 'evi_transient.gendsp' <br />
+        <br />
+        <b>In 1</b>: type=<i>input</i>: sLR, <i>Monoised audio input</i> <br />
+        <b>In 2</b>: type=<i>input</i>: attackAmount, <i>Amount of attack to produce, -1..1 (represents -15..15 dB internally)</i> <br />
+        <b>In 3</b>: type=<i>input</i>: sustainAmount, <i>Amount of sustain to produce, -1..1 (represents -20..20 dB internally)</i> <br />
+        <b>In 4</b>: type=<i>input</i>: attackMul, <i>attackMul</i> <br />
+        <b>In 5</b>: type=<i>input</i>: sustainMul, <i>sustainMul</i> <br />
+        <b>In 6</b>: type=<i>input</i>: aA1, <i>aA1</i> <br />
+        <b>In 7</b>: type=<i>input</i>: aA2, <i>aA2</i> <br />
+        <b>In 8</b>: type=<i>input</i>: aD, <i>aD</i> <br />
+        <b>In 9</b>: type=<i>input</i>: aMul, <i>aMul</i> <br />
+        <b>In 10</b>: type=<i>input</i>: aMin, <i>aMin</i> <br />
+        <b>In 11</b>: type=<i>input</i>: aClip, <i>aClip</i> <br />
+        <b>In 12</b>: type=<i>input</i>: aDc, <i>aDc</i> <br />
+        <b>In 13</b>: type=<i>input</i>: sD2, <i>sD2</i> <br />
+        <b>In 14</b>: type=<i>input</i>: sMul, <i>sMul</i> <br />
+        <b>In 15</b>: type=<i>input</i>: link, <i>Like the global &#x27;link&#x27; control</i> <br />
+
+        <b>Return 1</b>: fullEnvLin, <i>Full transient shaping envelope linear</i> <br />
+        <b>Return 2</b>: fullEnvDb, <i>Full transient shaping envelope in dB</i> <br />
+        <b>Return 3</b>: attEnvDb, <i>Attack-only transient shaping envelope in dB</i> <br />
+        <b>Return 4</b>: susEnvDb, <i>Sustain-only transient shaping envelope in dB</i> <br />
+
+      </description>
+    </entry>
     <entry name="companderAverager ( )">
       <description>
         Averager for the compander <br />

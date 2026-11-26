@@ -341,6 +341,9 @@ max define mc.evi.teeth~ mc.gen~ @gen evi_teeth.gendsp @chans 2;
 max define evi.tone.macro~ gen~ @gen evi_tone_macro.gendsp;
 max define mc.evi.tone.macro~ mc.gen~ @gen evi_tone_macro.gendsp @chans 2;
 
+max define evi.transient~ gen~ @gen evi_transient.gendsp;
+max define mc.evi.transient~ mc.gen~ @gen evi_transient.gendsp @chans 2;
+
 max define evi.tremolo~ gen~ @gen evi_tremolo.gendsp;
 max define mc.evi.tremolo~ mc.gen~ @gen evi_tremolo.gendsp @chans 2;
 

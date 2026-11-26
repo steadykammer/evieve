@@ -14,6 +14,8 @@ Some of the code has been (largely automatically) extrapolated to `gen~` and `MS
 
 About 50% of the code in `evieve` is original, the rest is ported from various other well known sources. Credits and code-specific licenses are given locally in code. Please respect the licensing. Otherwise defer to the `evieve` **GPL v3** license. If you want to discuss alternative licensing for (parts of) the Package, contact me.
 
+Zero AI is used in the making of evieve.
+
 ## Build
 
 The repo is organised in 'Max Package' like format so can be cloned to /Documents/Max 9/Packages/ or via alias or junction and worked with as if the actual package in `Max`.

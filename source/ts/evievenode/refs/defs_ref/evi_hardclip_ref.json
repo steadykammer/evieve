@@ -70,6 +70,7 @@
     "seealso": [
         "evi.clipper~",
         "evi.softclip~",
+        "evi.transient~",
         "evi.clipasym~",
         "evi.shaper~",
         "evi.warmer~",

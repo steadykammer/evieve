@@ -78,5 +78,6 @@
         <seealso name='evi_rcfilter' display='evi_rcfilter' type='genrefpage' />
         <seealso name='evi_baxandall' display='evi_baxandall' type='genrefpage' />
         <seealso name='evi_valve' display='evi_valve' type='genrefpage' />
+        <seealso name='evi_transient' display='evi_transient' type='genrefpage' />
     </seealsolist>
 </c74object>

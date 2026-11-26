@@ -1,0 +1,209 @@
+
+require("evi_dynamics.genexpr");
+
+
+// Transient Shaper
+
+Param	attack(0., min=-1, max=1);			// +/- 15 dB
+Param	sustain(0., min=-1, max=1);			// +/- 20 dB
+//Param	link(0, min=0, max=1);				// leave at '0' ?
+
+// -1..0..1 = short..normal..long
+Param	envelope(0., min=-1, max=1);        // env detect shape, -100..100% = -1..1
+
+// Mix
+
+Param   amount(1., min=0, max=1);           // mul attack/sustain, like a fake dry/wet
+Param	gain(0., min=-10, max=10);			// gain post TS pre dynamics, ±dB
+Param	gainramp(25., min=1, max=100);		// ms
+
+// Dynamics
+
+// clip
+Param	clipping(1, min=0, max=4);			// 0=thru (cpu off), 1=hardclip (default), 2=softclip, 3=hardlimit, 4=softlimit
+
+// limiter
+Param	release(52., min=0, max=520);	    // ms
+Param	knee(0.6, min=0, max=1);			// % 0..1
+Param   smooth(9., min=0, max=100);         // smooth in Hz
+
+
+cHS			=	int(clipping);
+limclip     =   cHS - 3;
+
+
+//	//	//	param rate...
+
+// modifiers (defaults for envelope = 0)
+
+eSnorm 	= 0.5;
+eSabs	= 0;
+eSsign	= 0;
+eSneg	= 0;
+eSabsr	= 1;
+eSaExp	= 0;
+eSaEr	= 1;
+eSsn2	= 2;
+eSnAbs	= 0;
+eSnAr	= 1;
+dPow	= 0.1717;
+dMul	= 0.51814;
+attMul	= 128;
+susMul	= 84;
+aEnv1A	= 0.026;
+aEnv2A	= 9.57;
+aEnvsD	= 95.7;
+aEnvMul	= 1;
+aEnvMin	= 0.0594;
+aEnvClp	= 0.124;
+aEnvDc	= 0.99985;
+sEnv2D	= 88.02;
+sEnvMul	= 1.182;
+
+// no, keep at param rate
+// if (envelope != 0) {
+
+	eSnorm 	= (envelope + 1) * 0.5;
+	eSabs	= abs(envelope);
+	eSsign	= sign(envelope);
+	// eSpos	= clip(envelope, 0, 1);
+	eSneg	= clip(envelope, -1, 0);
+
+	eSabsr	= 1 - eSabs;
+	eSaExp	= eSabs * eSabs;
+	eSaEr	= 1 - eSaExp;
+	eSsn2	= eSsign + 2;
+	eSnAbs	= abs(eSneg);
+	eSnAr	= 1 - eSnAbs;
+
+	// detection
+	dPow	= eviMap(envelope, -1, 1, 0.25755, 0.08585);			//			linear			0 = 0.1717
+	dMul	= scale(envelope, -1, 1, 0.3815, 0.68031, 1.12885);	    //	with 	exp = 1.12885 =	0 = 0.51814
+
+	// envelopes
+	attMul	= selector(eSsn2, (128 - (eSabs * 12)), 128, ((eSabs * 38) + 128));
+	susMul	= selector(eSsn2, 84, 84, ((eSaExp * 34) + 84));
+	// link	= eSnAbs;
+
+	// attack shape
+	aEnv1A	= (eSnAr * 0.02) + 0.006;		// !! ms
+	aEnv2A	= selector(eSsn2, ((eSaEr * 4) + 5.57), 9.57, 9.57);	// !! ms
+	aEnvsD	= (eSnAr * 60) + 35.7;			// !! ms
+	aEnvMul	= (eSaExp * (sqrt2 - 1)) + 1;
+	aEnvMin	= selector(eSsn2, ((eSabs * 0.04) + 0.0594), 0.0594, ((eSabsr * 0.0162) + 0.0432));
+	aEnvClp	= selector(eSsn2, ((eSabs * 0.049) + 0.124), 0.124, ((eSabsr * 0.012) + 0.112));
+	aEnvDc	= (eSnorm * 0.0003) + 0.9997;	// if eSnorm = 1, dcblock shaper is off
+
+	// sustain shape
+	sEnv2D	= selector(eSsn2, ((eSabsr * 41.02) + 47), 88.02, ((eSabs * 9.88) + 88.02));		// !! ms
+	sEnvMul	= selector(eSsn2, ((eSaExp * 0.21) + 1.182), 1.182, ((eSaEr * 0.109) + 1.073));
+
+// }
+
+// for limiter :-(
+a0, a1, a2, b1, b2 = smoothCoeff(smooth);
+
+// we cannot use a dry/wet because of phase, so instead we have a single 'amount' control for the TS
+amt         = sqrt(amount);
+attackMix   = attack * amt;
+sustainMix  = sustain * amt;
+
+linGain     = dbtoaApprox(gain);
+
+// return envelopes
+
+tsFullEnvDb	= 0;
+tsAttEnvDb	= 0;
+tsSusEnvDb	= 0;
+
+vca			= 1;
+
+
+//	//	//	audio rate...
+
+reset		= delta(change(cHS)) < 0;
+
+xL			= in1 + 0;
+xR			= in2 + 0;
+sL			= xL;
+sR			= xR;
+
+
+//	//	//	TRANSIENT SHAPER
+
+// always output envs if TS engaged
+
+if ((attackMix != 0) || (sustainMix != 0)) {
+
+	sL		= dcblock(sL);
+	sR		= dcblock(sR);
+	sLR		= detector(sL, sR, pwr=dPow, mul=dMul);
+	fullEnvLin, tsFullEnvDb, tsAttEnvDb, tsSusEnvDb	= tsBallisticsEnv(sLR, attackMix, sustainMix, attMul, susMul, 
+				aEnv1A, aEnv2A, aEnvsD, aEnvMul, aEnvMin, aEnvClp, aEnvDc, sEnv2D, sEnvMul, eSnAbs);
+	ampEnv	= fullEnvLin;// * onoff;
+	sL		= dcblock(sL * ampEnv);
+	sR		= dcblock(sR * ampEnv);
+
+}
+
+yM			= (sL + sR) * 0.5;  // real tap, if TS computed, else pass inputs
+
+
+//	//	//	DYNAMICS
+
+zL      = sL;
+zR      = sR;
+if (cHS > 0) {
+    tsGain  = logsmooth(linGain, gainramp*0.001);
+
+
+    if (cHS == 1) {         // hard clip, default
+	    zL	= adHc2_2x_6POINT(sL*tsGain, reset);
+	    zR	= adHc2_2x_6POINT(sR*tsGain, reset);
+    }
+    else if (cHS == 2) {    // soft clip
+	    zL  = adSc1_4x_6POINT(sL*tsGain, reset);
+	    zR  = adSc1_4x_6POINT(sR*tsGain, reset);
+    }
+    // using the limiter is not very transient shaper like behaviour, but can be useful
+    else {  // (cHS > 2)    // limiter hard/soft
+	    // a0, a1, a2, b1, b2 = smoothCoeff(smooth);
+	    zL, zR, vca  = limiterHardSoft(sL*tsGain, sR*tsGain, release, knee, limclip, a0, a1, a2, b1, b2);
+    }
+
+}
+else {                      // thru (very dangerous), & use this to cpu-mute dynamics
+	zL  = sL;
+	zR  = sR;
+}
+
+
+//	//	//	OUTPUTS
+
+// audio L & R
+out1	= zL;
+out2	= zR;
+	
+// mono transient tap for [spectrumdraw~] etc
+out3	= yM;
+
+// db envelope taps for [plot~] / downstream env control processing
+out4	= tsFullEnvDb;
+out5	= tsAttEnvDb;
+out6	= tsSusEnvDb;
+
+// vca for limiter gain visualisation if needed
+out7	= vca;
+
+
+/*
+    Note:
+    If you are wondering why this sounds and behaves very similarly to the 'Transient Shaper' device in Live 13
+    (and the 'Drum Buss' device before it), it is because it basically is that device. I wrote the initial code in 2016
+    for the Surreal Machines 'Transient Machines' Pack, and eventually Ableton ended up using roughly the same
+    code in their devices.
+    In this evieve version I've included the funky 'envelope' shape control which I wrote back in the day
+    but for some reason never got released at the time. You can use the required GenExpr code to make
+    a version without it. See the helpfile.
+*/
+

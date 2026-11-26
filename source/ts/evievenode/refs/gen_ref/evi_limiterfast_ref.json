@@ -112,6 +112,10 @@
         {
             "name": "evi_clipper",
             "display": "evi_clipper"
+        },
+        {
+            "name": "evi_transient",
+            "display": "evi_transient"
         }
     ]
 }

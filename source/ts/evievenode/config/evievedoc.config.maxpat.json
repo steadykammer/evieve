@@ -588,7 +588,64 @@
                 "auto": true
             }
         },
+        "evi.nearestnote": {
+            "object": true,
+            "ref": false,
+            "qlookup": true,
+            "helpfile": {
+                "generate": false,
+                "mctab": false,
+                "mcstab": false,
+                "mcparent": "",
+                "mcchild": "",
+                "gentab": false,
+                "genexprtab": false,
+                "areas": []
+            },
+            "db": {
+                "browser": false,
+                "auto": false
+            }
+        },
         "evi.notes2ints": {
+            "object": true,
+            "ref": false,
+            "qlookup": true,
+            "helpfile": {
+                "generate": false,
+                "mctab": false,
+                "mcstab": false,
+                "mcparent": "",
+                "mcchild": "",
+                "gentab": false,
+                "genexprtab": false,
+                "areas": []
+            },
+            "db": {
+                "browser": false,
+                "auto": false
+            }
+        },
+        "evi.pafextended~": {
+            "object": true,
+            "ref": false,
+            "qlookup": true,
+            "helpfile": {
+                "generate": false,
+                "mctab": false,
+                "mcstab": false,
+                "mcparent": "",
+                "mcchild": "",
+                "gentab": false,
+                "genexprtab": false,
+                "areas": []
+            },
+            "db": {
+                "browser": false,
+                "auto": false
+            }
+        },
+        "evi.pafpuckette~": {
             "object": true,
             "ref": false,
             "qlookup": true,

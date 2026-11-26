@@ -4,14 +4,16 @@ evieve 0.6.4, December 2026
 
 Fixed bugs:
 
+- evi_cossin.genexpr :: tptSvfQuadOsc(), correction rounding / precision fixed
 
 New features:
 
+- new example, 'Paf Stack' - proper Puckette implementation of paf~
+- new object, evi.transient~ / evi_transient - transient shaper
 
 Improvements:
 
 - more tidying up of content for dynamic colours / clarity / etc
-
 
 
 evieve 0.6.2, November 2026

@@ -983,6 +983,32 @@
             ]
         },
         {
+            "document": true,
+            "digest": "First order antiderivative soft clip function, 4x oversampling, 6-point ionterpolator",
+            "name": "adSc1_4x_6POINT",
+            "inputs": [
+                {
+                    "id": 1,
+                    "kind": "input",
+                    "name": "XIN",
+                    "digest": "Audio input"
+                },
+                {
+                    "id": 2,
+                    "kind": "input",
+                    "name": "reset",
+                    "digest": "Sample accurate reset state"
+                }
+            ],
+            "returns": [
+                {
+                    "id": 1,
+                    "name": "Soft clip",
+                    "digest": "Antialiased soft clip"
+                }
+            ]
+        },
+        {
             "document": false,
             "digest": "",
             "name": "adSc2_2x_6POINT_fix2",

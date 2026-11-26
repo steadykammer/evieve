@@ -126,6 +126,7 @@
 		<seealso name="evi.clipper~"> </seealso>
 		<seealso name="evi.hardclip~"> </seealso>
 		<seealso name="evi.softclip~"> </seealso>
+		<seealso name="evi.transient~"> </seealso>
 	</seealsolist>
     <!--DISCUSSION-->
 	<discussion>

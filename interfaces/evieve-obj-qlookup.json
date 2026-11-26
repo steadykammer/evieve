@@ -144,7 +144,7 @@
         "module": "evieve-ref",
         "category": [ "evieve", "evieve Gen Abstractions", "evieve Nonlinear", "evieve Effect", "evieve Saturation", "evieve Antialiased", "evieve Dynamics" ],
         "keywords": [],
-        "seealso": [ "evi.valve~", "evi.limiterfast~", "evi.hardclip~", "evi.softclip~", "evi.clipasym~", "evi.shaper~", "evi.warmer~", "evi.sinfold~", "evi.rectify~", "evi.softstatic~", "evi.squeeze~", "evi.overdrive.env~", "evi.overdrive.wrap~", "evi.overdrive.fold~", "evi.tone.macro~", "evi.rcfilter~", "evi.baxandall~" ]
+        "seealso": [ "evi.valve~", "evi.limiterfast~", "evi.transient~", "evi.hardclip~", "evi.softclip~", "evi.clipasym~", "evi.shaper~", "evi.warmer~", "evi.sinfold~", "evi.rectify~", "evi.softstatic~", "evi.squeeze~", "evi.overdrive.env~", "evi.overdrive.wrap~", "evi.overdrive.fold~", "evi.tone.macro~", "evi.rcfilter~", "evi.baxandall~" ]
     },
     "evi.comb~": {
         "digest": "Reimplementation of MSP comb~ filter delay",
@@ -445,7 +445,7 @@
         "module": "evieve-ref",
         "category": [ "evieve", "evieve Gen Abstractions", "evieve Nonlinear", "evieve Saturation", "evieve Antialiased", "evieve Dynamics" ],
         "keywords": [],
-        "seealso": [ "evi.clipper~", "evi.softclip~", "evi.clipasym~", "evi.shaper~", "evi.warmer~", "evi.sinfold~", "evi.rectify~", "evi.softstatic~", "evi.squeeze~", "evi.overdrive.env~", "evi.overdrive.wrap~", "evi.overdrive.fold~", "evi.valve~", "evi.tone.macro~", "evi.rcfilter~", "evi.baxandall~" ]
+        "seealso": [ "evi.clipper~", "evi.softclip~", "evi.transient~", "evi.clipasym~", "evi.shaper~", "evi.warmer~", "evi.sinfold~", "evi.rectify~", "evi.softstatic~", "evi.squeeze~", "evi.overdrive.env~", "evi.overdrive.wrap~", "evi.overdrive.fold~", "evi.valve~", "evi.tone.macro~", "evi.rcfilter~", "evi.baxandall~" ]
     },
     "evi.hilbert~": {
         "digest": "Hilbert quadrature (phase shift) filter \n",
@@ -515,7 +515,7 @@
         "module": "evieve-ref",
         "category": [ "evieve", "evieve Gen Abstractions", "evieve Nonlinear", "evieve Effect", "evieve Antialiased", "evieve Dynamics" ],
         "keywords": [],
-        "seealso": [ "evi.clipper~", "evi.hardclip~", "evi.softclip~" ]
+        "seealso": [ "evi.clipper~", "evi.hardclip~", "evi.softclip~", "evi.transient~" ]
     },
     "evi.list.interp": {
         "digest": "Manually or automatically interpolate between previous and current list \n",
@@ -837,7 +837,7 @@
         "module": "evieve-ref",
         "category": [ "evieve", "evieve Gen Abstractions", "evieve Nonlinear", "evieve Saturation", "evieve Antialiased", "evieve Dynamics" ],
         "keywords": [],
-        "seealso": [ "evi.clipper~", "evi.hardclip~", "evi.clipasym~", "evi.shaper~", "evi.warmer~", "evi.sinfold~", "evi.rectify~", "evi.softstatic~", "evi.squeeze~", "evi.overdrive.env~", "evi.overdrive.wrap~", "evi.overdrive.fold~", "evi.valve~", "evi.tone.macro~", "evi.rcfilter~", "evi.baxandall~" ]
+        "seealso": [ "evi.clipper~", "evi.hardclip~", "evi.transient~", "evi.clipasym~", "evi.shaper~", "evi.warmer~", "evi.sinfold~", "evi.rectify~", "evi.softstatic~", "evi.squeeze~", "evi.overdrive.env~", "evi.overdrive.wrap~", "evi.overdrive.fold~", "evi.valve~", "evi.tone.macro~", "evi.rcfilter~", "evi.baxandall~" ]
     },
     "evi.softstatic~": {
         "digest": "Static antialiased soft clipping harmonics generator",
@@ -915,6 +915,13 @@
         "category": [ "evieve", "evieve Abstractions", "evieve Control", "evieve Utility", "evieve Map" ],
         "keywords": [],
         "seealso": [ "evi.list.interp", "evi.list.xfade", "mc.evi.listgen", "evi.transratio" ]
+    },
+    "evi.transient~": {
+        "digest": "Simple Transient Shaper with Attack and Sustain",
+        "module": "evieve-ref",
+        "category": [ "evieve", "evieve Gen Abstractions", "evieve Nonlinear", "evieve Effect", "evieve Saturation", "evieve Antialiased", "evieve Dynamics" ],
+        "keywords": [],
+        "seealso": [ "evi.limiterfast~", "evi.clipper~", "evi.hardclip~", "evi.softclip~", "evi.overdrive.env~", "evi.valve~" ]
     },
     "evi.transratio": {
         "digest": "Convert semitones to pitch and vica versa \n",

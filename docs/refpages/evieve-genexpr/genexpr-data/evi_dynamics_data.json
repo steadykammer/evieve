@@ -92,6 +92,354 @@
         },
         {
             "document": true,
+            "digest": "Fast approximated envelope follower for the Transient Shapers",
+            "name": "detector",
+            "inputs": [
+                {
+                    "id": 1,
+                    "kind": "input",
+                    "name": "xL",
+                    "digest": "Audio in left"
+                },
+                {
+                    "id": 2,
+                    "kind": "input",
+                    "name": "xR",
+                    "digest": "Audio in right"
+                },
+                {
+                    "id": 3,
+                    "kind": "param",
+                    "name": "pwr",
+                    "default": 0.1717,
+                    "type": "float",
+                    "digest": "Power, default is set specifically for use of 'fastpow()'"
+                },
+                {
+                    "id": 4,
+                    "kind": "param",
+                    "name": "mul",
+                    "default": 0.51814,
+                    "type": "float",
+                    "digest": "Post power multiplier, default is set specifically for use of 'fastpow()'"
+                }
+            ],
+            "returns": [
+                {
+                    "id": 1,
+                    "name": "Env",
+                    "digest": "Detected envelope"
+                }
+            ]
+        },
+        {
+            "document": true,
+            "digest": "Differentiated attack stage envelope follower/creator",
+            "name": "attackFilter",
+            "inputs": [
+                {
+                    "id": 1,
+                    "kind": "input",
+                    "name": "s",
+                    "digest": "Audio input from which to derive attack envelope"
+                }
+            ],
+            "returns": [
+                {
+                    "id": 1,
+                    "name": "Env",
+                    "digest": "Attack portion envelope"
+                }
+            ]
+        },
+        {
+            "document": true,
+            "digest": "Differentiated attack stage envelope follower/creator, specifically for use with multiple 'shaping' controls, macroised in the 'evi_transient.gendsp'",
+            "name": "attackFilterEnv",
+            "inputs": [
+                {
+                    "id": 1,
+                    "kind": "input",
+                    "name": "s",
+                    "digest": "Audio input from which to derive attack envelope"
+                },
+                {
+                    "id": 2,
+                    "kind": "input",
+                    "name": "aA1",
+                    "digest": "aA1"
+                },
+                {
+                    "id": 3,
+                    "kind": "input",
+                    "name": "aA2",
+                    "digest": "aA2"
+                },
+                {
+                    "id": 4,
+                    "kind": "input",
+                    "name": "aD",
+                    "digest": "aD"
+                },
+                {
+                    "id": 5,
+                    "kind": "input",
+                    "name": "aMul",
+                    "digest": "aMul"
+                },
+                {
+                    "id": 6,
+                    "kind": "input",
+                    "name": "aMin",
+                    "digest": "aMin"
+                },
+                {
+                    "id": 7,
+                    "kind": "input",
+                    "name": "aClip",
+                    "digest": "aClip"
+                },
+                {
+                    "id": 8,
+                    "kind": "input",
+                    "name": "aDc",
+                    "digest": "aDc"
+                }
+            ],
+            "returns": [
+                {
+                    "id": 1,
+                    "name": "Env",
+                    "digest": "Attack portion envelope"
+                }
+            ]
+        },
+        {
+            "document": true,
+            "digest": "Differentiated sustain stage envelope follower/creator",
+            "name": "sustainFilter",
+            "inputs": [
+                {
+                    "id": 1,
+                    "kind": "input",
+                    "name": "s",
+                    "digest": "Audio input from which to derive sustain envelope"
+                }
+            ],
+            "returns": [
+                {
+                    "id": 1,
+                    "name": "Env",
+                    "digest": "Sustain portion envelope"
+                }
+            ]
+        },
+        {
+            "document": true,
+            "digest": "Differentiated sustain stage envelope follower/creator, specifically for use with multiple 'shaping' controls, macroised in the 'evi_transient.gendsp'",
+            "name": "sustainFilterEnv",
+            "inputs": [
+                {
+                    "id": 1,
+                    "kind": "input",
+                    "name": "s",
+                    "digest": "Audio input from which to derive sustain envelope"
+                },
+                {
+                    "id": 2,
+                    "kind": "input",
+                    "name": "sD2",
+                    "digest": "sD2"
+                },
+                {
+                    "id": 3,
+                    "kind": "input",
+                    "name": "sMul",
+                    "digest": "sMul"
+                }
+            ],
+            "returns": [
+                {
+                    "id": 1,
+                    "name": "Env",
+                    "digest": "Sustain portion envelope"
+                }
+            ]
+        },
+        {
+            "document": true,
+            "digest": "Transient Shaper ballistics calculator for use with 'attackFilter()' and 'sustainFilter()'",
+            "name": "tsBallistics",
+            "inputs": [
+                {
+                    "id": 1,
+                    "kind": "input",
+                    "name": "sLR",
+                    "digest": "Monoised audio input"
+                },
+                {
+                    "id": 2,
+                    "kind": "input",
+                    "name": "attackAmount",
+                    "digest": "Amount of attack to produce, -1..1 (represents -15..15 dB internally)"
+                },
+                {
+                    "id": 3,
+                    "kind": "input",
+                    "name": "sustainAmount",
+                    "digest": "Amount of sustain to produce, -1..1 (represents -20..20 dB internally)"
+                },
+                {
+                    "id": 4,
+                    "kind": "input",
+                    "name": "link",
+                    "digest": "Link attack/sustain 0..1, produces excessive pumping effects, somewhat esoteric"
+                }
+            ],
+            "returns": [
+                {
+                    "id": 1,
+                    "name": "fullEnvLin",
+                    "digest": "Full transient shaping envelope linear"
+                },
+                {
+                    "id": 2,
+                    "name": "fullEnvDb",
+                    "digest": "Full transient shaping envelope in dB"
+                },
+                {
+                    "id": 3,
+                    "name": "attEnvDb",
+                    "digest": "Attack-only transient shaping envelope in dB"
+                },
+                {
+                    "id": 4,
+                    "name": "susEnvDb",
+                    "digest": "Sustain-only transient shaping envelope in dB"
+                }
+            ]
+        },
+        {
+            "document": true,
+            "digest": "Transient Shaper ballistics calculator for use with 'attackFilterEnv()' and 'sustainFilterEnv()', specifically for use with multiple 'shaping' controls, macroised in the 'evi_transient.gendsp'",
+            "name": "tsBallisticsEnv",
+            "inputs": [
+                {
+                    "id": 1,
+                    "kind": "input",
+                    "name": "sLR",
+                    "digest": "Monoised audio input"
+                },
+                {
+                    "id": 2,
+                    "kind": "input",
+                    "name": "attackAmount",
+                    "digest": "Amount of attack to produce, -1..1 (represents -15..15 dB internally)"
+                },
+                {
+                    "id": 3,
+                    "kind": "input",
+                    "name": "sustainAmount",
+                    "digest": "Amount of sustain to produce, -1..1 (represents -20..20 dB internally)"
+                },
+                {
+                    "id": 4,
+                    "kind": "input",
+                    "name": "attackMul",
+                    "digest": "attackMul"
+                },
+                {
+                    "id": 5,
+                    "kind": "input",
+                    "name": "sustainMul",
+                    "digest": "sustainMul"
+                },
+                {
+                    "id": 6,
+                    "kind": "input",
+                    "name": "aA1",
+                    "digest": "aA1"
+                },
+                {
+                    "id": 7,
+                    "kind": "input",
+                    "name": "aA2",
+                    "digest": "aA2"
+                },
+                {
+                    "id": 8,
+                    "kind": "input",
+                    "name": "aD",
+                    "digest": "aD"
+                },
+                {
+                    "id": 9,
+                    "kind": "input",
+                    "name": "aMul",
+                    "digest": "aMul"
+                },
+                {
+                    "id": 10,
+                    "kind": "input",
+                    "name": "aMin",
+                    "digest": "aMin"
+                },
+                {
+                    "id": 11,
+                    "kind": "input",
+                    "name": "aClip",
+                    "digest": "aClip"
+                },
+                {
+                    "id": 12,
+                    "kind": "input",
+                    "name": "aDc",
+                    "digest": "aDc"
+                },
+                {
+                    "id": 13,
+                    "kind": "input",
+                    "name": "sD2",
+                    "digest": "sD2"
+                },
+                {
+                    "id": 14,
+                    "kind": "input",
+                    "name": "sMul",
+                    "digest": "sMul"
+                },
+                {
+                    "id": 15,
+                    "kind": "input",
+                    "name": "link",
+                    "digest": "Like the global 'link' control"
+                }
+            ],
+            "returns": [
+                {
+                    "id": 1,
+                    "name": "fullEnvLin",
+                    "digest": "Full transient shaping envelope linear"
+                },
+                {
+                    "id": 2,
+                    "name": "fullEnvDb",
+                    "digest": "Full transient shaping envelope in dB"
+                },
+                {
+                    "id": 3,
+                    "name": "attEnvDb",
+                    "digest": "Attack-only transient shaping envelope in dB"
+                },
+                {
+                    "id": 4,
+                    "name": "susEnvDb",
+                    "digest": "Sustain-only transient shaping envelope in dB"
+                }
+            ]
+        },
+        {
+            "document": true,
             "digest": "Averager for the compander",
             "name": "companderAverager",
             "inputs": [

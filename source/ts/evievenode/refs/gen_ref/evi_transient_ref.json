@@ -1,0 +1,219 @@
+{
+    "object": {
+        "name": "evi_transient",
+        "child": "evi.transient~",
+        "category": "evieve",
+        "digest": "Simple Transient Shaper with Attack and Sustain",
+        "description": "A classic anlog style Transient Shaper by differentiating envelope detectors. A dynamic shaping device whereby the attack and sustain portions of incoming audio can be artificially attenuated or boosted."
+    },
+    "constructor": {
+        "inlets": "audio, audio"
+    },
+    "includes": [
+        "evi_dynamics"
+    ],
+    "inlets": [
+        {
+            "id": 1,
+            "name": "audio",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "In Left",
+            "digest": "Left Audio Input to be shaped"
+        },
+        {
+            "id": 2,
+            "name": "audio",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "In Right",
+            "digest": "Right Audio Input to be shaped"
+        }
+    ],
+    "outlets": [
+        {
+            "id": 1,
+            "name": "audio",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "Out Left",
+            "digest": "Transient shaped audio output Left"
+        },
+        {
+            "id": 2,
+            "name": "audio",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "Out Right",
+            "digest": "Transient shaped audio output Right"
+        },
+        {
+            "id": 3,
+            "name": "ts",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "Mono Tap",
+            "digest": "Mono tap of Transient Shaper section, useful for visualisation, etc"
+        },
+        {
+            "id": 4,
+            "name": "ts",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "Env dB",
+            "digest": "Transient Shaper complete Envelope in dB, for further downstream processing"
+        },
+        {
+            "id": 5,
+            "name": "attack",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "Env dB",
+            "digest": "Transient Shaper Attack only Envelope in dB, for further downstream processing"
+        },
+        {
+            "id": 6,
+            "name": "sustain",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "Env dB",
+            "digest": "Transient Shaper Sustain only Envelope in dB, for further downstream processing"
+        },
+        {
+            "id": 7,
+            "name": "vca",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "Linear",
+            "digest": "Linear Gain VCA of Limiter portion of dynamics processing (if selected) for visualisation, etc."
+        }
+    ],
+    "attributes": [
+        {
+            "name": "amount",
+            "type": "float",
+            "digest": "@min 0, @max 1",
+            "description": "Scale the Attack/Sustain parameters in one knob, acts like a fake dry/wet. Leave at 1 for normal operation.",
+            "default": {
+                "type": "float",
+                "value": "1."
+            }
+        },
+        {
+            "name": "attack",
+            "type": "float",
+            "digest": "@min -1, @max 1",
+            "description": "Main control. -1..1 acts as -15..15 dB internally. Attenuate or boost the attack portions of the incoming audio signals.",
+            "default": {
+                "type": "float",
+                "value": "0."
+            }
+        },
+        {
+            "name": "clipping",
+            "type": "int",
+            "digest": "@min 0, @max 4",
+            "description": "Select clipping style of the post transient shaping dynamics. 0=thru (dangerous as mssive gain spikes can occur), 1=anti aliased hard clipping (default and most idiomatic), 2=anti aliased soft clipping, 3=fast limiter hard clip, 4=fast limiter soft clip.",
+            "default": {
+                "type": "int",
+                "value": "1"
+            }
+        },
+        {
+            "name": "envelope",
+            "type": "float",
+            "digest": "@min -1, @max 1",
+            "description": "Globally skew the envelope responses from faster (-1) to longer (+1). At extremes this can produce a novel 'broken' feeling to the internal ballistics.",
+            "default": {
+                "type": "float",
+                "value": "0."
+            }
+        },
+        {
+            "name": "gain",
+            "type": "float",
+            "digest": "@min -10, @max 10",
+            "description": "The gain stage occurs inbetween the Transient Shaper and the Dynamics section. It can be used to artificially attenuate or boost the transient shaping hitting the dynamics processing for exagerated effects.",
+            "default": {
+                "type": "float",
+                "value": "0."
+            }
+        },
+        {
+            "name": "gainramp",
+            "type": "float",
+            "digest": "@min 1, @max 100",
+            "description": "Ramping time for the @gain attribute in ms.",
+            "default": {
+                "type": "float",
+                "value": "25."
+            }
+        },
+        {
+            "name": "knee",
+            "type": "float",
+            "digest": "@min 0, @max 1",
+            "description": "If the Limiter is selected (by the @clipping attribute): the soft knee around the Limiter curve.",
+            "default": {
+                "type": "float",
+                "value": "0.6"
+            }
+        },
+        {
+            "name": "release",
+            "type": "float",
+            "digest": "@min 0, @max 520",
+            "description": "If the Limiter is selected (by the @clipping attribute): the Limiter release time in ms.",
+            "default": {
+                "type": "float",
+                "value": "52."
+            }
+        },
+        {
+            "name": "smooth",
+            "type": "float",
+            "digest": "@min 0, @max 100",
+            "description": "If the Limiter is selected (by the @clipping attribute): the smoothing applied to the Limter curve.",
+            "default": {
+                "type": "float",
+                "value": "9."
+            }
+        },
+        {
+            "name": "sustain",
+            "type": "float",
+            "digest": "@min -1, @max 1",
+            "description": "Main control. -1..1 acts as -20..20 dB internally. Attenuate or boost the sustain portions of the incoming audio signals.",
+            "default": {
+                "type": "float",
+                "value": "0."
+            }
+        }
+    ],
+    "seealso": [
+        {
+            "name": "evi_limiterfast",
+            "display": "evi_limiterfast"
+        },
+        {
+            "name": "evi_clipper",
+            "display": "evi_clipper"
+        },
+        {
+            "name": "evi_hardclip",
+            "display": "evi_hardclip"
+        },
+        {
+            "name": "evi_softclip",
+            "display": "evi_softclip"
+        },
+        {
+            "name": "evi_overdrive_env",
+            "display": "evi_overdrive_env"
+        },
+        {
+            "name": "evi_valve",
+            "display": "evi_valve"
+        }
+    ]
+}

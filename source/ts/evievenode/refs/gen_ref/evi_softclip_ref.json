@@ -98,6 +98,10 @@
         {
             "name": "evi_valve",
             "display": "evi_valve"
+        },
+        {
+            "name": "evi_transient",
+            "display": "evi_transient"
         }
     ]
 }

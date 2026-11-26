@@ -21,6 +21,8 @@ require("evi_clipping.genexpr");// incl. _interp
 require("evi_biquads_filters.genexpr");
 
 
+//	//	//	limiter
+
 // release is in ms
 // knee is % 0..1
 // choochoo is int 0, 1, 2 ("clip", "soft", "softer")
@@ -48,13 +50,13 @@ limiterHardSoft(xL, xR, release, knee, choochoo, a0, a1, a2, b1, b2)
 	yR		= dcblock(xR * env);
 
 	if (soft) {
-		// tanh option (1st order antiderivative + oversampling)
+		// tanh option (1st order antiderivative + 'oversampling')
 		headroom = compress ? 0.794328 : 1;
 		expand = compress ? 1.258926 : 1;
 		yL	= adSc1_2x_6POINT(yL * headroom, reset) * expand;
 		yR	= adSc1_2x_6POINT(yR * headroom, reset) * expand;
 	} else {
-		// hard clip (@ -0.3dB, 2nd order antiderivative + oversampling)
+		// hard clip (@ -0.3dB, 2nd order antiderivative + 'oversampling')
 		yL	= adHc2_2x_6POINT(yL, reset);
 		yR	= adHc2_2x_6POINT(yR, reset);
 	}
@@ -62,7 +64,103 @@ limiterHardSoft(xL, xR, release, knee, choochoo, a0, a1, a2, b1, b2)
 	return	yL, yR, env;
 }
 
-//	//	//
+//	//	//	transient shapers
+
+detector(xL, xR, pwr=0.1717, mul=0.51814)	// pwr/mul, these constants are specific to 'fastpow()' approximation, not very scientific
+{
+	maxAbs	= getMax(xL, xR);
+	return	  fastpow(maxAbs, pwr) * mul;
+}
+
+// in attack & sustain filters, all magic constants measured by ear not science
+// 'Env' versions are for pete's env modification version
+
+attackFilter(s)
+{
+	History	  tsadummy(0);
+	vRise 	= mstosamps(0.004354);
+	vFall	= mstosamps(1.768707);
+	dec		= mstosamps(95.7);
+	env1	= slide(s, mstosamps(0.026), dec);
+	env2	= slide(s, mstosamps(9.57), dec);
+	// difference & condition
+	diff	= clip((env1 - env2) - 0.0594, 0, 0.124);
+	return	  vactrolBuchla(diff, rise=vRise, fall=vFall);
+}
+
+attackFilterEnv(s, aA1, aA2, aD, aMul, aMin, aClip, aDc)
+{
+	History	  tsaedummy(0);
+	vRise 	= mstosamps(0.004354);
+	vFall	= mstosamps(1.768707);
+	dec		= mstosamps(aD);
+	env1	= slide(s, mstosamps(aA1), dec);
+	env2	= slide(s, mstosamps(aA2), dec);
+	// difference & condition
+	diff	= clip((((env1 - env2) * aMul) - aMin), 0, aClip);
+	dcdiff	= varDcblock(diff, aDc);	// dcblock shapes the env with dip below zero
+	return	  vactrolBuchla(dcdiff, rise=vRise, fall=vFall);
+}
+
+sustainFilter(s)
+{
+	History	  tssdummy(0);
+	vRise	= mstosamps(0.002735);
+	vFall	= mstosamps(1837.505);
+	env1	= vactrolBuchla(s, rise=vRise, fall=vFall);
+	env2	= slide(s, mstosamps(0.62), mstosamps(88.02));
+	// difference & condition
+	return	  maximum(((env1 - env2) - 0.001612) * 1.182, 0);
+}
+
+sustainFilterEnv(s, sD2, sMul)
+{
+	History	  tssedummy(0);
+	vRise	= mstosamps(0.002735);
+	vFall	= mstosamps(1837.505);
+	env1	= vactrolBuchla(s, rise=vRise, fall=vFall);
+	env2	= slide(s, mstosamps(0.62), mstosamps(sD2));
+	// difference & condition
+	return	  maximum(((env1 - env2) - 0.001612) * sMul, 0);
+}
+
+// attackAmount/sustainAmount = -1..1, link = 0..1
+
+tsBallistics(sLR, attackAmount, sustainAmount, link)
+{
+	History		  tsbdummy(0);
+	aP			= attackFilter(sLR);
+	sP			= sustainFilter(sLR);
+				// * 124 = +/- 15 dB attack envelope
+	attDb		= attackAmount * 124;
+	attEnvDb	= aP * attDb;
+				// * 92 = +/- 20 dB sustain envelope
+	susDb		= sustainAmount * 92;
+	susEnvDb	= sP * susDb;
+				// mux envelopes
+	fullEnvDb	= maximum(attEnvDb + (mix(susEnvDb, (susEnvDb - (aP * (susDb * 0.33333333))), link)), -126);
+	fullEnvLin	= dbtoaApprox(fullEnvDb);
+	return		  fullEnvLin, fullEnvDb, attEnvDb, susEnvDb;
+}
+
+tsBallisticsEnv(sLR, attackAmount, sustainAmount, attackMul, sustainMul, aA1, aA2, aD, aMul, aMin, aClip, aDc, sD2, sMul, link)
+{
+	History		  tsbedummy(0);
+	aP			= attackFilterEnv(sLR, aA1, aA2, aD, aMul, aMin, aClip, aDc);
+	sP			= sustainFilterEnv(sLR, sD2, sMul);
+				// * 128 = +/- 15 dB attack envelope
+	attDb		= attackAmount * attackMul;
+	attEnvDb	= aP * attDb;
+				// * 84 = +/- 20 dB sustain envelope
+	susDb		= sustainAmount * sustainMul;
+	susEnvDb	= sP * susDb;
+				// mux envelopes
+	fullEnvDb	= maximum(attEnvDb + mix(susEnvDb, (susEnvDb - (aP * (susDb * 0.66666667))), link), -126);
+	fullEnvLin	= dbtoaApprox(fullEnvDb);
+	return		  fullEnvLin, fullEnvDb, attEnvDb, susEnvDb;
+}
+
+//	//	//	compander
 
 companderAverager(x0, companderCrect, T)
 {

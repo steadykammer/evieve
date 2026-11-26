@@ -68,6 +68,7 @@
 	<seealsolist>
 		<seealso name="evi.clipper~"> </seealso>
 		<seealso name="evi.softclip~"> </seealso>
+		<seealso name="evi.transient~"> </seealso>
 		<seealso name="evi.clipasym~"> </seealso>
 		<seealso name="evi.shaper~"> </seealso>
 		<seealso name="evi.warmer~"> </seealso>
