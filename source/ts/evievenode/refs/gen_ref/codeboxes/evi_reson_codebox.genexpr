@@ -10,7 +10,7 @@ Param   compensate(0, min=0, max=1);// addition to MSP version, gain compensate 
 comp    = int(compensate);
 
 // MSP ordering of inputs, and like MSP gain is still linear here!
-// params: 'compensate' is flag 0/1, 'smooth' is time in ms
+// 'compensate' ('comp') is flag 0/1, 'smooth' param is time in ms
 
                    // input, gain,  Hz,  Q
 out1    = eviFilterReson(in1, in2, in3, in4, comp, smooth=smooth);

@@ -204,13 +204,13 @@ eviQuadOscSync(frequency, reset)
 }
 
 // quad osc from a tpt filter, reset resets states
-tptSvfQuadOsc(cutoff, sync, reset, soft=0.1)
+tptSvfQuadOsc(cutoff, sync, reset, soft=0.1)	// sync and soft are weird
 {
 	History	s1(0), s2(-1);		// init at sin and cos phases
     History prev_cf(0);
     softSync = 0;
 
-    // do not use
+    // naive
     if (reset) {
         s1 = 0;
         s2 = -1;
@@ -236,7 +236,7 @@ tptSvfQuadOsc(cutoff, sync, reset, soft=0.1)
     g       = tanApprox3(PI * corr_cf / SAMPLERATE);
     // and A corrected for scaling
     A       = 1 / (1 + g*g);	// R = 0;
-    d       = 0.000001;
+    d       = 0.000000000001;   // very interesting to mess with, 'damp'/'decay'
 
 	// no input
 	yH	= (-g * s1 - s2) * A;

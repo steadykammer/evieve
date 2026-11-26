@@ -123,7 +123,7 @@ xMega(X, xCONST=SQRT1_2)	// sqrt1_2 or ln2 or log10e	// who says pete ?
 	return dcblock(clamp(X, -MEGA, MEGA));
 }
 
-xSgn(x) // no zero
+xSgn(x) // there was a reason i did this, cannot remember
 {
   return (0 < x) - (x < 0);
 }

@@ -2904,8 +2904,8 @@
                             },
                             "right": {
                                 "type": "Literal",
-                                "value": 0.000001,
-                                "raw": "0.000001",
+                                "value": 1e-12,
+                                "raw": "0.000000000001",
                                 "gen_kind": "float"
                             }
                         }

@@ -4,7 +4,7 @@
         "appversion": {
             "major": 9,
             "minor": 2,
-            "revision": 1,
+            "revision": 2,
             "architecture": "x64",
             "modernui": 1
         },
@@ -30,7 +30,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 1,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -187,7 +187,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -468,7 +468,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -577,7 +577,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -723,7 +723,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -1259,16 +1259,16 @@
                             },
                             {
                                 "box": {
-                                    "activebgcolor": [ 0.15, 0.15, 0.15, 1.0 ],
-                                    "activegridcolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "activebgcolor": [ 0.15, 0.17, 0.22, 1.0 ],
+                                    "activegridcolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "activelinecolor": [ 0.6189349783285454, 0.744701397656435, 0.9537501082553762, 1.0 ],
-                                    "bgcolor": [ 0.35, 0.35, 0.35, 1.0 ],
+                                    "bgcolor": [ 0.24, 0.26, 0.31, 1.0 ],
                                     "grid": 3,
-                                    "gridcolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "gridcolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "horizonal_divisions": 8,
                                     "horizontal_divisions": 8,
                                     "id": "obj-16",
-                                    "linecolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "linecolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "maxclass": "live.scope~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -1309,8 +1309,8 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 10.0, 70.0, 660.0, 22.0 ],
-                                    "text": "If you wanted to roll your own LPG, you could do something like this...",
+                                    "patching_rect": [ 10.0, 70.0, 685.0, 22.0 ],
+                                    "text": "If you wanted to roll your own LPG, you could do something like this... Thanks to Rodrigo Constanzo for inspiring this.",
                                     "varname": "digest_comment"
                                 }
                             },
@@ -1564,7 +1564,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 1,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -1689,7 +1689,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -2665,7 +2665,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -2743,16 +2743,16 @@
                             },
                             {
                                 "box": {
-                                    "activebgcolor": [ 0.15, 0.15, 0.15, 1.0 ],
-                                    "activegridcolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "activebgcolor": [ 0.15, 0.17, 0.22, 1.0 ],
+                                    "activegridcolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "activelinecolor": [ 0.6189349783285454, 0.744701397656435, 0.9537501082553762, 1.0 ],
-                                    "bgcolor": [ 0.35, 0.35, 0.35, 1.0 ],
+                                    "bgcolor": [ 0.24, 0.26, 0.31, 1.0 ],
                                     "grid": 3,
-                                    "gridcolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "gridcolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "horizonal_divisions": 8,
                                     "horizontal_divisions": 8,
                                     "id": "obj-8",
-                                    "linecolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "linecolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "maxclass": "live.scope~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -2788,16 +2788,16 @@
                             },
                             {
                                 "box": {
-                                    "activebgcolor": [ 0.15, 0.15, 0.15, 1.0 ],
-                                    "activegridcolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "activebgcolor": [ 0.15, 0.17, 0.22, 1.0 ],
+                                    "activegridcolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "activelinecolor": [ 0.6189349783285454, 0.744701397656435, 0.9537501082553762, 1.0 ],
-                                    "bgcolor": [ 0.35, 0.35, 0.35, 1.0 ],
+                                    "bgcolor": [ 0.24, 0.26, 0.31, 1.0 ],
                                     "grid": 3,
-                                    "gridcolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "gridcolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "horizonal_divisions": 8,
                                     "horizontal_divisions": 8,
                                     "id": "obj-27",
-                                    "linecolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "linecolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "maxclass": "live.scope~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -2898,7 +2898,7 @@
                                     "angle": 270.0,
                                     "background": 1,
                                     "border": 1,
-                                    "bordercolor": [ 0.85, 0.85, 0.85, 1.0 ],
+                                    "bordercolor": [ 0.9, 0.9, 0.9, 1.0 ],
                                     "grad1": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                     "grad2": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                     "id": "obj-65",
@@ -3160,7 +3160,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 1,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -3188,16 +3188,16 @@
                             },
                             {
                                 "box": {
-                                    "activebgcolor": [ 0.15, 0.15, 0.15, 1.0 ],
-                                    "activegridcolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "activebgcolor": [ 0.15, 0.17, 0.22, 1.0 ],
+                                    "activegridcolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "activelinecolor": [ 0.6189349783285454, 0.744701397656435, 0.9537501082553762, 1.0 ],
-                                    "bgcolor": [ 0.35, 0.35, 0.35, 1.0 ],
+                                    "bgcolor": [ 0.24, 0.26, 0.31, 1.0 ],
                                     "grid": 3,
-                                    "gridcolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "gridcolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "horizonal_divisions": 8,
                                     "horizontal_divisions": 8,
                                     "id": "obj-21",
-                                    "linecolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "linecolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "maxclass": "live.scope~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -3267,7 +3267,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -3749,7 +3749,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -4228,7 +4228,7 @@
                                     "angle": 270.0,
                                     "background": 1,
                                     "border": 2,
-                                    "bordercolor": [ 0.15, 0.15, 0.15, 1.0 ],
+                                    "bordercolor": [ 0.15, 0.17, 0.22, 1.0 ],
                                     "grad1": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 0.0 ],
                                     "grad2": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 0.0 ],
                                     "id": "obj-41",
@@ -4251,7 +4251,7 @@
                                     "angle": 270.0,
                                     "background": 1,
                                     "border": 2,
-                                    "bordercolor": [ 0.15, 0.15, 0.15, 1.0 ],
+                                    "bordercolor": [ 0.15, 0.17, 0.22, 1.0 ],
                                     "grad1": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 0.0 ],
                                     "grad2": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 0.0 ],
                                     "id": "obj-40",
@@ -4535,7 +4535,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 1,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -4559,7 +4559,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -5391,7 +5391,7 @@
                                                     "timestretch": 1,
                                                     "mode": "basic",
                                                     "quality": "good",
-                                                    "speed": 1.0
+                                                    "speed": 0.6000000238418579
                                                 }
                                             }
                                         ]
@@ -5610,16 +5610,16 @@
                             },
                             {
                                 "box": {
-                                    "activebgcolor": [ 0.15, 0.15, 0.15, 1.0 ],
-                                    "activegridcolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "activebgcolor": [ 0.15, 0.17, 0.22, 1.0 ],
+                                    "activegridcolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "activelinecolor": [ 0.6189349783285454, 0.744701397656435, 0.9537501082553762, 1.0 ],
-                                    "bgcolor": [ 0.35, 0.35, 0.35, 1.0 ],
+                                    "bgcolor": [ 0.24, 0.26, 0.31, 1.0 ],
                                     "grid": 3,
-                                    "gridcolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "gridcolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "horizonal_divisions": 8,
                                     "horizontal_divisions": 8,
                                     "id": "obj-19",
-                                    "linecolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "linecolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "maxclass": "live.scope~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -5889,7 +5889,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 1,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -5940,7 +5940,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -6041,7 +6041,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -6281,7 +6281,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -7077,16 +7077,16 @@
                             },
                             {
                                 "box": {
-                                    "activebgcolor": [ 0.15, 0.15, 0.15, 1.0 ],
-                                    "activegridcolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "activebgcolor": [ 0.15, 0.17, 0.22, 1.0 ],
+                                    "activegridcolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "activelinecolor": [ 0.6189349783285454, 0.744701397656435, 0.9537501082553762, 1.0 ],
-                                    "bgcolor": [ 0.35, 0.35, 0.35, 1.0 ],
+                                    "bgcolor": [ 0.24, 0.26, 0.31, 1.0 ],
                                     "grid": 3,
-                                    "gridcolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "gridcolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "horizonal_divisions": 8,
                                     "horizontal_divisions": 8,
                                     "id": "obj-8",
-                                    "linecolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "linecolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "maxclass": "live.scope~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -7119,16 +7119,16 @@
                             },
                             {
                                 "box": {
-                                    "activebgcolor": [ 0.15, 0.15, 0.15, 1.0 ],
-                                    "activegridcolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "activebgcolor": [ 0.15, 0.17, 0.22, 1.0 ],
+                                    "activegridcolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "activelinecolor": [ 0.6189349783285454, 0.744701397656435, 0.9537501082553762, 1.0 ],
-                                    "bgcolor": [ 0.35, 0.35, 0.35, 1.0 ],
+                                    "bgcolor": [ 0.24, 0.26, 0.31, 1.0 ],
                                     "grid": 3,
-                                    "gridcolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "gridcolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "horizonal_divisions": 8,
                                     "horizontal_divisions": 8,
                                     "id": "obj-12",
-                                    "linecolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "linecolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "maxclass": "live.scope~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -7165,7 +7165,7 @@
                                     "angle": 270.0,
                                     "background": 1,
                                     "border": 2,
-                                    "bordercolor": [ 0.15, 0.15, 0.15, 1.0 ],
+                                    "bordercolor": [ 0.15, 0.17, 0.22, 1.0 ],
                                     "grad1": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 0.0 ],
                                     "grad2": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 0.0 ],
                                     "id": "obj-42",
@@ -7188,7 +7188,7 @@
                                     "angle": 270.0,
                                     "background": 1,
                                     "border": 2,
-                                    "bordercolor": [ 0.15, 0.15, 0.15, 1.0 ],
+                                    "bordercolor": [ 0.15, 0.17, 0.22, 1.0 ],
                                     "grad1": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 0.0 ],
                                     "grad2": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 0.0 ],
                                     "id": "obj-41",
@@ -7211,7 +7211,7 @@
                                     "angle": 270.0,
                                     "background": 1,
                                     "border": 2,
-                                    "bordercolor": [ 0.15, 0.15, 0.15, 1.0 ],
+                                    "bordercolor": [ 0.15, 0.17, 0.22, 1.0 ],
                                     "grad1": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 0.0 ],
                                     "grad2": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 0.0 ],
                                     "id": "obj-40",
@@ -7532,7 +7532,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 1,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -7590,7 +7590,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 1,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -7692,7 +7692,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -8109,16 +8109,16 @@
                             },
                             {
                                 "box": {
-                                    "activebgcolor": [ 0.15, 0.15, 0.15, 1.0 ],
-                                    "activegridcolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "activebgcolor": [ 0.15, 0.17, 0.22, 1.0 ],
+                                    "activegridcolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "activelinecolor": [ 0.6189349783285454, 0.744701397656435, 0.9537501082553762, 1.0 ],
-                                    "bgcolor": [ 0.35, 0.35, 0.35, 1.0 ],
+                                    "bgcolor": [ 0.24, 0.26, 0.31, 1.0 ],
                                     "grid": 3,
-                                    "gridcolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "gridcolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "horizonal_divisions": 8,
                                     "horizontal_divisions": 8,
                                     "id": "obj-6",
-                                    "linecolor": [ 0.20868053195387726, 0.2086804741973305, 0.20868048929003885, 1.0 ],
+                                    "linecolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "maxclass": "live.scope~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -8330,7 +8330,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 1,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -8655,7 +8655,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -9090,7 +9090,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },

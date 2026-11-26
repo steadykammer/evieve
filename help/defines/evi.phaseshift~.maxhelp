@@ -4,7 +4,7 @@
         "appversion": {
             "major": 9,
             "minor": 2,
-            "revision": 1,
+            "revision": 2,
             "architecture": "x64",
             "modernui": 1
         },
@@ -67,7 +67,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 1,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -125,7 +125,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 1,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -235,7 +235,7 @@
                                         }
                                     },
                                     "text": "<link href=\"; max openhelp phaseshift~\">phaseshift~</link>",
-                                    "textcolor": [ 0.85, 0.85, 0.85, 1.0 ]
+                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                 }
                             },
                             {
@@ -682,7 +682,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 1,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -1120,7 +1120,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 1,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -1365,7 +1365,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -1592,7 +1592,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 1,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -1837,7 +1837,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -1869,7 +1869,7 @@
                                             },
                                             {
                                                 "box": {
-                                                    "code": "\r\n// evi_phasehift is one of the evieve tpt svf filters available here:\r\nrequire(\"evi_svfs_tpt_filters.genexpr\");\r\n\r\n\r\nParam   smooth(0., min=0, max=333);\r\n\r\n\r\nx       = noise();\r\n\r\n\r\n// the 'eviFilterAllpassNorm()' function\r\n// is the equivalent of [evi.phaseshift~]\r\n                           // In   Hz    Q    ms\r\nPS    = eviFilterAllpassNorm(x, in1, in2, smooth=smooth);\r\n\r\n\r\nout1    = x + PS;\r\n\r\n",
+                                                    "code": "\r\n// evi_phasehift is one of the evieve tpt svf filters available here:\r\nrequire(\"evi_svfs_tpt_filters.genexpr\");\r\n\r\n\r\nParam   smooth(0., min=0, max=333);\r\n\r\n\r\nx       = noise();\r\n\r\n\r\n// the 'eviFilterAllpassNorm()' function\r\n// is the equivalent of [evi.phaseshift~]\r\n                          // In  Hz   Q    ms\r\nPS    = eviFilterAllpassNorm(x, in1, in2, smooth=smooth);\r\n\r\n\r\nout1    = x + PS;\r\n\r\n",
                                                     "fontface": 0,
                                                     "fontname": "<Monospaced>",
                                                     "fontsize": 12.0,
@@ -2025,7 +2025,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 1,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
