@@ -4,12 +4,13 @@
         "appversion": {
             "major": 9,
             "minor": 2,
-            "revision": 0,
+            "revision": 2,
             "architecture": "x64",
             "modernui": 1
         },
         "classnamespace": "box",
         "rect": [ 63.0, 131.0, 974.0, 555.0 ],
+        "bglocked": 1,
         "gridonopen": 2,
         "subpatcher_template": "sub",
         "integercoordinates": 1,
@@ -90,7 +91,7 @@
                     "maxclass": "outlet",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 273.0, 487.0, 30.0, 30.0 ]
+                    "patching_rect": [ 265.0, 487.0, 30.0, 30.0 ]
                 }
             },
             {
@@ -101,7 +102,7 @@
                     "maxclass": "outlet",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 323.0, 487.0, 30.0, 30.0 ]
+                    "patching_rect": [ 306.0, 487.0, 30.0, 30.0 ]
                 }
             },
             {
@@ -112,18 +113,18 @@
                     "maxclass": "outlet",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 373.0, 487.0, 30.0, 30.0 ]
+                    "patching_rect": [ 348.0, 487.0, 30.0, 30.0 ]
                 }
             },
             {
                 "box": {
                     "id": "obj-21",
                     "maxclass": "newobj",
-                    "numinlets": 3,
+                    "numinlets": 4,
                     "numoutlets": 1,
                     "outlettype": [ "multichannelsignal" ],
-                    "patching_rect": [ 373.0, 403.0, 119.0, 22.0 ],
-                    "text": "mc.pack~ 3"
+                    "patching_rect": [ 348.0, 403.0, 144.0, 22.0 ],
+                    "text": "mc.pack~ 4"
                 }
             },
             {
@@ -151,13 +152,12 @@
             {
                 "box": {
                     "id": "obj-18",
-                    "linecount": 2,
                     "maxclass": "newobj",
                     "numinlets": 1,
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
-                    "patching_rect": [ 223.0, 34.0, 314.0, 35.0 ],
-                    "text": "patcherargs @saturation 1 @drive 0.5 @resetauto 1 @bandsmix 0.5 @smooth 22.666 @freqsmooth 10."
+                    "patching_rect": [ 223.0, 40.0, 314.0, 22.0 ],
+                    "text": "patcherargs @saturation 1"
                 }
             },
             {
@@ -246,7 +246,7 @@
                     "maxclass": "inlet",
                     "numinlets": 0,
                     "numoutlets": 1,
-                    "outlettype": [ "" ],
+                    "outlettype": [ "signal" ],
                     "patching_rect": [ 275.0, 101.0, 30.0, 30.0 ]
                 }
             },
@@ -258,7 +258,7 @@
                     "maxclass": "inlet",
                     "numinlets": 0,
                     "numoutlets": 1,
-                    "outlettype": [ "" ],
+                    "outlettype": [ "signal" ],
                     "patching_rect": [ 223.0, 101.0, 30.0, 30.0 ]
                 }
             },
@@ -278,8 +278,8 @@
                     "id": "obj-1",
                     "maxclass": "newobj",
                     "numinlets": 4,
-                    "numoutlets": 6,
-                    "outlettype": [ "signal", "signal", "signal", "signal", "signal", "signal" ],
+                    "numoutlets": 7,
+                    "outlettype": [ "signal", "signal", "signal", "signal", "signal", "signal", "signal" ],
                     "patching_rect": [ 223.0, 349.0, 269.0, 22.0 ],
                     "text": "gen~ evi_freqshift_hilbert.gendsp"
                 }
@@ -330,24 +330,12 @@
             },
             {
                 "box": {
-                    "hidden": 1,
-                    "id": "obj-16",
-                    "linecount": 6,
-                    "maxclass": "comment",
-                    "numinlets": 1,
-                    "numoutlets": 0,
-                    "patching_rect": [ 494.0, 338.0, 392.0, 87.0 ],
-                    "text": "Param \tsaturation(0, min=0, max=1);\t\t// 0/1 off/on, default off\nParam\t drive(0.5, min=0, max=2);\t\t\t// % 0..1.. , if sat on\nParam\t resetauto(1, min=0, max=1);\t\t\t// 0/1 off/on, default on\nParam \tbandsmix(0.5, min=0, max=1);\t\t// % 0..1, default equal mix\nParam \tsmooth(22.666, min=0, max=333);\t\t// ms\nParam\t freqsmooth(20, min=0, max=666);\t\t// ms"
-                }
-            },
-            {
-                "box": {
                     "id": "obj-41",
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 405.0, 492.0, 131.0, 20.0 ],
-                    "text": "cos / sin / sync"
+                    "patching_rect": [ 380.0, 492.0, 157.0, 20.0 ],
+                    "text": "cos / sin / sync / resetramp"
                 }
             },
             {
@@ -356,7 +344,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 307.0, 519.0, 62.0, 20.0 ],
+                    "patching_rect": [ 290.0, 519.0, 62.0, 20.0 ],
                     "text": "LSB",
                     "textjustification": 1
                 }
@@ -367,7 +355,7 @@
                     "maxclass": "comment",
                     "numinlets": 1,
                     "numoutlets": 0,
-                    "patching_rect": [ 257.0, 519.0, 62.0, 20.0 ],
+                    "patching_rect": [ 249.0, 519.0, 62.0, 20.0 ],
                     "text": "USB",
                     "textjustification": 1
                 }
@@ -412,9 +400,42 @@
                     "patching_rect": [ 321.0, 332.0, 21.0, 20.0 ],
                     "text": "±"
                 }
+            },
+            {
+                "box": {
+                    "background": 1,
+                    "hidden": 1,
+                    "id": "obj-37",
+                    "linecount": 2,
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 539.0, 35.0, 295.0, 33.0 ],
+                    "text": "evievedoc @drive 0.5 @resetauto 1 @bandsmix 0.5 @smooth 22.666 @freqsmooth 10.",
+                    "varname": "evievedoc"
+                }
+            },
+            {
+                "box": {
+                    "background": 1,
+                    "hidden": 1,
+                    "id": "obj-16",
+                    "linecount": 6,
+                    "maxclass": "comment",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 494.0, 338.0, 392.0, 87.0 ],
+                    "text": "Param     saturation(0, min=0, max=1);        // 0/1 off/on, default off\nParam     drive(0.5, min=0, max=2);            // % 0..1.. , if sat on\nParam     resetauto(1, min=0, max=1);            // 0/1 off/on, default on\nParam     bandsmix(0.5, min=0, max=1);        // % 0..1, default equal mix\nParam     smooth(22.666, min=0, max=333);        // ms\nParam     freqsmooth(10, min=0, max=666);        // ms"
+                }
             }
         ],
         "lines": [
+            {
+                "patchline": {
+                    "destination": [ "obj-21", 3 ],
+                    "source": [ "obj-1", 6 ]
+                }
+            },
             {
                 "patchline": {
                     "destination": [ "obj-21", 2 ],

@@ -1,5 +1,5 @@
 
-// high quality sine oscillator for modulation purposes
+// basic sine oscillator for modulation purposes
 // with sample accurate & clickless automatic phase reset when Hz input is @zero
 
 // @see also:
@@ -23,6 +23,7 @@ modSinOscApprox(thisphase)
 
 History	autoreset(1);
 Param	resetauto(1, min=0, max=1);				// 0/1 off/on, default on
+Param   aux(0, min=0, max=1);                   // out2 is raw osc (0) or reset ramp (1)
 
 Param	scale(1., min=0);						// linear multiply theOsc output to range
 Param	offset(0.);								// offset add theOsc to range
@@ -35,6 +36,7 @@ smoothsamps	= smoothsecs*samplerate;
 smoothfreq	= mstosamps(freqsmooth);
 rauto		= int(resetauto);
 resettime	= maximum(smoothsamps * 2, vectorsize * 8);
+ax          = bool(aux);
 
 hz		= in1;
 reset	= delta(in2) < 0;						// manual reset, will click, but useful if Hz @ zero
@@ -54,6 +56,6 @@ autoreset	= rauto ? ((change(rrn == 1) > 0) * (static == 0)) : 0;	// end of down
 
 theOsc		= modSinOscApprox(sync);
 
-out1		= ((theOsc * theAmp) + theAdd) * resetramp;
-out2        = theOsc;                           // raw aux
+out1		= ((theOsc * theAmp) + theAdd) * resetramp; // resetramp problem: cannot use @offset on load :-(
+out2        = ax ? resetramp : theOsc;          // raw aux (0) or reset ramp (1)
 

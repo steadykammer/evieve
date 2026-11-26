@@ -67,7 +67,7 @@
 				3 Channels: Quad Osc Cos / Quad Osc Sin / Sync 0..1
 			</digest>
 			<description>
-				Three utility audio channels on a single 3-channel multichannel signal cable. Quad Osc Cos / Quad Osc Sin / Sync 0..1. These can be useful for synchronising downstream processing.
+				Four utility audio channels on a single 4-channel multichannel signal cable. Quad Osc Cos / Quad Osc Sin / Sync 0..1, Ramp 0..1. These can be useful for synchronising downstream processing.
 			</description>
 		</outlet>
 	</outletlist>

@@ -36,6 +36,17 @@
         </geninlet>
     </geninletlist>
     <attributelist>
+        <attribute name='aux' type='int' get='0' set='1'>
+            <digest>
+                @min 0, @max 1
+            </digest>
+            <description>
+                Aux (far right) outlet outputs either Raw Osc -1..1 (0, default) or phase Reset Ramp 0..1 (1).
+            </description>
+            <attributelist>
+                <attribute name='default' type='int' value='0' />
+            </attributelist>
+        </attribute>
         <attribute name='freqsmooth' type='float' get='0' set='1'>
             <digest>
                 @min 0, @max 666

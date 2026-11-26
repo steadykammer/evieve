@@ -12,6 +12,10 @@ let overideWidthInit = 0;
 if (jsarguments.length > 2) {
   overideWidthInit = jsarguments[2];
 }
+let overideXInit = 0;
+if (jsarguments.length > 3) {
+  overideXInit = jsarguments[3];
+}
 const thisPatcher = patcher;
 const thisBox = box;
 thisBox.message("border", 0);
@@ -35,7 +39,11 @@ function paint() {
     if (isFirstTime) {
       const widthHeight = mgraphics.text_measure(objectNameArgument);
       if (overideWidthInit > 0) {
-        thisBox.message("patching_rect", 10, 10, overideWidthInit, widthHeight[1]);
+        if (overideXInit > 0) {
+          thisBox.message("patching_rect", overideXInit, 10, overideWidthInit, widthHeight[1]);
+        } else {
+          thisBox.message("patching_rect", 10, 10, overideWidthInit, widthHeight[1]);
+        }
       } else {
         thisBox.message("patching_rect", 10, 10, widthHeight[0] + 10, widthHeight[1]);
       }

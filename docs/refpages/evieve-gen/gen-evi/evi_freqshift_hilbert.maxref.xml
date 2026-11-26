@@ -162,7 +162,7 @@
                 Smoothing amount in ms for the frequency shifting 2nd inlet. Because FM signal rate control (inlet 3) is merged with the smoothed freq shift amount after this smoothing factor, the smoothing need not be turned off (0) when using audio rate FM if not wished for.
             </description>
             <attributelist>
-                <attribute name='default' type='float' value='20.' />
+                <attribute name='default' type='float' value='10.' />
             </attributelist>
         </attribute>
         <attribute name='resetauto' type='int' get='0' set='1'>

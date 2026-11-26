@@ -91,6 +91,14 @@
             "type": "float",
             "optional": 1,
             "digest": "Osc Sync Phase 0..1, this can be useful for synchronising downstream processing."
+        },
+        {
+            "id": 7,
+            "name": "reset",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "",
+            "digest": "Phase Reset Ramp 0..1, this can be useful for synchronising downstream processing."
         }
     ],
     "attributes": [
@@ -201,7 +209,7 @@
             "description": "Smoothing amount in ms for the frequency shifting 2nd inlet. Because FM signal rate control (inlet 3) is merged with the smoothed freq shift amount after this smoothing factor, the smoothing need not be turned off (0) when using audio rate FM if not wished for.",
             "default": {
                 "type": "float",
-                "value": "20."
+                "value": "10."
             }
         },
         {
