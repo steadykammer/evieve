@@ -14,8 +14,8 @@ Param	damplow(0., min=-1, max=1);						// % ± 1
 Param	mode(0, min=0, max=2);							// int 0/1/2, *)
 kout	= int(mode);
 
-gLow,	kLow	= rcDampCoeffsNoTilde(cutofflow, damplow, kout, AUDIO_SR=HOST_SR);
-gHigh,	kHigh	= rcDampCoeffsNoTilde(cutoffhigh, damphigh, kout, AUDIO_SR=HOST_SR);
+gLow,	kLow	= rcDampCoeffsNoTilde(cutofflow, damplow, kout, REAL_SR=HOST_SR);
+gHigh,	kHigh	= rcDampCoeffsNoTilde(cutoffhigh, damphigh, kout, REAL_SR=HOST_SR);
 
 out1	= gLow;
 out2	= kLow;

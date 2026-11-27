@@ -3,14 +3,15 @@
         "fileversion": 1,
         "appversion": {
             "major": 9,
-            "minor": 2,
-            "revision": 1,
+            "minor": 3,
+            "revision": 0,
             "architecture": "x64",
             "modernui": 1
         },
         "classnamespace": "box",
         "rect": [ 31.0, 81.0, 1139.0, 820.0 ],
         "gridonopen": 2,
+        "snaptopixelonopen": 1,
         "toolbarvisible": 0,
         "lefttoolbarpinned": 2,
         "toptoolbarpinned": 2,
@@ -21,7 +22,6 @@
         "showrootpatcherontab": 0,
         "showontab": 0,
         "helpsidebarclosed": 1,
-        "integercoordinates": 1,
         "title": "evieve Compare: Biquads / SVFs",
         "boxes": [
             {
@@ -79,18 +79,18 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 2,
-                            "revision": 1,
+                            "minor": 3,
+                            "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 31.0, 107.0, 1139.0, 794.0 ],
+                        "rect": [ 0.0, 26.0, 1139.0, 794.0 ],
                         "bglocked": 1,
                         "gridonopen": 2,
+                        "snaptopixelonopen": 1,
                         "subpatcher_template": "sub",
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [
                             {
                                 "box": {
@@ -114,7 +114,7 @@
                                         }
                                     },
                                     "text": "TPT (ZDF) <link href=\"; max openhelp doesnotexist\">Bibliography</link>",
-                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                 }
                             },
                             {
@@ -128,8 +128,8 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 1,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -170,8 +170,8 @@
                                                         "fileversion": 1,
                                                         "appversion": {
                                                             "major": 9,
-                                                            "minor": 2,
-                                                            "revision": 1,
+                                                            "minor": 3,
+                                                            "revision": 0,
                                                             "architecture": "x64",
                                                             "modernui": 1
                                                         },
@@ -215,7 +215,7 @@
                                                                         }
                                                                     },
                                                                     "text": "Annoyingly NI change the address of the book whenever he updates it, so you might need to google to get the latest version. If it is not there, try: <link href=\"; max launchbrowser https://www.discodsp.net/VAFilterDesign_2.1.2.pdf\">https://www.discodsp.net/VAFilterDesign_2.1.2.pdf</link>, but it is unclear if this will be updated in the future.",
-                                                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                                                 }
                                                             },
                                                             {
@@ -255,7 +255,7 @@
                                                                         }
                                                                     },
                                                                     "text": "<link href=\"; max launchbrowser https://www.native-instruments.com/fileadmin/ni_media/downloads/pdf/VAFilterDesign_2.1.2.pdf\">https://www.native-instruments.com/fileadmin/ni_media/downloads/pdf/VAFilterDesign_2.1.2.pdf</link>",
-                                                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                                                 }
                                                             },
                                                             {
@@ -283,7 +283,7 @@
                                                                         }
                                                                     },
                                                                     "text": "<link href=\"; max launchbrowser https://urs.silvrback.com/one-pole-monster\">https://urs.silvrback.com/one-pole-monster</link>",
-                                                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                                                 }
                                                             },
                                                             {
@@ -323,7 +323,7 @@
                                                                         }
                                                                     },
                                                                     "text": "<link href=\"; max launchbrowser https://urs.silvrback.com\">https://urs.silvrback.com</link>",
-                                                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                                                 }
                                                             },
                                                             {
@@ -351,7 +351,7 @@
                                                                         }
                                                                     },
                                                                     "text": "<link href=\"; max launchbrowser https://github.com/google/music-synthesizer-for-android/blob/master/lab/Second%20order%20sections%20in%20matrix%20form.ipynb\">https://github.com/google/music-synthesizer-for-android/blob/master/lab/Second%20order%20sections%20in%20matrix%20form.ipynb</link>",
-                                                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                                                 }
                                                             },
                                                             {
@@ -391,7 +391,7 @@
                                                                         }
                                                                     },
                                                                     "text": "<link href=\"; max launchbrowser https://github.com/google/music-synthesizer-for-android/blob/master/lab/Zero%20delay%20the%20easy%20way.ipynb\">https://github.com/google/music-synthesizer-for-android/blob/master/lab/Zero%20delay%20the%20easy%20way.ipynb</link>",
-                                                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                                                 }
                                                             },
                                                             {
@@ -431,7 +431,7 @@
                                                                         }
                                                                     },
                                                                     "text": "<link href=\"; max launchbrowser http://www.dafx14.fau.de/papers/dafx14_aaron_wishnick_time_varying_filters_for_.pdf\">http://www.dafx14.fau.de/papers/dafx14_aaron_wishnick_time_varying_filters_for_.pdf</link>",
-                                                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                                                 }
                                                             },
                                                             {
@@ -472,7 +472,7 @@
                                                                         }
                                                                     },
                                                                     "text": "<link href=\"; max launchbrowser https://cytomic.com/files/dsp/SvfLinearTrapOptimised2.pdf\">https://cytomic.com/files/dsp/SvfLinearTrapOptimised2.pdf</link>",
-                                                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                                                 }
                                                             },
                                                             {
@@ -512,7 +512,7 @@
                                                                         }
                                                                     },
                                                                     "text": "<link href=\"; max launchbrowser http://cytomic.com/technical-papers\">http://cytomic.com/technical-papers</link>",
-                                                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                                                 }
                                                             },
                                                             {
@@ -551,15 +551,15 @@
                                                                         "fileversion": 1,
                                                                         "appversion": {
                                                                             "major": 9,
-                                                                            "minor": 2,
-                                                                            "revision": 1,
+                                                                            "minor": 3,
+                                                                            "revision": 0,
                                                                             "architecture": "x64",
                                                                             "modernui": 1
                                                                         },
                                                                         "classnamespace": "box",
                                                                         "rect": [ 175.0, 245.0, 880.0, 521.0 ],
+                                                                        "snaptopixelonopen": 1,
                                                                         "subpatcher_template": "<none>",
-                                                                        "integercoordinates": 1,
                                                                         "boxes": [
                                                                             {
                                                                                 "box": {
@@ -831,16 +831,16 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 1,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "dsp.gen",
                                         "rect": [ 408.0, 361.0, 738.0, 481.0 ],
                                         "gridonopen": 2,
+                                        "snaptopixelonopen": 1,
                                         "subpatcher_template": "sub",
-                                        "integercoordinates": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -849,7 +849,6 @@
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
                                                     "patching_rect": [ 336.0, 71.0, 201.0, 20.0 ],
-                                                    "presentation_linecount": 2,
                                                     "text": "(right-click for reference pages)"
                                                 }
                                             },
@@ -1009,7 +1008,7 @@
                                         }
                                     },
                                     "text": "Scroll to the bottom 'See Also' section of the <link href=\"; max html_ref evi_svfs\">evi_svfs.genexpr</link> reference page and you will find links to all of the different SVF GenExpr code files in evieve, as well as a link to the Biquads code.",
-                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                 }
                             },
                             {
@@ -1035,16 +1034,16 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 1,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 34.0, 100.0, 868.0, 579.0 ],
                                         "gridonopen": 2,
+                                        "snaptopixelonopen": 1,
                                         "subpatcher_template": "sub",
-                                        "integercoordinates": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -1219,16 +1218,16 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 1,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 34.0, 100.0, 868.0, 383.0 ],
                                         "gridonopen": 2,
+                                        "snaptopixelonopen": 1,
                                         "subpatcher_template": "sub",
-                                        "integercoordinates": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -1533,18 +1532,18 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 2,
-                            "revision": 1,
+                            "minor": 3,
+                            "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 1139.0, 794.0 ],
+                        "rect": [ 31.0, 107.0, 1139.0, 794.0 ],
                         "bglocked": 1,
                         "gridonopen": 2,
+                        "snaptopixelonopen": 1,
                         "subpatcher_template": "sub",
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [
                             {
                                 "box": {
@@ -1590,8 +1589,8 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 1,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -1720,16 +1719,16 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 1,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 34.0, 100.0, 313.0, 460.0 ],
                                         "gridonopen": 2,
+                                        "snaptopixelonopen": 1,
                                         "subpatcher_template": "sub",
-                                        "integercoordinates": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -1992,21 +1991,21 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 1,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 0.0, 66.0, 1245.0, 766.0 ],
                                         "gridonopen": 2,
+                                        "snaptopixelonopen": 1,
                                         "lefttoolbarpinned": 2,
                                         "toptoolbarpinned": 2,
                                         "righttoolbarpinned": 2,
                                         "bottomtoolbarpinned": 2,
                                         "toolbars_unpinned_last_save": 15,
                                         "subpatcher_template": "sub",
-                                        "integercoordinates": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -2029,7 +2028,7 @@
                                                         }
                                                     },
                                                     "text": "from the <link href=\"; max html_ref evi_biquads_filters\">evi_biquads_filters.genexpr</link> file",
-                                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                                 }
                                             },
                                             {
@@ -2055,7 +2054,7 @@
                                                     "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "patching_rect": [ 459.0, 486.0, 133.0, 57.0 ],
+                                                    "patching_rect": [ 445.0, 486.0, 133.0, 57.0 ],
                                                     "text": "SVF filter,\n2 memories,\n4 *",
                                                     "textjustification": 1
                                                 }
@@ -2099,7 +2098,7 @@
                                                     "numinlets": 1,
                                                     "numoutlets": 1,
                                                     "outlettype": [ "signal" ],
-                                                    "patching_rect": [ 593.0, 321.0, 623.0, 414.0 ]
+                                                    "patching_rect": [ 580.0, 321.0, 634.0, 414.0 ]
                                                 }
                                             },
                                             {
@@ -2116,14 +2115,14 @@
                                                     "numinlets": 1,
                                                     "numoutlets": 1,
                                                     "outlettype": [ "" ],
-                                                    "patching_rect": [ 593.0, 270.0, 176.0, 65.0 ],
+                                                    "patching_rect": [ 580.0, 270.0, 176.0, 65.0 ],
                                                     "saved_attribute_attributes": {
                                                         "textcolor": {
                                                             "expression": "themecolor.theme_textcolor"
                                                         }
                                                     },
                                                     "text": "from the <link href=\"; max html_ref evi_svfs_filters\">evi_svfs_filters.genexpr</link> file",
-                                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                                 }
                                             }
                                         ],
@@ -2311,7 +2310,7 @@
                                         }
                                     },
                                     "size": 3,
-                                    "value": 0,
+                                    "value": 2,
                                     "varname": "radiogroup[1]"
                                 }
                             },
@@ -2598,7 +2597,7 @@
                                         }
                                     },
                                     "size": 3,
-                                    "value": 1,
+                                    "value": 2,
                                     "varname": "radiogroup"
                                 }
                             },
@@ -2937,14 +2936,15 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 1,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 34.0, 100.0, 868.0, 579.0 ],
                                         "gridonopen": 2,
+                                        "snaptopixelonopen": 1,
                                         "lefttoolbarpinned": 2,
                                         "toptoolbarpinned": 2,
                                         "righttoolbarpinned": 2,
@@ -2952,7 +2952,6 @@
                                         "toolbars_unpinned_last_save": 15,
                                         "subpatcher_template": "sub",
                                         "isolateaudio": 1,
-                                        "integercoordinates": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -2990,16 +2989,16 @@
                                                         "fileversion": 1,
                                                         "appversion": {
                                                             "major": 9,
-                                                            "minor": 2,
-                                                            "revision": 1,
+                                                            "minor": 3,
+                                                            "revision": 0,
                                                             "architecture": "x64",
                                                             "modernui": 1
                                                         },
                                                         "classnamespace": "box",
                                                         "rect": [ 34.0, 100.0, 163.0, 313.0 ],
                                                         "gridonopen": 2,
+                                                        "snaptopixelonopen": 1,
                                                         "subpatcher_template": "sub",
-                                                        "integercoordinates": 1,
                                                         "boxes": [
                                                             {
                                                                 "box": {
@@ -3142,7 +3141,7 @@
                                                         }
                                                     },
                                                     "text": "Taken from the <link href=\"; max openhelp reson~\">reson~</link> helpfile",
-                                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                                 }
                                             },
                                             {
@@ -3156,14 +3155,14 @@
                                                         "fileversion": 1,
                                                         "appversion": {
                                                             "major": 9,
-                                                            "minor": 2,
-                                                            "revision": 1,
+                                                            "minor": 3,
+                                                            "revision": 0,
                                                             "architecture": "x64",
                                                             "modernui": 1
                                                         },
                                                         "classnamespace": "box",
                                                         "rect": [ 134.0, 125.0, 867.0, 823.0 ],
-                                                        "integercoordinates": 1,
+                                                        "snaptopixelonopen": 1,
                                                         "boxes": [
                                                             {
                                                                 "box": {
@@ -4192,7 +4191,7 @@
                                             "expression": "themecolor.theme_textcolor"
                                         }
                                     },
-                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                 }
                             },
                             {
@@ -4334,7 +4333,7 @@
                                         }
                                     },
                                     "text": "In this tab we compare how the Biquad and the TPT SVF handle audio rate modulation very differently. <link href=\"; max openhelp doesnotexist\">Be very careful to follow the instructions exactly as we dangerously blow up a filter</link> (spoiler alert, the Biquad) <b>and we must protect our ears</b>.",
-                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                 }
                             },
                             {
@@ -4729,8 +4728,8 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 2,
-                            "revision": 1,
+                            "minor": 3,
+                            "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -4738,9 +4737,9 @@
                         "rect": [ 0.0, 26.0, 1139.0, 794.0 ],
                         "bglocked": 1,
                         "gridonopen": 2,
+                        "snaptopixelonopen": 1,
                         "subpatcher_template": "sub",
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [
                             {
                                 "box": {
@@ -4844,16 +4843,16 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 1,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 34.0, 100.0, 449.0, 380.0 ],
                                         "gridonopen": 2,
+                                        "snaptopixelonopen": 1,
                                         "subpatcher_template": "sub",
-                                        "integercoordinates": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -5288,16 +5287,16 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 1,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "dsp.gen",
                                         "rect": [ 350.0, 100.0, 853.0, 579.0 ],
                                         "gridonopen": 2,
+                                        "snaptopixelonopen": 1,
                                         "subpatcher_template": "sub",
-                                        "integercoordinates": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -5946,16 +5945,16 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 1,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 34.0, 100.0, 304.0, 371.0 ],
                                         "gridonopen": 2,
+                                        "snaptopixelonopen": 1,
                                         "subpatcher_template": "sub",
-                                        "integercoordinates": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -6345,21 +6344,21 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 1,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 0.0, 66.0, 1186.0, 630.0 ],
                                         "gridonopen": 2,
+                                        "snaptopixelonopen": 1,
                                         "lefttoolbarpinned": 2,
                                         "toptoolbarpinned": 2,
                                         "righttoolbarpinned": 2,
                                         "bottomtoolbarpinned": 2,
                                         "toolbars_unpinned_last_save": 15,
                                         "subpatcher_template": "sub",
-                                        "integercoordinates": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -7440,7 +7439,7 @@
                                             "expression": "themecolor.theme_textcolor"
                                         }
                                     },
-                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                 }
                             },
                             {
@@ -7478,14 +7477,15 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 1,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 34.0, 100.0, 628.0, 509.0 ],
                                         "gridonopen": 2,
+                                        "snaptopixelonopen": 1,
                                         "lefttoolbarpinned": 2,
                                         "toptoolbarpinned": 2,
                                         "righttoolbarpinned": 2,
@@ -7493,7 +7493,6 @@
                                         "toolbars_unpinned_last_save": 15,
                                         "subpatcher_template": "sub",
                                         "isolateaudio": 1,
-                                        "integercoordinates": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -7520,16 +7519,16 @@
                                                         "fileversion": 1,
                                                         "appversion": {
                                                             "major": 9,
-                                                            "minor": 2,
-                                                            "revision": 1,
+                                                            "minor": 3,
+                                                            "revision": 0,
                                                             "architecture": "x64",
                                                             "modernui": 1
                                                         },
                                                         "classnamespace": "box",
                                                         "rect": [ 34.0, 100.0, 163.0, 313.0 ],
                                                         "gridonopen": 2,
+                                                        "snaptopixelonopen": 1,
                                                         "subpatcher_template": "sub",
-                                                        "integercoordinates": 1,
                                                         "boxes": [
                                                             {
                                                                 "box": {
@@ -8072,14 +8071,14 @@
                                     "maxclass": "bpatcher",
                                     "numinlets": 1,
                                     "numoutlets": 1,
-                                    "offset": [ 0.0, 0.0 ],
+                                    "offset": [ 0.0, -1626.0 ],
                                     "outlettype": [ "" ],
                                     "patcher": {
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 1,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -8087,7 +8086,7 @@
                                         "rect": [ 34.0, 96.0, 1444.0, 588.0 ],
                                         "bglocked": 1,
                                         "openinpresentation": 1,
-                                        "integercoordinates": 1,
+                                        "snaptopixelonopen": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -8460,7 +8459,7 @@
                                                     "angle": 270.0,
                                                     "background": 1,
                                                     "border": 2,
-                                                    "bordercolor": [ 0.05, 0.05, 0.05, 1.0 ],
+                                                    "bordercolor": [ 0.9, 0.9, 0.9, 1.0 ],
                                                     "grad1": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "grad2": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "id": "obj-11",
@@ -8485,7 +8484,7 @@
                                                     "angle": 270.0,
                                                     "background": 1,
                                                     "border": 2,
-                                                    "bordercolor": [ 0.05, 0.05, 0.05, 1.0 ],
+                                                    "bordercolor": [ 0.9, 0.9, 0.9, 1.0 ],
                                                     "grad1": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "grad2": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "id": "obj-10",
@@ -8510,7 +8509,7 @@
                                                     "angle": 270.0,
                                                     "background": 1,
                                                     "border": 2,
-                                                    "bordercolor": [ 0.05, 0.05, 0.05, 1.0 ],
+                                                    "bordercolor": [ 0.9, 0.9, 0.9, 1.0 ],
                                                     "grad1": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "grad2": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "id": "obj-9",
@@ -8535,7 +8534,7 @@
                                                     "angle": 270.0,
                                                     "background": 1,
                                                     "border": 2,
-                                                    "bordercolor": [ 0.05, 0.05, 0.05, 1.0 ],
+                                                    "bordercolor": [ 0.9, 0.9, 0.9, 1.0 ],
                                                     "grad1": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "grad2": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "id": "obj-8",
@@ -8560,7 +8559,7 @@
                                                     "angle": 270.0,
                                                     "background": 1,
                                                     "border": 2,
-                                                    "bordercolor": [ 0.05, 0.05, 0.05, 1.0 ],
+                                                    "bordercolor": [ 0.9, 0.9, 0.9, 1.0 ],
                                                     "grad1": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "grad2": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "id": "obj-7",
@@ -8585,7 +8584,7 @@
                                                     "angle": 270.0,
                                                     "background": 1,
                                                     "border": 2,
-                                                    "bordercolor": [ 0.05, 0.05, 0.05, 1.0 ],
+                                                    "bordercolor": [ 0.9, 0.9, 0.9, 1.0 ],
                                                     "grad1": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "grad2": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "id": "obj-42",
@@ -8610,7 +8609,7 @@
                                                     "angle": 270.0,
                                                     "background": 1,
                                                     "border": 2,
-                                                    "bordercolor": [ 0.05, 0.05, 0.05, 1.0 ],
+                                                    "bordercolor": [ 0.9, 0.9, 0.9, 1.0 ],
                                                     "grad1": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "grad2": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "id": "obj-6",
@@ -8726,6 +8725,7 @@
                                 "box": {
                                     "arrows": 2,
                                     "background": 1,
+                                    "hidden": 1,
                                     "id": "obj-9",
                                     "justification": 1,
                                     "maxclass": "live.line",
@@ -9090,8 +9090,8 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 2,
-                            "revision": 1,
+                            "minor": 3,
+                            "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -9099,10 +9099,10 @@
                         "rect": [ 0.0, 26.0, 1139.0, 794.0 ],
                         "bglocked": 1,
                         "gridonopen": 2,
+                        "snaptopixelonopen": 1,
                         "toolbarvisible": 0,
                         "subpatcher_template": "sub",
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [
                             {
                                 "box": {
@@ -9206,16 +9206,16 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 1,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 34.0, 100.0, 661.0, 448.0 ],
                                         "gridonopen": 2,
+                                        "snaptopixelonopen": 1,
                                         "subpatcher_template": "sub",
-                                        "integercoordinates": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -9728,8 +9728,8 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 1,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -9737,13 +9737,13 @@
                                         "rect": [ 100.0, 73.0, 616.0, 496.0 ],
                                         "bglocked": 1,
                                         "gridonopen": 2,
+                                        "snaptopixelonopen": 1,
                                         "lefttoolbarpinned": 2,
                                         "toptoolbarpinned": 2,
                                         "righttoolbarpinned": 2,
                                         "bottomtoolbarpinned": 2,
                                         "toolbars_unpinned_last_save": 15,
                                         "subpatcher_template": "sub",
-                                        "integercoordinates": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -10101,21 +10101,21 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 1,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 0.0, 66.0, 1095.0, 780.0 ],
                                         "gridonopen": 2,
+                                        "snaptopixelonopen": 1,
                                         "lefttoolbarpinned": 2,
                                         "toptoolbarpinned": 2,
                                         "righttoolbarpinned": 2,
                                         "bottomtoolbarpinned": 2,
                                         "toolbars_unpinned_last_save": 15,
                                         "subpatcher_template": "sub",
-                                        "integercoordinates": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -10138,7 +10138,7 @@
                                                         }
                                                     },
                                                     "text": "from the <link href=\"; max html_ref evi_svfs_tpt_filters\">evi_svfs_tpt_filters.genexpr</link> file",
-                                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                                 }
                                             },
                                             {
@@ -10162,7 +10162,7 @@
                                                         }
                                                     },
                                                     "text": "from the <link href=\"; max html_ref evi_biquads_coeffs\">evi_biquads_coeffs.genexpr</link> file",
-                                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                                 }
                                             },
                                             {
@@ -10287,7 +10287,7 @@
                                         }
                                     },
                                     "size": 3,
-                                    "value": 1,
+                                    "value": 2,
                                     "varname": "radiogroup"
                                 }
                             },
@@ -10338,16 +10338,16 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 1,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "dsp.gen",
                                         "rect": [ 350.0, 100.0, 525.0, 579.0 ],
                                         "gridonopen": 2,
+                                        "snaptopixelonopen": 1,
                                         "subpatcher_template": "sub",
-                                        "integercoordinates": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -10730,7 +10730,7 @@
                                             "expression": "themecolor.theme_textcolor"
                                         }
                                     },
-                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                 }
                             },
                             {
@@ -10824,13 +10824,13 @@
                                     "maxclass": "bpatcher",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "offset": [ 0.0, 0.0 ],
+                                    "offset": [ 0.0, -1626.0 ],
                                     "patcher": {
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 1,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -10838,7 +10838,7 @@
                                         "rect": [ 34.0, 112.0, 1444.0, 494.0 ],
                                         "bglocked": 1,
                                         "openinpresentation": 1,
-                                        "integercoordinates": 1,
+                                        "snaptopixelonopen": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -11178,7 +11178,7 @@
                                                     "angle": 270.0,
                                                     "background": 1,
                                                     "border": 2,
-                                                    "bordercolor": [ 0.05, 0.05, 0.05, 1.0 ],
+                                                    "bordercolor": [ 0.9, 0.9, 0.9, 1.0 ],
                                                     "grad1": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "grad2": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "id": "obj-11",
@@ -11203,7 +11203,7 @@
                                                     "angle": 270.0,
                                                     "background": 1,
                                                     "border": 2,
-                                                    "bordercolor": [ 0.05, 0.05, 0.05, 1.0 ],
+                                                    "bordercolor": [ 0.9, 0.9, 0.9, 1.0 ],
                                                     "grad1": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "grad2": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "id": "obj-10",
@@ -11228,7 +11228,7 @@
                                                     "angle": 270.0,
                                                     "background": 1,
                                                     "border": 2,
-                                                    "bordercolor": [ 0.05, 0.05, 0.05, 1.0 ],
+                                                    "bordercolor": [ 0.9, 0.9, 0.9, 1.0 ],
                                                     "grad1": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "grad2": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "id": "obj-9",
@@ -11253,7 +11253,7 @@
                                                     "angle": 270.0,
                                                     "background": 1,
                                                     "border": 2,
-                                                    "bordercolor": [ 0.05, 0.05, 0.05, 1.0 ],
+                                                    "bordercolor": [ 0.9, 0.9, 0.9, 1.0 ],
                                                     "grad1": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "grad2": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "id": "obj-8",
@@ -11278,7 +11278,7 @@
                                                     "angle": 270.0,
                                                     "background": 1,
                                                     "border": 2,
-                                                    "bordercolor": [ 0.05, 0.05, 0.05, 1.0 ],
+                                                    "bordercolor": [ 0.9, 0.9, 0.9, 1.0 ],
                                                     "grad1": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "grad2": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "id": "obj-7",
@@ -11303,7 +11303,7 @@
                                                     "angle": 270.0,
                                                     "background": 1,
                                                     "border": 2,
-                                                    "bordercolor": [ 0.05, 0.05, 0.05, 1.0 ],
+                                                    "bordercolor": [ 0.9, 0.9, 0.9, 1.0 ],
                                                     "grad1": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "grad2": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "id": "obj-42",
@@ -11328,7 +11328,7 @@
                                                     "angle": 270.0,
                                                     "background": 1,
                                                     "border": 2,
-                                                    "bordercolor": [ 0.05, 0.05, 0.05, 1.0 ],
+                                                    "bordercolor": [ 0.9, 0.9, 0.9, 1.0 ],
                                                     "grad1": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "grad2": [ 0.17213714979609188, 0.1721371000440022, 0.17213711304501805, 0.0 ],
                                                     "id": "obj-6",

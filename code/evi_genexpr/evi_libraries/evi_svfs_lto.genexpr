@@ -177,14 +177,14 @@ svfSectionCoeff(filter, cutoff, gain, fullQ)	// gain is Linear !
 }
 
 // version for gen no tilde, because Max, must pass in samplerate
-svfSectionCoeffNoTilde(filter, cutoff, gain, fullQ, AUDIO_SR=48000)	// gain is Linear !
+svfSectionCoeffNoTilde(filter, cutoff, gain, fullQ, REAL_SR=48000)	// gain is Linear !
 {
 	a1, a2, a3		= 0;						// coefficients
 	m0, m1, m2		= 0;						// mixing gains
 
 	highQ 	= maximum(fullQ, 0.05);
 	Q 		= minimum(highQ, 20);
-	g		= tanA2(PI * cutoff / AUDIO_SR);
+	g		= tanA2(PI * cutoff / REAL_SR);
 	k 		= sqrt2;
 
 	if ((filter > 0) && (filter < 8)) {
@@ -448,12 +448,12 @@ svfSectionCoeffEq(filter, cutoff, gain, Q)		// gain is Linear !
 }
 
 // version for gen no tilde, because Max, must pass in samplerate
-svfSectionCoeffEqNoTilde(filter, cutoff, gain, Q, AUDIO_SR=48000)	// gain is Linear !
+svfSectionCoeffEqNoTilde(filter, cutoff, gain, Q, REAL_SR=48000)	// gain is Linear !
 {
 	a1, a2, a3		= 0;						// coefficients
 	m0, m1, m2		= 0;						// mixing gains
 
-	g	= tanA2(PI * cutoff / AUDIO_SR);
+	g	= tanA2(PI * cutoff / REAL_SR);
 
 	if				(filter == 1) {				// HIGHPASS
 		A 	= maximum(gain, 0.001);

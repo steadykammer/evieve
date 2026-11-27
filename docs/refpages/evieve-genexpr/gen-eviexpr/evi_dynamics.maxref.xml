@@ -55,7 +55,7 @@
     </entry>
     <entry name="attackFilter ( )">
       <description>
-        Differentiated attack stage envelope follower/creator <br />
+        Differentiated attack stage envelope follower/creator, used in 'tsBallistics()' <br />
         <br />
         <b>In 1</b>: type=<i>input</i>: s, <i>Audio input from which to derive attack envelope</i> <br />
 
@@ -65,7 +65,7 @@
     </entry>
     <entry name="attackFilterEnv ( )">
       <description>
-        Differentiated attack stage envelope follower/creator, specifically for use with multiple 'shaping' controls, macroised in the 'evi_transient.gendsp' <br />
+        Differentiated attack stage envelope follower/creator, specifically for use with multiple 'shaping' controls, macroised in the [evi_transient.gendsp], used in 'tsBallisticsEnv()' <br />
         <br />
         <b>In 1</b>: type=<i>input</i>: s, <i>Audio input from which to derive attack envelope</i> <br />
         <b>In 2</b>: type=<i>input</i>: aA1, <i>aA1</i> <br />
@@ -82,7 +82,7 @@
     </entry>
     <entry name="sustainFilter ( )">
       <description>
-        Differentiated sustain stage envelope follower/creator <br />
+        Differentiated sustain stage envelope follower/creator, used in 'tsBallistics()' <br />
         <br />
         <b>In 1</b>: type=<i>input</i>: s, <i>Audio input from which to derive sustain envelope</i> <br />
 
@@ -92,7 +92,7 @@
     </entry>
     <entry name="sustainFilterEnv ( )">
       <description>
-        Differentiated sustain stage envelope follower/creator, specifically for use with multiple 'shaping' controls, macroised in the 'evi_transient.gendsp' <br />
+        Differentiated sustain stage envelope follower/creator, specifically for use with multiple 'shaping' controls, macroised in the [evi_transient.gendsp], used in 'tsBallisticsEnv()' <br />
         <br />
         <b>In 1</b>: type=<i>input</i>: s, <i>Audio input from which to derive sustain envelope</i> <br />
         <b>In 2</b>: type=<i>input</i>: sD2, <i>sD2</i> <br />
@@ -104,7 +104,7 @@
     </entry>
     <entry name="tsBallistics ( )">
       <description>
-        Transient Shaper ballistics calculator for use with 'attackFilter()' and 'sustainFilter()' <br />
+        Transient Shaper ballistics calculator incorporating 'attackFilter()' and 'sustainFilter()' <br />
         <br />
         <b>In 1</b>: type=<i>input</i>: sLR, <i>Monoised audio input</i> <br />
         <b>In 2</b>: type=<i>input</i>: attackAmount, <i>Amount of attack to produce, -1..1 (represents -15..15 dB internally)</i> <br />
@@ -120,7 +120,7 @@
     </entry>
     <entry name="tsBallisticsEnv ( )">
       <description>
-        Transient Shaper ballistics calculator for use with 'attackFilterEnv()' and 'sustainFilterEnv()', specifically for use with multiple 'shaping' controls, macroised in the 'evi_transient.gendsp' <br />
+        Transient Shaper ballistics calculator incorporating 'attackFilterEnv()' and 'sustainFilterEnv()', specifically for use with multiple 'shaping' controls, macroised in the [evi_transient.gendsp] <br />
         <br />
         <b>In 1</b>: type=<i>input</i>: sLR, <i>Monoised audio input</i> <br />
         <b>In 2</b>: type=<i>input</i>: attackAmount, <i>Amount of attack to produce, -1..1 (represents -15..15 dB internally)</i> <br />

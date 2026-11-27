@@ -3888,7 +3888,7 @@
                                                     "numoutlets": 1,
                                                     "outlettype": [ "" ],
                                                     "patching_rect": [ 158.0, 159.0, 151.0, 22.0 ],
-                                                    "text": "setparam audiosamplerate"
+                                                    "text": "setparam realsamplerate"
                                                 }
                                             },
                                             {

@@ -11,14 +11,14 @@
     By declaring <m>require("evi_biquads_no_tilde.genexpr");</m> at the top of a codebox you can then access all of the functions included in this file (and functions from any other <m>.genexpr</m> files itself requires). <br />
         <br />
     <b>About this File</b>: <br />
-    The first section of this file is identical to the 40 filter types available in 'evi_biquads_coeffs.genexpr', but with all coefficients calculators adjusted to accept audio samplerate as a parameter so that all of these coefficients calculators can be used at schedular rate in gen (no tilde) for huge efficiency savings when circumstances allow. @see the [evi.biquadcoeff] (no tilde) abstraction for the example of how this is done. The rest of this file is a repeat of 'evi_biquads_selectors', similarly adjusted for gen (no tilde) usage. All functions are named identically to their ~ equivelents, but have an additional 'AUDIO_SR' parameter so audio samplerate can be passed in. <br />
+    The first section of this file is identical to the 40 filter types available in 'evi_biquads_coeffs.genexpr', but with all coefficients calculators adjusted to accept audio samplerate as a parameter so that all of these coefficients calculators can be used at schedular rate in gen (no tilde) for huge efficiency savings when circumstances allow. @see the [evi.biquadcoeff] (no tilde) abstraction for the example of how this is done. The rest of this file is a repeat of 'evi_biquads_selectors', similarly adjusted for gen (no tilde) usage. All functions are named identically to their ~ equivelents, but have an additional 'REAL_SR' parameter so audio samplerate can be passed in. <br />
   </description>
   <misc name="GenExpr Functions">
     <entry name="eviBiquadCoeffLowpass ( )">
       <description>
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 3</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 3</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -32,7 +32,7 @@
       <description>
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 3</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 3</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -46,7 +46,7 @@
       <description>
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 3</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 3</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -60,7 +60,7 @@
       <description>
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 3</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 3</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -75,7 +75,7 @@
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 4</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 4</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -90,7 +90,7 @@
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 4</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 4</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -105,7 +105,7 @@
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 4</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 4</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -120,7 +120,7 @@
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 4</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 4</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -135,7 +135,7 @@
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 4</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 4</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -149,7 +149,7 @@
       <description>
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 3</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 3</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -163,7 +163,7 @@
       <description>
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 3</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 3</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -177,7 +177,7 @@
       <description>
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 3</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 3</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -192,7 +192,7 @@
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 4</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 4</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -207,7 +207,7 @@
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 4</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 4</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -222,7 +222,7 @@
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 4</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 4</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -237,7 +237,7 @@
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 4</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 4</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -252,7 +252,7 @@
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 4</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 4</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -267,7 +267,7 @@
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 4</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 4</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -282,7 +282,7 @@
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 4</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 4</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -296,7 +296,7 @@
       <description>
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 3</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 3</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -310,7 +310,7 @@
       <description>
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: fullQ, <i></i> <br />
-        <b>In 3</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 3</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -324,7 +324,7 @@
       <description>
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: fullQ, <i></i> <br />
-        <b>In 3</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 3</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -338,7 +338,7 @@
       <description>
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 3</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 3</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -353,7 +353,7 @@
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 4</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 4</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -367,7 +367,7 @@
       <description>
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: fullQ, <i></i> <br />
-        <b>In 3</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 3</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -382,7 +382,7 @@
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 4</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 4</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -397,7 +397,7 @@
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: fullQ, <i></i> <br />
-        <b>In 4</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 4</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -412,7 +412,7 @@
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: fullQ, <i></i> <br />
-        <b>In 4</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 4</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -426,7 +426,7 @@
       <description>
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
-        <b>In 3</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 3</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -441,7 +441,7 @@
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: fullQ, <i></i> <br />
-        <b>In 4</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 4</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -455,7 +455,7 @@
       <description>
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
-        <b>In 3</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 3</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -469,7 +469,7 @@
       <description>
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: fullQ, <i></i> <br />
-        <b>In 3</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 3</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -482,7 +482,7 @@
     <entry name="eviBiquadCoeffButterworthLowpass ( )">
       <description>
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
-        <b>In 2</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 2</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -495,7 +495,7 @@
     <entry name="eviBiquadCoeffButterworthHighpass ( )">
       <description>
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
-        <b>In 2</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 2</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -509,7 +509,7 @@
       <description>
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 3</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 3</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -523,7 +523,7 @@
       <description>
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 3</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 3</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -537,7 +537,7 @@
       <description>
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
-        <b>In 3</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 3</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -551,7 +551,7 @@
       <description>
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
-        <b>In 3</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 3</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -566,7 +566,7 @@
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 4</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 4</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -581,7 +581,7 @@
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 2</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: Q, <i></i> <br />
-        <b>In 4</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i></i> <br />
+        <b>In 4</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -597,7 +597,7 @@
         <b>In 2</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 4</b>: type=<i>input</i>: fullQ, <i></i> <br />
-        <b>In 5</b>: type=<i>param</i> (optional): AUDIO_SAMPLERATE, default: <b>48000</b>, <i></i> <br />
+        <b>In 5</b>: type=<i>param</i> (optional): REAL_SAMPLERATE, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -613,7 +613,7 @@
         <b>In 2</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 4</b>: type=<i>input</i>: fullQ, <i></i> <br />
-        <b>In 5</b>: type=<i>param</i> (optional): AUDIO_SAMPLERATE, default: <b>48000</b>, <i></i> <br />
+        <b>In 5</b>: type=<i>param</i> (optional): REAL_SAMPLERATE, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -629,7 +629,7 @@
         <b>In 2</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 4</b>: type=<i>input</i>: fullQ, <i></i> <br />
-        <b>In 5</b>: type=<i>param</i> (optional): AUDIO_SAMPLERATE, default: <b>48000</b>, <i></i> <br />
+        <b>In 5</b>: type=<i>param</i> (optional): REAL_SAMPLERATE, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -645,7 +645,7 @@
         <b>In 2</b>: type=<i>input</i>: cutoff, <i></i> <br />
         <b>In 3</b>: type=<i>input</i>: gain, <i></i> <br />
         <b>In 4</b>: type=<i>input</i>: fullQ, <i></i> <br />
-        <b>In 5</b>: type=<i>param</i> (optional): AUDIO_SAMPLERATE, default: <b>48000</b>, <i></i> <br />
+        <b>In 5</b>: type=<i>param</i> (optional): REAL_SAMPLERATE, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient</i> <br />
@@ -658,7 +658,7 @@
     <entry name="eviBiquadCoeffBpButterworth6 ( )">
       <description>
         <b>In 1</b>: type=<i>input</i>: cutoff, <i></i> <br />
-        <b>In 2</b>: type=<i>param</i> (optional): AUDIO_SAMPLERATE, default: <b>48000</b>, <i></i> <br />
+        <b>In 2</b>: type=<i>param</i> (optional): REAL_SAMPLERATE, default: <b>48000</b>, <i></i> <br />
 
         <b>Return 1</b>: a0, <i>a0 coefficient 1</i> <br />
         <b>Return 2</b>: a1, <i>a1 coefficient 1</i> <br />

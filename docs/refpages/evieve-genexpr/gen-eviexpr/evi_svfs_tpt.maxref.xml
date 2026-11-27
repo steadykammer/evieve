@@ -44,7 +44,7 @@
         <b>In 2</b>: type=<i>input</i>: cutoff, <i>Cutoff frequency in Hz</i> <br />
         <b>In 3</b>: type=<i>input</i>: gain, <i>Gain (linear)</i> <br />
         <b>In 4</b>: type=<i>input</i>: fullQ, <i>Q</i> <br />
-        <b>In 5</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i>Pass audio samplerate into calculator for no tilde computation</i> <br />
+        <b>In 5</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i>Pass audio samplerate into calculator for no tilde computation</i> <br />
 
         <b>Return 1</b>: g, <i>g coefficient</i> <br />
         <b>Return 2</b>: r, <i>r coefficient</i> <br />
@@ -112,7 +112,7 @@
         <b>In 2</b>: type=<i>input</i>: cutoff, <i>Cutoff frequency in Hz</i> <br />
         <b>In 3</b>: type=<i>input</i>: gain, <i>Gain (linear)</i> <br />
         <b>In 4</b>: type=<i>input</i>: Q, <i>Q</i> <br />
-        <b>In 5</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i>Pass audio samplerate into calculator for no tilde computation</i> <br />
+        <b>In 5</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i>Pass audio samplerate into calculator for no tilde computation</i> <br />
 
         <b>Return 1</b>: g, <i>g coefficient</i> <br />
         <b>Return 2</b>: r, <i>r coefficient</i> <br />

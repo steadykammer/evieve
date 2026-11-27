@@ -3,8 +3,8 @@
         "fileversion": 1,
         "appversion": {
             "major": 9,
-            "minor": 2,
-            "revision": 2,
+            "minor": 3,
+            "revision": 0,
             "architecture": "x64",
             "modernui": 1
         },
@@ -14,10 +14,10 @@
         "bglocked": 1,
         "default_fontsize": 13.0,
         "gridonopen": 2,
+        "snaptopixelonopen": 1,
         "digest": "evieve helpfile",
         "showrootpatcherontab": 0,
         "showontab": 0,
-        "integercoordinates": 1,
         "boxes": [
             {
                 "box": {
@@ -29,8 +29,8 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 2,
-                            "revision": 2,
+                            "minor": 3,
+                            "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -39,8 +39,8 @@
                         "bglocked": 1,
                         "default_fontsize": 13.0,
                         "gridonopen": 2,
+                        "snaptopixelonopen": 1,
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [
                             {
                                 "box": {
@@ -186,16 +186,16 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 2,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 34.0, 100.0, 516.0, 456.0 ],
                                         "gridonopen": 2,
+                                        "snaptopixelonopen": 1,
                                         "subpatcher_template": "sub",
-                                        "integercoordinates": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -467,8 +467,8 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 2,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -570,14 +570,14 @@
                                     "id": "obj-106",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "signal" ],
+                                    "numoutlets": 2,
+                                    "outlettype": [ "signal", "float" ],
                                     "patcher": {
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 2,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -586,6 +586,17 @@
                                         "gridonopen": 2,
                                         "subpatcher_template": "sub",
                                         "boxes": [
+                                            {
+                                                "box": {
+                                                    "comment": "",
+                                                    "id": "obj-2",
+                                                    "index": 2,
+                                                    "maxclass": "outlet",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "patching_rect": [ 115.0, 230.0, 30.0, 30.0 ]
+                                                }
+                                            },
                                             {
                                                 "box": {
                                                     "comment": "",
@@ -704,6 +715,12 @@
                                                     "order": 0,
                                                     "source": [ "obj-85", 0 ]
                                                 }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [ "obj-2", 0 ],
+                                                    "source": [ "obj-95", 0 ]
+                                                }
                                             }
                                         ]
                                     },
@@ -722,8 +739,8 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 2,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -1302,6 +1319,32 @@
                             },
                             {
                                 "box": {
+                                    "bubble": 1,
+                                    "hidden": 1,
+                                    "id": "obj-25",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 526.0, 509.0, 88.0, 25.0 ],
+                                    "text": "highpass",
+                                    "textjustification": 1
+                                }
+                            },
+                            {
+                                "box": {
+                                    "bubble": 1,
+                                    "hidden": 1,
+                                    "id": "obj-24",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 274.0, 509.0, 88.0, 25.0 ],
+                                    "text": "lowpass",
+                                    "textjustification": 1
+                                }
+                            },
+                            {
+                                "box": {
                                     "background": 1,
                                     "fontname": "Lato",
                                     "fontsize": 13.0,
@@ -1309,8 +1352,8 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 10.0, 70.0, 685.0, 22.0 ],
-                                    "text": "If you wanted to roll your own LPG, you could do something like this... Thanks to Rodrigo Constanzo for inspiring this.",
+                                    "patching_rect": [ 10.0, 70.0, 744.0, 22.0 ],
+                                    "text": "If you wanted to roll your own LPG, you could do something like this... Thanks to Rodrigo Constanzo for inspiring this example.",
                                     "varname": "digest_comment"
                                 }
                             },
@@ -1563,8 +1606,8 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 2,
-                            "revision": 2,
+                            "minor": 3,
+                            "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -1574,8 +1617,8 @@
                         "openinpresentation": 1,
                         "default_fontsize": 13.0,
                         "gridonopen": 2,
+                        "snaptopixelonopen": 1,
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [
                             {
                                 "box": {
@@ -1688,8 +1731,8 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 2,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -2664,8 +2707,8 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 2,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -3159,8 +3202,8 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 2,
-                            "revision": 2,
+                            "minor": 3,
+                            "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -3169,8 +3212,8 @@
                         "bglocked": 1,
                         "default_fontsize": 13.0,
                         "gridonopen": 2,
+                        "snaptopixelonopen": 1,
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [
                             {
                                 "box": {
@@ -3266,8 +3309,8 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 2,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -3503,8 +3546,8 @@
                                     "id": "obj-12",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "bang" ],
+                                    "numoutlets": 3,
+                                    "outlettype": [ "bang", "int", "bang" ],
                                     "patching_rect": [ 79.0, 362.0, 67.0, 23.0 ],
                                     "text": "metro 999"
                                 }
@@ -3748,16 +3791,16 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 2,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 34.0, 100.0, 516.0, 456.0 ],
                                         "gridonopen": 2,
+                                        "snaptopixelonopen": 1,
                                         "subpatcher_template": "sub",
-                                        "integercoordinates": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -4534,8 +4577,8 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 2,
-                            "revision": 2,
+                            "minor": 3,
+                            "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -4544,8 +4587,8 @@
                         "bglocked": 1,
                         "default_fontsize": 13.0,
                         "gridonopen": 2,
+                        "snaptopixelonopen": 1,
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [
                             {
                                 "box": {
@@ -4558,8 +4601,8 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 2,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -4571,8 +4614,8 @@
                                                     "id": "obj-21",
                                                     "maxclass": "newobj",
                                                     "numinlets": 2,
-                                                    "numoutlets": 1,
-                                                    "outlettype": [ "bang" ],
+                                                    "numoutlets": 3,
+                                                    "outlettype": [ "bang", "int", "bang" ],
                                                     "patching_rect": [ 533.5, 187.0, 123.0, 22.0 ],
                                                     "text": "metro 1111 @active 1"
                                                 }
@@ -5011,7 +5054,7 @@
                                     "maxclass": "preset",
                                     "numinlets": 1,
                                     "numoutlets": 5,
-                                    "outlettype": [ "preset", "int", "preset", "int", "" ],
+                                    "outlettype": [ "preset", "float", "preset", "int", "" ],
                                     "patching_rect": [ 580.0, 30.0, 90.0, 38.0 ],
                                     "preset_data": [
                                         {
@@ -5391,7 +5434,7 @@
                                                     "timestretch": 1,
                                                     "mode": "basic",
                                                     "quality": "good",
-                                                    "speed": 0.6000000238418579
+                                                    "speed": 1.0
                                                 }
                                             }
                                         ]
@@ -5888,8 +5931,8 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 2,
-                            "revision": 2,
+                            "minor": 3,
+                            "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -5898,8 +5941,8 @@
                         "bglocked": 1,
                         "default_fontsize": 13.0,
                         "gridonopen": 2,
+                        "snaptopixelonopen": 1,
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [
                             {
                                 "box": {
@@ -5939,8 +5982,8 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 2,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -6040,8 +6083,8 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 2,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -6280,14 +6323,14 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 2,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 134.0, 164.0, 176.0, 292.0 ],
-                                        "integercoordinates": 1,
+                                        "snaptopixelonopen": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -6474,7 +6517,7 @@
                                     "maxclass": "preset",
                                     "numinlets": 1,
                                     "numoutlets": 5,
-                                    "outlettype": [ "preset", "int", "preset", "int", "" ],
+                                    "outlettype": [ "preset", "float", "preset", "int", "" ],
                                     "patching_rect": [ 550.0, 94.0, 90.0, 38.0 ],
                                     "preset_data": [
                                         {
@@ -7531,16 +7574,16 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 2,
-                            "revision": 2,
+                            "minor": 3,
+                            "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
                         "rect": [ 0.0, 26.0, 802.0, 669.0 ],
                         "default_fontsize": 13.0,
+                        "snaptopixelonopen": 1,
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [],
                         "lines": [],
                         "toolbaradditions": [ "audiosolo", "audiomute" ]
@@ -7589,8 +7632,8 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 2,
-                            "revision": 2,
+                            "minor": 3,
+                            "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -7600,8 +7643,8 @@
                         "bglocked": 1,
                         "default_fontsize": 13.0,
                         "gridonopen": 2,
+                        "snaptopixelonopen": 1,
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [
                             {
                                 "box": {
@@ -7691,16 +7734,16 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 2,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 34.0, 100.0, 516.0, 456.0 ],
                                         "gridonopen": 2,
+                                        "snaptopixelonopen": 1,
                                         "subpatcher_template": "sub",
-                                        "integercoordinates": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -8329,8 +8372,8 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 2,
-                            "revision": 2,
+                            "minor": 3,
+                            "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -8339,8 +8382,8 @@
                         "bglocked": 1,
                         "default_fontsize": 13.0,
                         "gridonopen": 2,
+                        "snaptopixelonopen": 1,
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [
                             {
                                 "box": {
@@ -8654,8 +8697,8 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 2,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -8667,8 +8710,8 @@
                                                     "id": "obj-21",
                                                     "maxclass": "newobj",
                                                     "numinlets": 2,
-                                                    "numoutlets": 1,
-                                                    "outlettype": [ "bang" ],
+                                                    "numoutlets": 3,
+                                                    "outlettype": [ "bang", "int", "bang" ],
                                                     "patching_rect": [ 533.5, 187.0, 126.0, 22.0 ],
                                                     "text": "metro 1234 @active 1"
                                                 }
@@ -9089,14 +9132,14 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 2,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "dsp.gen",
                                         "rect": [ 59.0, 119.0, 750.0, 482.0 ],
-                                        "integercoordinates": 1,
+                                        "snaptopixelonopen": 1,
                                         "boxes": [
                                             {
                                                 "box": {

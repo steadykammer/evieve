@@ -4,7 +4,7 @@
         "appversion": {
             "major": 9,
             "minor": 2,
-            "revision": 1,
+            "revision": 2,
             "architecture": "x64",
             "modernui": 1
         },
@@ -79,7 +79,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 1,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -245,7 +245,7 @@
                         }
                     },
                     "text": "Adaa <link href=\"; max openhelp doesnotexist\">Bibliography</link>",
-                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                 }
             },
             {
@@ -260,7 +260,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 1,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -302,7 +302,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -330,7 +330,7 @@
                                                     "numoutlets": 2,
                                                     "outlettype": [ "", "" ],
                                                     "patching_rect": [ 476.0, 271.0, 67.0, 22.0 ],
-                                                    "save": [ "#N", "thispatcher", ";", "#Q", "savewindow", 1, ";", "#Q", "end", ";" ],
+                                                    "save": [ "#N", "thispatcher", ";", "#Q", "window", "flags", "nogrow", "close", "nozoom", "nofloat", "menu", "nominimize", ";", "#Q", "window", "constrain", 50, 50, 32768, 32768, ";", "#Q", "window", "size", 526, 213, 1111, 633, ";", "#Q", "window", "title", ";", "#Q", "window", "exec", ";", "#Q", "savewindow", 1, ";", "#Q", "end", ";" ],
                                                     "text": "thispatcher"
                                                 }
                                             },
@@ -371,7 +371,7 @@
                                                         }
                                                     },
                                                     "text": "<link href=\"; max launchbrowser https://github.com/ryukau/filter_notes/tree/master/antiderivative_antialiasing\">https://github.com/ryukau/filter_notes/tree/master/antiderivative_antialiasing</link>",
-                                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                                 }
                                             },
                                             {
@@ -411,7 +411,7 @@
                                                         }
                                                     },
                                                     "text": "<link href=\"; max launchbrowser https://vicanek.de/articles/AADistortion.pdf\">https://vicanek.de/articles/AADistortion.pdf</link>",
-                                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                                 }
                                             },
                                             {
@@ -451,7 +451,7 @@
                                                         }
                                                     },
                                                     "text": "<link href=\"; max launchbrowser https://www.hsu-hh.de/ant/wp-content/uploads/sites/699/2020/10/DAFx2019_paper_4.pdf\">https://www.hsu-hh.de/ant/wp-content/uploads/sites/699/2020/10/DAFx2019_paper_4.pdf</link>",
-                                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                                 }
                                             },
                                             {
@@ -504,7 +504,7 @@
                                                         }
                                                     },
                                                     "text": "<link href=\"; max launchbrowser https://dafx.de/paper-archive/2016/dafxpapers/20-DAFx-16_paper_41-PN.pdf\">https://dafx.de/paper-archive/2016/dafxpapers/20-DAFx-16_paper_41-PN.pdf</link>",
-                                                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                                                 }
                                             },
                                             {
@@ -544,7 +544,7 @@
                                                         "appversion": {
                                                             "major": 9,
                                                             "minor": 2,
-                                                            "revision": 1,
+                                                            "revision": 2,
                                                             "architecture": "x64",
                                                             "modernui": 1
                                                         },
@@ -819,7 +819,7 @@
                         }
                     },
                     "text": "<link href=\"; max openhelp evi.valve~\">evi.valve~</link> dynamic analog emulated valve distortion (diode) with asymmetry and envelope following",
-                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                 }
             },
             {
@@ -843,7 +843,7 @@
                         }
                     },
                     "text": "<link href=\"; max openhelp evi.softclip~\">evi.softclip~</link> antialiased soft clipping utility",
-                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                 }
             },
             {
@@ -867,7 +867,7 @@
                         }
                     },
                     "text": "<link href=\"; max openhelp evi.hardclip~\">evi.hardclip~</link> antialiased hard clipping utility",
-                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                 }
             },
             {
@@ -891,7 +891,7 @@
                         }
                     },
                     "text": "<link href=\"; max openhelp evi.clipper~\">evi.clipper~</link> hard, soft, diode and asymmetric clipping",
-                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                 }
             },
             {
@@ -915,7 +915,7 @@
                         }
                     },
                     "text": "<link href=\"; max openhelp evi.squeeze~\">evi.squeeze~</link> quadratic signal shaper",
-                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                 }
             },
             {
@@ -939,7 +939,7 @@
                         }
                     },
                     "text": "<link href=\"; max openhelp evi.softstatic~\">evi.softstatic~</link> soft clipping harmonics generator",
-                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                 }
             },
             {
@@ -963,7 +963,7 @@
                         }
                     },
                     "text": "<link href=\"; max openhelp evi.rectify~\">evi.rectify~</link> half wave signal rectification",
-                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                 }
             },
             {
@@ -1093,7 +1093,7 @@
                         }
                     },
                     "text": "<link href=\"; max openhelp evi.shaper~\">evi.shaper~</link> even/odd harmonics",
-                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                 }
             },
             {
@@ -1117,7 +1117,7 @@
                         }
                     },
                     "text": "<link href=\"; max openhelp evi.sinfold~\">evi.sinfold~</link> sine waveshaping",
-                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                 }
             },
             {
@@ -1141,7 +1141,7 @@
                         }
                     },
                     "text": "<link href=\"; max openhelp evi.clipasym~\">evi.clipasym~</link> asymmetric distortion",
-                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                 }
             },
             {
@@ -1165,7 +1165,7 @@
                         }
                     },
                     "text": "<link href=\"; max openhelp evi.overdrive.fold~\">evi.overdrive.fold~</link> with 'Drive' input, as well as input/output gain wrapping and shaping filtering options",
-                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                 }
             },
             {
@@ -1189,7 +1189,7 @@
                         }
                     },
                     "text": "<link href=\"; max openhelp evi.overdrive.wrap~\">evi.overdrive.wrap~</link> with 'Shape' input to control saturation (similar behaviour to MSP [overdrive~])",
-                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                 }
             },
             {
@@ -1213,7 +1213,7 @@
                         }
                     },
                     "text": "<link href=\"; max openhelp evi.overdrive.env~\">evi.overdrive.env~</link> passive overdrive, tanh-like input/output, optional envelope following",
-                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                 }
             },
             {
@@ -1313,7 +1313,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 1,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },

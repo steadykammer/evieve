@@ -27,8 +27,8 @@ filt2	= mapFilt(int(filter2));
 linear1 = dbtoaApprox(gain1);
 linear2 = dbtoaApprox(gain2);
 
-a1_f1, a2_f1, a3_f1, m0_f1, m1_f1, m2_f1	= svfSectionCoeffEqNoTilde(filt1, cutoff1, linear1, resonance1, AUDIO_SR=HOST_SR);	// LS
-a1_f2, a2_f2, a3_f2, m0_f2, m1_f2, m2_f2	= svfSectionCoeffEqNoTilde(filt2, cutoff2, linear2, resonance2, AUDIO_SR=HOST_SR);	// HS
+a1_f1, a2_f1, a3_f1, m0_f1, m1_f1, m2_f1	= svfSectionCoeffEqNoTilde(filt1, cutoff1, linear1, resonance1, REAL_SR=HOST_SR);	// LS
+a1_f2, a2_f2, a3_f2, m0_f2, m1_f2, m2_f2	= svfSectionCoeffEqNoTilde(filt2, cutoff2, linear2, resonance2, REAL_SR=HOST_SR);	// HS
 
 out1, out2, out3, out4,  out5,  out6		= a1_f1, a2_f1, a3_f1, m0_f1, m1_f1, m2_f1;
 out7, out8, out9, out10, out11, out12		= a1_f2, a2_f2, a3_f2, m0_f2, m1_f2, m2_f2;

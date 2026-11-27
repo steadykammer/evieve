@@ -83,16 +83,6 @@
     ],
     "attributes": [
         {
-            "name": "audiosamplerate",
-            "type": "int",
-            "digest": "",
-            "description": "The real audio samplerate (not the samplerate of a gen no tilde object) must be passed in here for the coefficients calculations to work correctly.",
-            "default": {
-                "type": "int",
-                "value": "48000\t\t\t"
-            }
-        },
-        {
             "name": "cutoffunits",
             "type": "int",
             "digest": "@min 0, @max 1",
@@ -120,6 +110,16 @@
             "default": {
                 "type": "int",
                 "value": "1"
+            }
+        },
+        {
+            "name": "realsamplerate",
+            "type": "int",
+            "digest": "",
+            "description": "The real audio samplerate (not the samplerate of a gen no tilde object) must be passed in here for the coefficients calculations to work correctly.",
+            "default": {
+                "type": "int",
+                "value": "48000\t\t\t"
             }
         }
     ],

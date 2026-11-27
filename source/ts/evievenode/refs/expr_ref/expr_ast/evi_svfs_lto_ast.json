@@ -2578,8 +2578,8 @@
                 },
                 {
                     "type": "Identifier",
-                    "name": "AUDIO_SR",
-                    "raw": "AUDIO_SR"
+                    "name": "REAL_SR",
+                    "raw": "REAL_SR"
                 }
             ],
             "defaults": [
@@ -2762,8 +2762,8 @@
                                         },
                                         "right": {
                                             "type": "Identifier",
-                                            "name": "AUDIO_SR",
-                                            "raw": "AUDIO_SR"
+                                            "name": "REAL_SR",
+                                            "raw": "REAL_SR"
                                         }
                                     }
                                 ],
@@ -8323,8 +8323,8 @@
                 },
                 {
                     "type": "Identifier",
-                    "name": "AUDIO_SR",
-                    "raw": "AUDIO_SR"
+                    "name": "REAL_SR",
+                    "raw": "REAL_SR"
                 }
             ],
             "defaults": [
@@ -8441,8 +8441,8 @@
                                         },
                                         "right": {
                                             "type": "Identifier",
-                                            "name": "AUDIO_SR",
-                                            "raw": "AUDIO_SR"
+                                            "name": "REAL_SR",
+                                            "raw": "REAL_SR"
                                         }
                                     }
                                 ],

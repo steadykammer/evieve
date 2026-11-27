@@ -82,9 +82,9 @@
 	eviBiquadCoeffButterworthBandrejectGain 	cutoff, gain, Q
 */
 
-eviBiquadCoeffLowpass(cutoff, Q, AUDIO_SR=48000)
+eviBiquadCoeffLowpass(cutoff, Q, REAL_SR=48000)
 {
-	w0      = TWOPI * cutoff / AUDIO_SR;  	// omega0
+	w0      = TWOPI * cutoff / REAL_SR;  	// omega0
 	alpha   = sin(w0) / (Q + Q);            // r0
 
 		c0  =  cos(w0);
@@ -100,9 +100,9 @@ eviBiquadCoeffLowpass(cutoff, Q, AUDIO_SR=48000)
 	return  (b0 * a0m), (b1 * a0m), (b2 * a0m), (a1 * a0m), (a2 * a0m);	// a0, a1, a2, b1, b2
 }
 
-eviBiquadCoeffHighpass(cutoff, Q, AUDIO_SR=48000)
+eviBiquadCoeffHighpass(cutoff, Q, REAL_SR=48000)
 {
-	w0      = TWOPI * cutoff / AUDIO_SR;  	// omega0
+	w0      = TWOPI * cutoff / REAL_SR;  	// omega0
 	alpha   = sin(w0) / (Q + Q);            // r0
 
 		c0  =  cos(w0);
@@ -120,9 +120,9 @@ eviBiquadCoeffHighpass(cutoff, Q, AUDIO_SR=48000)
 
 // this is incorrectly called "resonant" in [filtercoeff~] & [filtergraph~]
 // this is a real bandpass - same resonant peak as low- & high- passes
-eviBiquadCoeffBandpass(cutoff, Q, AUDIO_SR=48000)
+eviBiquadCoeffBandpass(cutoff, Q, REAL_SR=48000)
 {
-	w0      = TWOPI * cutoff / AUDIO_SR;  	// omega0
+	w0      = TWOPI * cutoff / REAL_SR;  	// omega0
 	alpha   = sin(w0) / (Q + Q);            // r0
 
 		b0  =  alpha;
@@ -137,9 +137,9 @@ eviBiquadCoeffBandpass(cutoff, Q, AUDIO_SR=48000)
 	return  (b0 * a0m), (b1 * a0m), (b2 * a0m), (a1 * a0m), (a2 * a0m);	// a0, a1, a2, b1, b2
 }
 
-eviBiquadCoeffNotch(cutoff, Q, AUDIO_SR=48000)		// "Bandstop"
+eviBiquadCoeffNotch(cutoff, Q, REAL_SR=48000)		// "Bandstop"
 {
-	w0      = TWOPI * cutoff / AUDIO_SR;  	// omega0
+	w0      = TWOPI * cutoff / REAL_SR;  	// omega0
 	alpha   = sin(w0) / (Q + Q);            // r0
 
 		b0  =  1;
@@ -154,9 +154,9 @@ eviBiquadCoeffNotch(cutoff, Q, AUDIO_SR=48000)		// "Bandstop"
 	return  (b0 * a0m), (b1 * a0m), (b2 * a0m), (a1 * a0m), (a2 * a0m);	// a0, a1, a2, b1, b2
 }
 
-eviBiquadCoeffPeakNotch(cutoff, gain, Q, AUDIO_SR=48000)
+eviBiquadCoeffPeakNotch(cutoff, gain, Q, REAL_SR=48000)
 {
-	w0      = TWOPI * cutoff / AUDIO_SR;  	// omega0
+	w0      = TWOPI * cutoff / REAL_SR;  	// omega0
 	alpha   = sin(w0) / (Q + Q);            // r0
     G       = sqrt(maximum(gain, 0.001));
 //  G       = pow(10, (gain * 0.025));      // if gain in dB directly
@@ -176,9 +176,9 @@ eviBiquadCoeffPeakNotch(cutoff, gain, Q, AUDIO_SR=48000)
 }
 
 // I am not sure who made this MSP version - it has much nicer Q scaling than the cookbook
-eviBiquadCoeffLowshelfMSP(cutoff, gain, Q, AUDIO_SR=48000)	// like MSP (see below for RBJ)
+eviBiquadCoeffLowshelfMSP(cutoff, gain, Q, REAL_SR=48000)	// like MSP (see below for RBJ)
 {
-	w0      = TWOPI * cutoff / AUDIO_SR;  	// omega0
+	w0      = TWOPI * cutoff / REAL_SR;  	// omega0
     A       = sqrt(maximum(gain, 0.001));
 //  A       = pow(10, (gain * 0.025));      // if gain in dB directly
 
@@ -202,9 +202,9 @@ eviBiquadCoeffLowshelfMSP(cutoff, gain, Q, AUDIO_SR=48000)	// like MSP (see belo
 	return  (b0 * a0m), (b1 * a0m), (b2 * a0m), (a1 * a0m), (a2 * a0m);	// a0, a1, a2, b1, b2
 }
 
-eviBiquadCoeffLowshelfCookbook(cutoff, gain, Q, AUDIO_SR=48000) // RBJ (see above for MSP style)
+eviBiquadCoeffLowshelfCookbook(cutoff, gain, Q, REAL_SR=48000) // RBJ (see above for MSP style)
 {
-	w0      = TWOPI * cutoff / AUDIO_SR;  	// omega0
+	w0      = TWOPI * cutoff / REAL_SR;  	// omega0
     A       = sqrt(maximum(gain, 0.001));
 //  A       = pow(10, (gain * 0.025));      // if gain in dB directly
 
@@ -230,9 +230,9 @@ eviBiquadCoeffLowshelfCookbook(cutoff, gain, Q, AUDIO_SR=48000) // RBJ (see abov
 }
 
 // I am not sure who made this MSP version - it has much nicer Q scaling than the cookbook
-eviBiquadCoeffHighshelfMSP(cutoff, gain, Q, AUDIO_SR=48000)	// like MSP (see below for RBJ)
+eviBiquadCoeffHighshelfMSP(cutoff, gain, Q, REAL_SR=48000)	// like MSP (see below for RBJ)
 {
-	w0      = TWOPI * cutoff / AUDIO_SR;  	// omega0
+	w0      = TWOPI * cutoff / REAL_SR;  	// omega0
     A       = sqrt(maximum(gain, 0.001));
 //  A       = pow(10, (gain * 0.025));      // if gain in dB directly
 
@@ -256,9 +256,9 @@ eviBiquadCoeffHighshelfMSP(cutoff, gain, Q, AUDIO_SR=48000)	// like MSP (see bel
 	return  (b0 * a0m), (b1 * a0m), (b2 * a0m), (a1 * a0m), (a2 * a0m);	// a0, a1, a2, b1, b2
 }
 
-eviBiquadCoeffHighshelfCookbook(cutoff, gain, Q, AUDIO_SR=48000)	// RBJ (see above for MSP style)
+eviBiquadCoeffHighshelfCookbook(cutoff, gain, Q, REAL_SR=48000)	// RBJ (see above for MSP style)
 {
-	w0      = TWOPI * cutoff / AUDIO_SR;  	// omega0
+	w0      = TWOPI * cutoff / REAL_SR;  	// omega0
     A       = sqrt(maximum(gain, 0.001));
 //  A       = pow(10, (gain * 0.025));      // if gain in dB directly
 
@@ -284,9 +284,9 @@ eviBiquadCoeffHighshelfCookbook(cutoff, gain, Q, AUDIO_SR=48000)	// RBJ (see abo
 }
 
 // this is incorrectly called "bandpass" in [filtercoeff~] & [filtergraph~]
-eviBiquadCoeffResonant(cutoff, Q, AUDIO_SR=48000)		// "Resonant" (similar to [reson~])
+eviBiquadCoeffResonant(cutoff, Q, REAL_SR=48000)		// "Resonant" (similar to [reson~])
 {
-	omega   = TWOPI / AUDIO_SR;
+	omega   = TWOPI / REAL_SR;
 	bw      = cutoff / Q;
     r1      = exp(-bw * omega);
 
@@ -299,9 +299,9 @@ eviBiquadCoeffResonant(cutoff, Q, AUDIO_SR=48000)		// "Resonant" (similar to [re
 	return  b0, b1, b2, a1, a2;             // a0, a1, a2, b1, b2
 }
 
-eviBiquadCoeffBp(cutoff, Q, AUDIO_SR=48000)             // [bp~] from Pd
+eviBiquadCoeffBp(cutoff, Q, REAL_SR=48000)             // [bp~] from Pd
 {
-	w0      = TWOPI * cutoff / AUDIO_SR;  	// omega0
+	w0      = TWOPI * cutoff / REAL_SR;  	// omega0
 	qw      = minimum((w0 / Q), 1);
 	r2      = 1 - qw;
 
@@ -314,9 +314,9 @@ eviBiquadCoeffBp(cutoff, Q, AUDIO_SR=48000)             // [bp~] from Pd
 	return  b0, b1, b2, a1, a2;             // a0, a1, a2, b1, b2
 }
 
-eviBiquadCoeffAllpass(cutoff, Q, AUDIO_SR=48000)
+eviBiquadCoeffAllpass(cutoff, Q, REAL_SR=48000)
 {
-	w0      = TWOPI * cutoff / AUDIO_SR;  	// omega0
+	w0      = TWOPI * cutoff / REAL_SR;  	// omega0
 	alpha   = sin(w0) / (Q + Q);            // r0
 
 		b0  =  1 - alpha;
@@ -331,9 +331,9 @@ eviBiquadCoeffAllpass(cutoff, Q, AUDIO_SR=48000)
 	return  (b0 * a0m), (b1 * a0m), (b2 * a0m), (a1 * a0m), (a2 * a0m);	// a0, a1, a2, b1, b2
 }
 
-eviBiquadCoeffLowpassGain(cutoff, gain, Q, AUDIO_SR=48000)
+eviBiquadCoeffLowpassGain(cutoff, gain, Q, REAL_SR=48000)
 {
-	w0      = TWOPI * cutoff / AUDIO_SR;  	// omega0
+	w0      = TWOPI * cutoff / REAL_SR;  	// omega0
 	alpha   = sin(w0) / (Q + Q);            // r0
 
 		c0  =  cos(w0);
@@ -351,9 +351,9 @@ eviBiquadCoeffLowpassGain(cutoff, gain, Q, AUDIO_SR=48000)
 	return  (b0 * a0m), (b1 * a0m), (b2 * a0m), (a1 * a0m), (a2 * a0m);	// a0, a1, a2, b1, b2
 }
 
-eviBiquadCoeffHighpassGain(cutoff, gain, Q, AUDIO_SR=48000)
+eviBiquadCoeffHighpassGain(cutoff, gain, Q, REAL_SR=48000)
 {
-	w0      = TWOPI * cutoff / AUDIO_SR;  	// omega0
+	w0      = TWOPI * cutoff / REAL_SR;  	// omega0
 	alpha   = sin(w0) / (Q + Q);            // r0
 
 		c0  =  cos(w0);
@@ -373,9 +373,9 @@ eviBiquadCoeffHighpassGain(cutoff, gain, Q, AUDIO_SR=48000)
 
 // this is incorrectly called "gainresonant" in [filtercoeff~] & [filtergraph~]
 // this is a real bandpass - same resonant peak as low- & high- passes
-eviBiquadCoeffBandpassGain(cutoff, gain, Q, AUDIO_SR=48000)
+eviBiquadCoeffBandpassGain(cutoff, gain, Q, REAL_SR=48000)
 {
-	w0      = TWOPI * cutoff / AUDIO_SR;  	// omega0
+	w0      = TWOPI * cutoff / REAL_SR;  	// omega0
 	alpha   = sin(w0) / (Q + Q);            // r0
 
 		b0  =  alpha;
@@ -392,9 +392,9 @@ eviBiquadCoeffBandpassGain(cutoff, gain, Q, AUDIO_SR=48000)
 	return  (b0 * a0m), (b1 * a0m), (b2 * a0m), (a1 * a0m), (a2 * a0m);	// a0, a1, a2, b1, b2
 }
 
-eviBiquadCoeffNotchGain(cutoff, gain, Q, AUDIO_SR=48000)    // "Bandstop"
+eviBiquadCoeffNotchGain(cutoff, gain, Q, REAL_SR=48000)    // "Bandstop"
 {
-	w0      = TWOPI * cutoff / AUDIO_SR;  	// omega0
+	w0      = TWOPI * cutoff / REAL_SR;  	// omega0
 	alpha   = sin(w0) / (Q + Q);            // r0
 
 		b0  =  gain;
@@ -411,9 +411,9 @@ eviBiquadCoeffNotchGain(cutoff, gain, Q, AUDIO_SR=48000)    // "Bandstop"
 }
 
 // this is incorrectly called "gainbpass" in [filtercoeff~] & [filtergraph~]
-eviBiquadCoeffResonantGain(cutoff, gain, Q, AUDIO_SR=48000)	// "Resonant" (similar to [reson~])
+eviBiquadCoeffResonantGain(cutoff, gain, Q, REAL_SR=48000)	// "Resonant" (similar to [reson~])
 {
-	omega   = TWOPI / AUDIO_SR;
+	omega   = TWOPI / REAL_SR;
 	bw      = cutoff / Q;
     r1      = exp(-bw * omega);
 
@@ -428,9 +428,9 @@ eviBiquadCoeffResonantGain(cutoff, gain, Q, AUDIO_SR=48000)	// "Resonant" (simil
 	return  b0, b1, b2, a1, a2;             // a0, a1, a2, b1, b2
 }
 
-eviBiquadCoeffBpGain(cutoff, gain, Q, AUDIO_SR=48000)       // [bp~] from Pd
+eviBiquadCoeffBpGain(cutoff, gain, Q, REAL_SR=48000)       // [bp~] from Pd
 {
-	w0      = TWOPI * cutoff / AUDIO_SR;  	// omega0
+	w0      = TWOPI * cutoff / REAL_SR;  	// omega0
 	qw      = minimum((w0 / Q), 1);
 	r2      = 1 - qw;
 
@@ -444,9 +444,9 @@ eviBiquadCoeffBpGain(cutoff, gain, Q, AUDIO_SR=48000)       // [bp~] from Pd
 	return  b0, b1, b2, a1, a2;             // a0, a1, a2, b1, b2
 }
 
-eviBiquadCoeffAllpassGain(cutoff, gain, Q, AUDIO_SR=48000)
+eviBiquadCoeffAllpassGain(cutoff, gain, Q, REAL_SR=48000)
 {
-	w0      = TWOPI * cutoff / AUDIO_SR;  	// omega0
+	w0      = TWOPI * cutoff / REAL_SR;  	// omega0
 	alpha   = sin(w0) / (Q + Q);            // r0
 
 		b0  =  1 - alpha;
@@ -465,11 +465,11 @@ eviBiquadCoeffAllpassGain(cutoff, gain, Q, AUDIO_SR=48000)
 }
 
 // Michael Massberg coefficients for analog matched LPF, based on his paper and the Will Pirkle
-eviBiquadCoeffLowpassAnalog1(cutoff, Q, AUDIO_SR=48000)
+eviBiquadCoeffLowpassAnalog1(cutoff, Q, REAL_SR=48000)
 {   // !! need to low clip Q depending on omegaC ??
 
 	// terms
-	omegaC	= TWOPI * cutoff / AUDIO_SR;
+	omegaC	= TWOPI * cutoff / REAL_SR;
 	Q2		= Q * Q;
 	QoC		= Q * omegaC;
 
@@ -575,11 +575,11 @@ eviBiquadCoeffLowpassAnalog1(cutoff, Q, AUDIO_SR=48000)
 }
 
 // Martin Vicanek matched method
-eviBiquadCoeffLowpassAnalog2(cutoff, fullQ, AUDIO_SR=48000)
+eviBiquadCoeffLowpassAnalog2(cutoff, fullQ, REAL_SR=48000)
 {
 	Q 	= maximum(fullQ, 0.5);	// empirical for vicanek analog
 	wc	= cutoff * TWOPI;
-    w0  = wc / AUDIO_SR;
+    w0  = wc / REAL_SR;
 
     inv2Q   = 0.5 / Q;
     expMqw  = exp(-inv2Q * w0);
@@ -611,17 +611,17 @@ eviBiquadCoeffLowpassAnalog2(cutoff, fullQ, AUDIO_SR=48000)
 }
 
 // Martin Vicanek matched method
-eviBiquadCoeffHighpassAnalog(cutoff, fullQ, AUDIO_SR=48000)
+eviBiquadCoeffHighpassAnalog(cutoff, fullQ, REAL_SR=48000)
 {
 	Q 	= maximum(fullQ, 0.5);	// empirical for vicanek analog
 
 	b0, b1, b2, a1, a2 = 0;
 	if (cutoff < 2000) {
-		b0, b1, b2, a1, a2 = eviBiquadCoeffHighpass(cutoff, Q, AUDIO_SR=AUDIO_SR);
+		b0, b1, b2, a1, a2 = eviBiquadCoeffHighpass(cutoff, Q, REAL_SR=REAL_SR);
 	}
 	else {
 		wc	= cutoff * TWOPI;
-	    w0  = wc / AUDIO_SR;
+	    w0  = wc / REAL_SR;
 
 	    inv2Q   = 0.5 / Q;
 	    expMqw  = exp(-inv2Q * w0);
@@ -649,9 +649,9 @@ eviBiquadCoeffHighpassAnalog(cutoff, fullQ, AUDIO_SR=48000)
 
 // Orfanidis / Dudas analog matched BPF, like [filtergraph~]
 // this is incorrectlly named, is actually a "Resonant" filter
-eviBiquadCoeffBandpassAnalog(cutoff, Q, AUDIO_SR=48000)
+eviBiquadCoeffBandpassAnalog(cutoff, Q, REAL_SR=48000)
 {
-    w 		= TWOPI * cutoff / AUDIO_SR;	// omega0
+    w 		= TWOPI * cutoff / REAL_SR;	// omega0
 	bw		= w/Q;			    // bw in rads/sample
 	GB		= sqrt1_2;			// gain at bw: sqrt((G*G)/2) works best for bandpass
 	w2		= w*w;
@@ -695,9 +695,9 @@ eviBiquadCoeffBandpassAnalog(cutoff, Q, AUDIO_SR=48000)
 
 // Orfanidis / Dudas analog matched BPF, like [filtergraph~]
 // this is incorrectlly named, is actually a "Resonant" filter
-eviBiquadCoeffBandpassGainAnalog(cutoff, gain, Q, AUDIO_SR=48000)
+eviBiquadCoeffBandpassGainAnalog(cutoff, gain, Q, REAL_SR=48000)
 {
-    w 		= TWOPI * cutoff / AUDIO_SR;      	// omega0
+    w 		= TWOPI * cutoff / REAL_SR;      	// omega0
 	bw		= w/Q; 				// bw in rads/sample
 	G2		= gain*gain;
 	GB		= sqrt(G2*0.5);		// gain at bw: sqrt((G*G)/2) works best for bandpass
@@ -743,17 +743,17 @@ eviBiquadCoeffBandpassGainAnalog(cutoff, gain, Q, AUDIO_SR=48000)
 }
 
 // Martin Vicanek matched method
-eviBiquadCoeffNotchAnalog(cutoff, fullQ, AUDIO_SR=48000)
+eviBiquadCoeffNotchAnalog(cutoff, fullQ, REAL_SR=48000)
 {
 	Q 	= maximum(fullQ, 0.5);	// empirical for vicanek analog
 
 	b0, b1, b2, a1, a2 = 0;
 	if (cutoff < 2000) {
-		b0, b1, b2, a1, a2 = eviBiquadCoeffNotch(cutoff, Q, AUDIO_SR=AUDIO_SR);
+		b0, b1, b2, a1, a2 = eviBiquadCoeffNotch(cutoff, Q, REAL_SR=REAL_SR);
 	}
 	else {
 		wc	= cutoff * TWOPI;
-	    w0  = wc / AUDIO_SR;
+	    w0  = wc / REAL_SR;
 
 	    inv2Q   = 0.5 / Q;
 	    expMqw  = exp(-inv2Q * w0);
@@ -778,11 +778,11 @@ eviBiquadCoeffNotchAnalog(cutoff, fullQ, AUDIO_SR=48000)
 
 
 // Orfanidis / Dudas analog matched PeakNotch, like [filtergraph~]
-eviBiquadCoeffPeakNotchAnalog1(cutoff, gain, Q, AUDIO_SR=48000)
+eviBiquadCoeffPeakNotchAnalog1(cutoff, gain, Q, REAL_SR=48000)
 {
 	a0				= 1;
 	a1, a2, b1, b2	= 0;
-    w 		        = TWOPI * cutoff / AUDIO_SR;          	// omega0
+    w 		        = TWOPI * cutoff / REAL_SR;          	// omega0
 	bw				= w/(Q+1);	    // bw in rads/sample	// w/Q
 	
 	if (gain == 1) {
@@ -844,11 +844,11 @@ eviBiquadCoeffPeakNotchAnalog1(cutoff, gain, Q, AUDIO_SR=48000)
 
 // Martin Vicanek matched method
 // this is not really a 'PeakNotch', it is a 'Peaking' filter with bonus quasi Notch
-eviBiquadCoeffPeakNotchAnalog2(cutoff, gain, fullQ, AUDIO_SR=48000)
+eviBiquadCoeffPeakNotchAnalog2(cutoff, gain, fullQ, REAL_SR=48000)
 {
 	Q 	= maximum(fullQ, 0.5);	// empirical for vicanek analog
 	wc	= cutoff * TWOPI;
-    w0  = wc / AUDIO_SR;
+    w0  = wc / REAL_SR;
 
     inv2Q   = 0.5 / Q;
     expMqw  = exp(-inv2Q * w0);
@@ -885,17 +885,17 @@ eviBiquadCoeffPeakNotchAnalog2(cutoff, gain, fullQ, AUDIO_SR=48000)
 }
 
 // worked out by Jatin Chowdhury based on the Vicanek matched method
-eviBiquadCoeffLowshelfAnalog1(cutoff, gain, fullQ, AUDIO_SR=48000)
+eviBiquadCoeffLowshelfAnalog1(cutoff, gain, fullQ, REAL_SR=48000)
 {
 	Q 	= maximum(fullQ, 0.5);	// empirical for vicanek analog
 
 	b0, b1, b2, a1, a2 = 0;
 	if (cutoff < 1000) {
-		b0, b1, b2, a1, a2 = eviBiquadCoeffLowshelfCookbook(cutoff, gain, Q, AUDIO_SR=AUDIO_SR);
+		b0, b1, b2, a1, a2 = eviBiquadCoeffLowshelfCookbook(cutoff, gain, Q, REAL_SR=REAL_SR);
 	}
 	else {
 		wc	= cutoff * TWOPI;
-	    w0  = wc / AUDIO_SR;
+	    w0  = wc / REAL_SR;
 
 	    Alpha   = sqrt(gain);
 	    invAlpha    = 1 / Alpha;
@@ -946,10 +946,10 @@ eviBiquadCoeffLowshelfAnalog1(cutoff, gain, fullQ, AUDIO_SR=48000)
 }
 
 // Martin Vicanek analog matched Butterworth Lowshelf
-eviBiquadCoeffLowshelfAnalog2(cutoff, gain, AUDIO_SR=48000) // !! no Q, cutoff @ high (yes, high) gain (surely wrong?)
+eviBiquadCoeffLowshelfAnalog2(cutoff, gain, REAL_SR=48000) // !! no Q, cutoff @ high (yes, high) gain (surely wrong?)
 {
     // (center frequency / Nyquist frequency)
-    fc   = cutoff / AUDIO_SR*0.5;
+    fc   = cutoff / REAL_SR*0.5;
     // special case gain = 1 (flat response)
     g    = (abs(1 - gain) < 1e-6) ? 1.00001 : 1/gain;
     invg = 1/g;
@@ -1008,17 +1008,17 @@ eviBiquadCoeffLowshelfAnalog2(cutoff, gain, AUDIO_SR=48000) // !! no Q, cutoff @
 }
 
 // worked out by Jatin Chowdhury based on the Vicanek matched method
-eviBiquadCoeffHighshelfAnalog1(cutoff, gain, fullQ, AUDIO_SR=48000)
+eviBiquadCoeffHighshelfAnalog1(cutoff, gain, fullQ, REAL_SR=48000)
 {
 	Q 	= maximum(fullQ, 0.5);	// empirical for vicanek analog
 
 	b0, b1, b2, a1, a2 = 0;
 	if (cutoff < 1000) {
-		b0, b1, b2, a1, a2 = eviBiquadCoeffHighshelfCookbook(cutoff, gain, Q, AUDIO_SR=AUDIO_SR);
+		b0, b1, b2, a1, a2 = eviBiquadCoeffHighshelfCookbook(cutoff, gain, Q, REAL_SR=REAL_SR);
 	}
 	else {
 		wc	= cutoff * TWOPI;
-	    w0  = wc / AUDIO_SR;
+	    w0  = wc / REAL_SR;
 
 	    Alpha   = sqrt(gain);
 	    Beta    = sqrt(Alpha) / (Q + Q);
@@ -1068,10 +1068,10 @@ eviBiquadCoeffHighshelfAnalog1(cutoff, gain, fullQ, AUDIO_SR=48000)
 }
 
 // Martin Vicanek analog matched Butterworth Highshelf
-eviBiquadCoeffHighshelfAnalog2(cutoff, gain, AUDIO_SR=48000) // !! no Q, cutoff @ high gain
+eviBiquadCoeffHighshelfAnalog2(cutoff, gain, REAL_SR=48000) // !! no Q, cutoff @ high gain
 {
     // (center frequency / Nyquist frequency)
-    fc   = cutoff / AUDIO_SR*0.5;
+    fc   = cutoff / REAL_SR*0.5;
     // special case gain = 1 (flat response)
     g    = (abs(1 - gain) < 1e-6) ? 1.00001 : gain;
     invg = 1/g;
@@ -1128,11 +1128,11 @@ eviBiquadCoeffHighshelfAnalog2(cutoff, gain, AUDIO_SR=48000) // !! no Q, cutoff 
 
 // Martin Vicanek matched method
 // dubiously called "Bandpass" in the paper
-eviBiquadCoeffResonantAnalog(cutoff, fullQ, AUDIO_SR=48000)
+eviBiquadCoeffResonantAnalog(cutoff, fullQ, REAL_SR=48000)
 {
 	Q 	= maximum(fullQ, 0.5);	// empirical for vicanek analog
 	wc	= cutoff * TWOPI;
-    w0  = wc / AUDIO_SR;
+    w0  = wc / REAL_SR;
 
     inv2Q   = 0.5 / Q;
     expMqw  = exp(-inv2Q * w0);
@@ -1161,9 +1161,9 @@ eviBiquadCoeffResonantAnalog(cutoff, fullQ, AUDIO_SR=48000)
     return  b0, b1, b2, a1, a2; // a0, a1, a2, b1, b2
 }
 
-eviBiquadCoeffButterworthLowpass(cutoff, AUDIO_SR=48000)
+eviBiquadCoeffButterworthLowpass(cutoff, REAL_SR=48000)
 {
-    cfdiv	= cutoff / AUDIO_SR;
+    cfdiv	= cutoff / REAL_SR;
 	cdiv	= 1 / tan(PI * cfdiv);
 	cdiv2	= cdiv * cdiv;		
 	sc		= sqrt2 * cdiv;		    // separate (sc + cdiv2)
@@ -1179,9 +1179,9 @@ eviBiquadCoeffButterworthLowpass(cutoff, AUDIO_SR=48000)
 	return  b0, b1, b2, a1, a2;		// a0, a1, a2, b1, b2
 }
 
-eviBiquadCoeffButterworthHighpass(cutoff, AUDIO_SR=48000)
+eviBiquadCoeffButterworthHighpass(cutoff, REAL_SR=48000)
 {
-    cfdiv	= cutoff / AUDIO_SR;
+    cfdiv	= cutoff / REAL_SR;
 	c		= tan(pi * cfdiv);
 	c2		= c * c;
 	sc		= sqrt2 * c;		    // separate (sc + c2)
@@ -1196,12 +1196,12 @@ eviBiquadCoeffButterworthHighpass(cutoff, AUDIO_SR=48000)
 	return  b0, b1, b2, a1, a2;		// a0, a1, a2, b1, b2
 }
 
-eviBiquadCoeffButterworthBandpass(cutoff, Q, AUDIO_SR=48000)
+eviBiquadCoeffButterworthBandpass(cutoff, Q, REAL_SR=48000)
 {
-    cfdiv	= cutoff / AUDIO_SR;
+    cfdiv	= cutoff / REAL_SR;
 	q		= maximum(Q, 1);
 	bw		= cutoff / q;
-	bwdiv	= bw / AUDIO_SR;
+	bwdiv	= bw / REAL_SR;
     w0      = cos(TWOPI * cfdiv);
 	w1		= w0 + w0;
 	tdiv	= 1 / (tan(PI * bwdiv));
@@ -1216,12 +1216,12 @@ eviBiquadCoeffButterworthBandpass(cutoff, Q, AUDIO_SR=48000)
 	return  b0, b1, b2, a1, a2;		// a0, a1, a2, b1, b2
 }
 
-eviBiquadCoeffButterworthBandreject(cutoff, Q, AUDIO_SR=48000)
+eviBiquadCoeffButterworthBandreject(cutoff, Q, REAL_SR=48000)
 {
-    cfdiv	= cutoff / AUDIO_SR;
+    cfdiv	= cutoff / REAL_SR;
 	q		= maximum(Q, 1);
 	bw		= cutoff / q;
-	bwdiv	= bw / AUDIO_SR;
+	bwdiv	= bw / REAL_SR;
     w0      = cos(TWOPI * cfdiv);
 	w1		= w0 + w0;
 	t	    = tan(PI * bwdiv);
@@ -1237,9 +1237,9 @@ eviBiquadCoeffButterworthBandreject(cutoff, Q, AUDIO_SR=48000)
 }
 
 
-eviBiquadCoeffButterworthLowpassGain(cutoff, gain, AUDIO_SR=48000)
+eviBiquadCoeffButterworthLowpassGain(cutoff, gain, REAL_SR=48000)
 {
-    cfdiv	= cutoff / AUDIO_SR;
+    cfdiv	= cutoff / REAL_SR;
 	cdiv	= 1 / tan(PI * cfdiv);
 	cdiv2	= cdiv * cdiv;		
 	sc		= sqrt2 * cdiv;		    // separate (sc + cdiv2)
@@ -1255,9 +1255,9 @@ eviBiquadCoeffButterworthLowpassGain(cutoff, gain, AUDIO_SR=48000)
 	return  b0, b1, b2, a1, a2;		// a0, a1, a2, b1, b2
 }
 
-eviBiquadCoeffButterworthHighpassGain(cutoff, gain, AUDIO_SR=48000)
+eviBiquadCoeffButterworthHighpassGain(cutoff, gain, REAL_SR=48000)
 {
-    cfdiv	= cutoff / AUDIO_SR;
+    cfdiv	= cutoff / REAL_SR;
 	c		= tan(pi * cfdiv);
 	c2		= c * c;
 	sc		= sqrt2 * c;		    // separate (sc + c2)
@@ -1273,12 +1273,12 @@ eviBiquadCoeffButterworthHighpassGain(cutoff, gain, AUDIO_SR=48000)
 	return  b0, b1, b2, a1, a2;		// a0, a1, a2, b1, b2
 }
 
-eviBiquadCoeffButterworthBandpassGain(cutoff, gain, Q, AUDIO_SR=48000)
+eviBiquadCoeffButterworthBandpassGain(cutoff, gain, Q, REAL_SR=48000)
 {
-    cfdiv	= cutoff / AUDIO_SR;
+    cfdiv	= cutoff / REAL_SR;
 	q		= maximum(Q, 1);
 	bw		= cutoff / q;
-	bwdiv	= bw / AUDIO_SR;
+	bwdiv	= bw / REAL_SR;
     w0      = cos(TWOPI * cfdiv);
 	w1		= w0 + w0;
 	tdiv	= 1 / (tan(PI * bwdiv));
@@ -1294,12 +1294,12 @@ eviBiquadCoeffButterworthBandpassGain(cutoff, gain, Q, AUDIO_SR=48000)
 	return  b0, b1, b2, a1, a2;		// a0, a1, a2, b1, b2
 }
 
-eviBiquadCoeffButterworthBandrejectGain(cutoff, gain, Q, AUDIO_SR=48000)
+eviBiquadCoeffButterworthBandrejectGain(cutoff, gain, Q, REAL_SR=48000)
 {
-    cfdiv	= cutoff / AUDIO_SR;
+    cfdiv	= cutoff / REAL_SR;
 	q		= maximum(Q, 1);
 	bw		= cutoff / q;
-	bwdiv	= bw / AUDIO_SR;
+	bwdiv	= bw / REAL_SR;
     w0      = cos(TWOPI * cfdiv);
 	w1		= w0 + w0;
 	t	    = tan(PI * bwdiv);
@@ -1364,131 +1364,131 @@ eviBiquadCoeffButterworthBandrejectGain(cutoff, gain, Q, AUDIO_SR=48000)
 	39		eviBiquadCoeffButterworthBandpassGain 		cutoff, gain, Q
 	40		eviBiquadCoeffButterworthBandrejectGain 	cutoff, gain, Q
 */
-eviBiquadCoeff(filter, cutoff, gain, fullQ, AUDIO_SAMPLERATE=48000)
+eviBiquadCoeff(filter, cutoff, gain, fullQ, REAL_SAMPLERATE=48000)
 {
     Q       = minimum(fullQ, 18);
 
     a0, a1, a2, b1, b2  = 0;
 
     if (filter == 1) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffLowpass(cutoff, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffLowpass(cutoff, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 2) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffHighpass(cutoff, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffHighpass(cutoff, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 3) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffBandpass(cutoff, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffBandpass(cutoff, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 4) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffNotch(cutoff, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffNotch(cutoff, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 5) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffPeakNotch(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffPeakNotch(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 6) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffLowshelfMSP(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffLowshelfMSP(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 7) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffLowshelfCookbook(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffLowshelfCookbook(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 8) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffHighshelfMSP(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffHighshelfMSP(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 9) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffHighshelfCookbook(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffHighshelfCookbook(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 10) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffResonant(cutoff, fullQ, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffResonant(cutoff, fullQ, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 11) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffBp(cutoff, fullQ, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffBp(cutoff, fullQ, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 12) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffAllpass(cutoff, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffAllpass(cutoff, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 13) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffLowpassGain(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffLowpassGain(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 14) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffHighpassGain(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffHighpassGain(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 15) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffBandpassGain(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffBandpassGain(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 16) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffNotchGain(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffNotchGain(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 17) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffResonantGain(cutoff, gain, fullQ, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffResonantGain(cutoff, gain, fullQ, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 18) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffBpGain(cutoff, gain, fullQ, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffBpGain(cutoff, gain, fullQ, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 19) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffAllpassGain(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffAllpassGain(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 20) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffLowpassAnalog1(cutoff, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffLowpassAnalog1(cutoff, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 21) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffLowpassAnalog2(cutoff, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffLowpassAnalog2(cutoff, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 22) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffHighpassAnalog(cutoff, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffHighpassAnalog(cutoff, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 23) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffBandpassAnalog(cutoff, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffBandpassAnalog(cutoff, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 24) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffBandpassGainAnalog(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffBandpassGainAnalog(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 25) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffNotchAnalog(cutoff, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffNotchAnalog(cutoff, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 26) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffPeakNotchAnalog1(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffPeakNotchAnalog1(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 27) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffPeakNotchAnalog2(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffPeakNotchAnalog2(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 28) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffLowshelfAnalog1(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffLowshelfAnalog1(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 29) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffLowshelfAnalog2(cutoff, gain, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffLowshelfAnalog2(cutoff, gain, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 30) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffHighshelfAnalog1(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffHighshelfAnalog1(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 31) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffHighshelfAnalog2(cutoff, gain, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffHighshelfAnalog2(cutoff, gain, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 32) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffResonantAnalog(cutoff, fullQ, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffResonantAnalog(cutoff, fullQ, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 33) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthLowpass(cutoff, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthLowpass(cutoff, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 34) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthHighpass(cutoff, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthHighpass(cutoff, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 35) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthBandpass(cutoff, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthBandpass(cutoff, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 36) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthBandreject(cutoff, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthBandreject(cutoff, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 37) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthLowpassGain(cutoff, gain, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthLowpassGain(cutoff, gain, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 38) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthHighpassGain(cutoff, gain, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthHighpassGain(cutoff, gain, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 39) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthBandpassGain(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthBandpassGain(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 40) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthBandrejectGain(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthBandrejectGain(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else {  // bypass
         a0  = 1;
@@ -1517,53 +1517,53 @@ eviBiquadCoeff(filter, cutoff, gain, fullQ, AUDIO_SAMPLERATE=48000)
 	13		eviBiquadCoeffHighshelfAnalog2 				cutoff, gain
 	14		eviBiquadCoeffLowpassGain 					cutoff, gain, Q
 */
-eviBiquadCoeffEQ(filter, cutoff, gain, fullQ, AUDIO_SAMPLERATE=48000)
+eviBiquadCoeffEQ(filter, cutoff, gain, fullQ, REAL_SAMPLERATE=48000)
 {
     Q       = clip(fullQ, 0.1, 18);
 
     a0, a1, a2, b1, b2  = 0;
 
     if (filter == 1) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffHighpassGain(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffHighpassGain(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 2) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffLowshelfMSP(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffLowshelfMSP(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 3) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffLowshelfCookbook(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffLowshelfCookbook(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 4) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffLowshelfAnalog1(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffLowshelfAnalog1(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 5) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffLowshelfAnalog2(cutoff, gain, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffLowshelfAnalog2(cutoff, gain, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 6) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffPeakNotch(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffPeakNotch(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 7) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffPeakNotchAnalog1(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffPeakNotchAnalog1(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 8) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffPeakNotchAnalog2(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffPeakNotchAnalog2(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 9) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffNotchGain(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffNotchGain(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 10) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffHighshelfMSP(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffHighshelfMSP(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 11) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffHighshelfCookbook(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffHighshelfCookbook(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 12) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffHighshelfAnalog1(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffHighshelfAnalog1(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 13) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffHighshelfAnalog2(cutoff, gain, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffHighshelfAnalog2(cutoff, gain, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 14) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffLowpassGain(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffLowpassGain(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else {  // bypass
         a0  = 1;
@@ -1588,41 +1588,41 @@ eviBiquadCoeffEQ(filter, cutoff, gain, fullQ, AUDIO_SAMPLERATE=48000)
 	9		eviBiquadCoeffLowshelfAnalog2 				cutoff, gain
 	10		eviBiquadCoeffHighshelfAnalog2 				cutoff, gain
 */
-eviBiquadCoeffButterworth(filter, cutoff, gain, fullQ, AUDIO_SAMPLERATE=48000)
+eviBiquadCoeffButterworth(filter, cutoff, gain, fullQ, REAL_SAMPLERATE=48000)
 {
     Q       = clip(fullQ, 0.1, 18);
 
     a0, a1, a2, b1, b2  = 0;
 
     if (filter == 1) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthLowpass(cutoff, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthLowpass(cutoff, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 2) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthHighpass(cutoff, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthHighpass(cutoff, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 3) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthBandpass(cutoff, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthBandpass(cutoff, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 4) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthBandreject(cutoff, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthBandreject(cutoff, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 5) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthLowpassGain(cutoff, gain, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthLowpassGain(cutoff, gain, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 6) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthHighpassGain(cutoff, gain, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthHighpassGain(cutoff, gain, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 7) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthBandpassGain(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthBandpassGain(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 8) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthBandrejectGain(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffButterworthBandrejectGain(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 9) {  // is a butterworth :-)
-        a0, a1, a2, b1, b2  = eviBiquadCoeffLowshelfAnalog2(cutoff, gain, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffLowshelfAnalog2(cutoff, gain, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 10) { // is a butterworth :-)
-        a0, a1, a2, b1, b2  = eviBiquadCoeffHighshelfAnalog2(cutoff, gain, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffHighshelfAnalog2(cutoff, gain, REAL_SR=REAL_SAMPLERATE);
     }
     else {  // bypass
         a0  = 1;
@@ -1650,50 +1650,50 @@ eviBiquadCoeffButterworth(filter, cutoff, gain, fullQ, AUDIO_SAMPLERATE=48000)
 	12		eviBiquadCoeffHighshelfAnalog2 				cutoff, gain
 	13 		eviBiquadCoeffResonantAnalog				cutoff, Q
 */
-eviBiquadCoeffAnalog(filter, cutoff, gain, fullQ, AUDIO_SAMPLERATE=48000)
+eviBiquadCoeffAnalog(filter, cutoff, gain, fullQ, REAL_SAMPLERATE=48000)
 {
     Q       = minimum(fullQ, 18);
 
     a0, a1, a2, b1, b2  = 0;
 
     if (filter == 1) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffLowpassAnalog1(cutoff, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffLowpassAnalog1(cutoff, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 2) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffLowpassAnalog2(cutoff, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffLowpassAnalog2(cutoff, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 3) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffHighpassAnalog(cutoff, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffHighpassAnalog(cutoff, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 4) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffBandpassAnalog(cutoff, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffBandpassAnalog(cutoff, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 5) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffBandpassGainAnalog(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffBandpassGainAnalog(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 6) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffNotchAnalog(cutoff, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffNotchAnalog(cutoff, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 7) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffPeakNotchAnalog1(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffPeakNotchAnalog1(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 8) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffPeakNotchAnalog2(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffPeakNotchAnalog2(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 9) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffLowshelfAnalog1(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffLowshelfAnalog1(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 10) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffLowshelfAnalog2(cutoff, gain, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffLowshelfAnalog2(cutoff, gain, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 11) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffHighshelfAnalog1(cutoff, gain, Q, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffHighshelfAnalog1(cutoff, gain, Q, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 12) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffHighshelfAnalog2(cutoff, gain, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffHighshelfAnalog2(cutoff, gain, REAL_SR=REAL_SAMPLERATE);
     }
     else if (filter == 13) {
-        a0, a1, a2, b1, b2  = eviBiquadCoeffResonantAnalog(cutoff, fullQ, AUDIO_SR=AUDIO_SAMPLERATE);
+        a0, a1, a2, b1, b2  = eviBiquadCoeffResonantAnalog(cutoff, fullQ, REAL_SR=REAL_SAMPLERATE);
     }
     else {  // bypass
         a0  = 1;
@@ -1706,11 +1706,11 @@ eviBiquadCoeffAnalog(filter, cutoff, gain, fullQ, AUDIO_SAMPLERATE=48000)
 
 //	//	//	Part 3: Other Stuff
 
-eviBiquadCoeffBpButterworth6(cutoff, AUDIO_SAMPLERATE=48000)
+eviBiquadCoeffBpButterworth6(cutoff, REAL_SAMPLERATE=48000)
 {
-	a01, a11, a21, b11, b21 	= eviBiquadCoeffBp(cutoff * 0.258819,	0.267948,	AUDIO_SR=AUDIO_SAMPLERATE);
-	a02, a12, a22, b12, b22 	= eviBiquadCoeffBp(cutoff * sqrt1_2,	1,			AUDIO_SR=AUDIO_SAMPLERATE);
-	a03, a13, a23, b13, b23 	= eviBiquadCoeffBp(cutoff * 0.965926,	3.73203,	AUDIO_SR=AUDIO_SAMPLERATE);
+	a01, a11, a21, b11, b21 	= eviBiquadCoeffBp(cutoff * 0.258819,	0.267948,	REAL_SR=REAL_SAMPLERATE);
+	a02, a12, a22, b12, b22 	= eviBiquadCoeffBp(cutoff * sqrt1_2,	1,			REAL_SR=REAL_SAMPLERATE);
+	a03, a13, a23, b13, b23 	= eviBiquadCoeffBp(cutoff * 0.965926,	3.73203,	REAL_SR=REAL_SAMPLERATE);
 	return 	a01, a11, a21, b11, b21, a02, a12, a22, b12, b22, a03, a13, a23, b13, b23;
 }	// N.B. must usePuckette 'fudge factor' of "* 0.354813" on output of reciprical biquads downstream
 

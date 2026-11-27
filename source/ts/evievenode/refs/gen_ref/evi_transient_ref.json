@@ -3,7 +3,7 @@
         "name": "evi_transient",
         "child": "evi.transient~",
         "category": "evieve",
-        "digest": "Simple Transient Shaper with Attack and Sustain",
+        "digest": "Simple stereo Transient Shaper with Attack and Sustain",
         "description": "A classic anlog style Transient Shaper by differentiating envelope detectors. A dynamic shaping device whereby the attack and sustain portions of incoming audio can be artificially attenuated or boosted."
     },
     "constructor": {
@@ -123,7 +123,7 @@
             "name": "envelope",
             "type": "float",
             "digest": "@min -1, @max 1",
-            "description": "Globally skew the envelope responses from faster (-1) to longer (+1). At extremes this can produce a novel 'broken' feeling to the internal ballistics.",
+            "description": "Globally skew the envelope responses from faster (-1) to slower (+1). At extremes this can produce a novel 'broken' feeling to the internal ballistics.",
             "default": {
                 "type": "float",
                 "value": "0."
@@ -214,6 +214,10 @@
         {
             "name": "evi_valve",
             "display": "evi_valve"
+        },
+        {
+            "name": "evi_vactrol",
+            "display": "evi_vactrol"
         }
     ]
 }

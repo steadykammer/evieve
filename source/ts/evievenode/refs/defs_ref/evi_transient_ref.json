@@ -4,9 +4,9 @@
         "parent": "evi_transient",
         "category": "evieve",
         "tilde": "~",
-        "digest": "Simple Transient Shaper with Attack and Sustain",
+        "digest": "Simple stereo Transient Shaper with Attack and Sustain",
         "description": "A classic anlog style Transient Shaper by differentiating envelope detectors. A dynamic shaping device whereby the attack and sustain portions of incoming audio can be artificially attenuated or boosted.",
-        "discussion": "Like Ableton 'Drum Buss' and Ableton 'Transient Shaper'."
+        "discussion": "Like Ableton 'Drum Buss' and Ableton 'Transient Shaper'. Based on an original idea by Mike Dalliot."
     },
     "metadata": {
         "author": "Pete Dowling",
@@ -212,6 +212,7 @@
         "evi.hardclip~",
         "evi.softclip~",
         "evi.overdrive.env~",
-        "evi.valve~"
+        "evi.valve~",
+        "evi.vactrol~"
     ]
 }

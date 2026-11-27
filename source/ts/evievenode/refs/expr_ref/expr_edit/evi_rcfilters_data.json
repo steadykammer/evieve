@@ -321,7 +321,7 @@
                 {
                     "id": 4,
                     "kind": "param",
-                    "name": "AUDIO_SR",
+                    "name": "REAL_SR",
                     "default": 48000,
                     "type": "integer",
                     "digest": "You must pass in the audio sampling rate here"

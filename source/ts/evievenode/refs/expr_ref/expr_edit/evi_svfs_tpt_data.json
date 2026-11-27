@@ -100,7 +100,7 @@
                 {
                     "id": 5,
                     "kind": "param",
-                    "name": "AUDIO_SR",
+                    "name": "REAL_SR",
                     "default": 48000,
                     "type": "integer",
                     "digest": "Pass audio samplerate into calculator for no tilde computation"
@@ -344,7 +344,7 @@
                 {
                     "id": 5,
                     "kind": "param",
-                    "name": "AUDIO_SR",
+                    "name": "REAL_SR",
                     "default": 48000,
                     "type": "integer",
                     "digest": "Pass audio samplerate into calculator for no tilde computation"

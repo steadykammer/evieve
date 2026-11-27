@@ -39,17 +39,6 @@
         </geninlet>
     </geninletlist>
     <attributelist>
-        <attribute name='audiosamplerate' type='int' get='0' set='1'>
-            <digest>
-                
-            </digest>
-            <description>
-                The real audio samplerate (not the samplerate of a gen no tilde object) must be passed in here for the coefficients calculations to work correctly.
-            </description>
-            <attributelist>
-                <attribute name='default' type='int' value='48000			' />
-            </attributelist>
-        </attribute>
         <attribute name='cutoffunits' type='int' get='0' set='1'>
             <digest>
                 @min 0, @max 1
@@ -81,6 +70,17 @@
             </description>
             <attributelist>
                 <attribute name='default' type='int' value='1' />
+            </attributelist>
+        </attribute>
+        <attribute name='realsamplerate' type='int' get='0' set='1'>
+            <digest>
+                
+            </digest>
+            <description>
+                The real audio samplerate (not the samplerate of a gen no tilde object) must be passed in here for the coefficients calculations to work correctly.
+            </description>
+            <attributelist>
+                <attribute name='default' type='int' value='48000			' />
             </attributelist>
         </attribute>
     </attributelist>

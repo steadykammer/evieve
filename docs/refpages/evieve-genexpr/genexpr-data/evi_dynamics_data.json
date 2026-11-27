@@ -134,7 +134,7 @@
         },
         {
             "document": true,
-            "digest": "Differentiated attack stage envelope follower/creator",
+            "digest": "Differentiated attack stage envelope follower/creator, used in 'tsBallistics()'",
             "name": "attackFilter",
             "inputs": [
                 {
@@ -154,7 +154,7 @@
         },
         {
             "document": true,
-            "digest": "Differentiated attack stage envelope follower/creator, specifically for use with multiple 'shaping' controls, macroised in the 'evi_transient.gendsp'",
+            "digest": "Differentiated attack stage envelope follower/creator, specifically for use with multiple 'shaping' controls, macroised in the [evi_transient.gendsp], used in 'tsBallisticsEnv()'",
             "name": "attackFilterEnv",
             "inputs": [
                 {
@@ -216,7 +216,7 @@
         },
         {
             "document": true,
-            "digest": "Differentiated sustain stage envelope follower/creator",
+            "digest": "Differentiated sustain stage envelope follower/creator, used in 'tsBallistics()'",
             "name": "sustainFilter",
             "inputs": [
                 {
@@ -236,7 +236,7 @@
         },
         {
             "document": true,
-            "digest": "Differentiated sustain stage envelope follower/creator, specifically for use with multiple 'shaping' controls, macroised in the 'evi_transient.gendsp'",
+            "digest": "Differentiated sustain stage envelope follower/creator, specifically for use with multiple 'shaping' controls, macroised in the [evi_transient.gendsp], used in 'tsBallisticsEnv()'",
             "name": "sustainFilterEnv",
             "inputs": [
                 {
@@ -268,7 +268,7 @@
         },
         {
             "document": true,
-            "digest": "Transient Shaper ballistics calculator for use with 'attackFilter()' and 'sustainFilter()'",
+            "digest": "Transient Shaper ballistics calculator incorporating 'attackFilter()' and 'sustainFilter()'",
             "name": "tsBallistics",
             "inputs": [
                 {
@@ -321,7 +321,7 @@
         },
         {
             "document": true,
-            "digest": "Transient Shaper ballistics calculator for use with 'attackFilterEnv()' and 'sustainFilterEnv()', specifically for use with multiple 'shaping' controls, macroised in the 'evi_transient.gendsp'",
+            "digest": "Transient Shaper ballistics calculator incorporating 'attackFilterEnv()' and 'sustainFilterEnv()', specifically for use with multiple 'shaping' controls, macroised in the [evi_transient.gendsp]",
             "name": "tsBallisticsEnv",
             "inputs": [
                 {

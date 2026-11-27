@@ -127,7 +127,7 @@
         <b>In 1</b>: type=<i>input</i>: cutoff, <i>Cutoff frequency in Hz</i> <br />
         <b>In 2</b>: type=<i>input</i>: damp, <i>Normalised damping factor -1..1</i> <br />
         <b>In 3</b>: type=<i>input</i>: mode, <i>Operational mode (0&#x3D;attenuation only, 1&#x3D;attenuate/boost shelfs, 2&#x3D;lp/hp/attenuate/boost shelfs)</i> <br />
-        <b>In 4</b>: type=<i>param</i> (optional): AUDIO_SR, default: <b>48000</b>, <i>You must pass in the audio sampling rate here</i> <br />
+        <b>In 4</b>: type=<i>param</i> (optional): REAL_SR, default: <b>48000</b>, <i>You must pass in the audio sampling rate here</i> <br />
 
         <b>Return 1</b>: G, <i>Frequency coefficient output</i> <br />
         <b>Return 2</b>: K, <i>Gain coefficient output</i> <br />

@@ -1,0 +1,161 @@
+{
+    "object": {
+        "name": "evi_transient_lite",
+        "child": "",
+        "category": "evieve",
+        "digest": "TEXT_HERE",
+        "description": "TEXT_HERE"
+    },
+    "constructor": {
+        "inlets": "audio, audio"
+    },
+    "includes": [
+        "evi_dynamics"
+    ],
+    "inlets": [
+        {
+            "id": 1,
+            "name": "audio",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "In Left",
+            "digest": ""
+        },
+        {
+            "id": 2,
+            "name": "audio",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "In Right",
+            "digest": ""
+        }
+    ],
+    "outlets": [
+        {
+            "id": 1,
+            "name": "audio",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "Out Left",
+            "digest": ""
+        },
+        {
+            "id": 2,
+            "name": "audio",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "Out Right",
+            "digest": ""
+        },
+        {
+            "id": 3,
+            "name": "ts",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "Mono Tap",
+            "digest": ""
+        },
+        {
+            "id": 4,
+            "name": "ts",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "Env dB",
+            "digest": ""
+        },
+        {
+            "id": 5,
+            "name": "attack",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "Env dB",
+            "digest": ""
+        },
+        {
+            "id": 6,
+            "name": "sustain",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "Env dB",
+            "digest": ""
+        }
+    ],
+    "attributes": [
+        {
+            "name": "amount",
+            "type": "float",
+            "digest": "@min 0, @max 1",
+            "description": "",
+            "default": {
+                "type": "float",
+                "value": "1."
+            }
+        },
+        {
+            "name": "attack",
+            "type": "float",
+            "digest": "@min -1, @max 1",
+            "description": "",
+            "default": {
+                "type": "float",
+                "value": "0."
+            }
+        },
+        {
+            "name": "clipping",
+            "type": "int",
+            "digest": "@min 0, @max 2",
+            "description": "",
+            "default": {
+                "type": "int",
+                "value": "1"
+            }
+        },
+        {
+            "name": "gain",
+            "type": "float",
+            "digest": "@min -10, @max 10",
+            "description": "",
+            "default": {
+                "type": "float",
+                "value": "0."
+            }
+        },
+        {
+            "name": "gainramp",
+            "type": "float",
+            "digest": "@min 1, @max 100",
+            "description": "",
+            "default": {
+                "type": "float",
+                "value": "25."
+            }
+        },
+        {
+            "name": "link",
+            "type": "int",
+            "digest": "@min 0, @max 1",
+            "description": "",
+            "default": {
+                "type": "int",
+                "value": "0"
+            }
+        },
+        {
+            "name": "sustain",
+            "type": "float",
+            "digest": "@min -1, @max 1",
+            "description": "",
+            "default": {
+                "type": "float",
+                "value": "0."
+            }
+        }
+    ],
+    "seealso": [
+        {
+            "name": "",
+            "display": ""
+        }
+    ]
+}

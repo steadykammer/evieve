@@ -158,13 +158,13 @@ tptSvfCoeff(filter, cutoff, gain, fullQ)// gain is linear !
 }
 
 // version for gen no tilde, because Max
-tptSvfCoeffNoTilde(filter, cutoff, gain, fullQ, AUDIO_SR=48000)	// gain is linear !
+tptSvfCoeffNoTilde(filter, cutoff, gain, fullQ, REAL_SR=48000)	// gain is linear !
 {
 	cL, cB, cH	= 0;					// LP, BP, HP gain staging for summing the outputs
 	highQ 	= maximum(fullQ, 0.05);
 	Q 		= minimum(highQ, 20);
 
-	w	= PI * cutoff / AUDIO_SR;		// prewarp cutoff
+	w	= PI * cutoff / REAL_SR;		// prewarp cutoff
 	g 	= tanA2(w);						// embedded integrator gain
 	r 	= sqrt2;						// damp, pre gain
 
@@ -381,11 +381,11 @@ tptSvfCoeffEq(filter, cutoff, gain, Q)	// gain is linear !
 }
 
 // version for gen no tilde, because Max
-tptSvfCoeffEqNoTilde(filter, cutoff, gain, Q, AUDIO_SR=48000)	// gain is linear !
+tptSvfCoeffEqNoTilde(filter, cutoff, gain, Q, REAL_SR=48000)	// gain is linear !
 {
 	cL, cB, cH	= 0;					// LP, BP, HP gain staging for summing the outputs
 
-	w	= PI * cutoff / AUDIO_SR;		// prewarp cutoff
+	w	= PI * cutoff / REAL_SR;		// prewarp cutoff
 	g 	= tanA2(w);						// embedded integrator gain
 	r 	= sqrt2;						// damp, pre gain
 
