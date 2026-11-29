@@ -1,0 +1,85 @@
+{
+    "object": {
+        "name": "evi_lp2",
+        "child": "evi.lp2~",
+        "category": "evieve",
+        "digest": "A novel two-pole linear lowpass filter with optional smoothing",
+        "description": "Cheap, linear, param rate version of the nonlinear and audio rate <o>evi_lorez</o>.gendsp / <o>evi.lorez~</o>. An interesting alternative shape to <o>evi_filter_lowpass</o>.gendsp / <o>evi.filter.lowpass~</o>."
+    },
+    "constructor": {
+        "inlets": "audio"
+    },
+    "includes": [
+        "evi_smooth_bank"
+    ],
+    "inlets": [
+        {
+            "id": 1,
+            "name": "audio",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "Input",
+            "digest": "Audio input"
+        }
+    ],
+    "outlets": [
+        {
+            "id": 1,
+            "name": "lowpass",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "Audio Output",
+            "digest": "Audio output"
+        }
+    ],
+    "attributes": [
+        {
+            "name": "cutoff",
+            "type": "float",
+            "digest": "@min 1, @max 20000",
+            "description": "Filter cutoff frequency in Hz",
+            "default": {
+                "type": "float",
+                "value": "1000."
+            }
+        },
+        {
+            "name": "resonance",
+            "type": "float",
+            "digest": "@min 0, @max 1",
+            "description": "Resonance 0..1, multiplied down slightly internally",
+            "default": {
+                "type": "float",
+                "value": "0.777041"
+            }
+        },
+        {
+            "name": "smooth",
+            "type": "float",
+            "digest": "@min 0, @max 111",
+            "description": "By default smoothing is off and the filter is cheap. A value > 0 will smooth the internal coefficients by that time in ms. Smoothing takes place after coefficients calculations and before the audio rate filter core. If you want to update @cutoff and @resonance in real time you will likely need some smoothing.",
+            "default": {
+                "type": "float",
+                "value": "0."
+            }
+        }
+    ],
+    "seealso": [
+        {
+            "name": "evi_lorez",
+            "display": "evi_lorez"
+        },
+        {
+            "name": "evi_lores",
+            "display": "evi_lores"
+        },
+        {
+            "name": "evi_filter_lowpass",
+            "display": "evi_filter_lowpass"
+        },
+        {
+            "name": "evi_ladder_moog",
+            "display": "evi_ladder_moog"
+        }
+    ]
+}

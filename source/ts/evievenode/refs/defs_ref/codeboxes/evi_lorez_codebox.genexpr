@@ -1,6 +1,7 @@
 
-// Nonlinear 12dB TPT Lowpass with excellent modulation properties.
+// Nonlinear 12dB TPT Lowpass Ladder with excellent modulation properties.
 // @see also: "evi_lores.gendsp" (which is a closer match to MSP [lores~]).
+// For a linear (& param rate) version of this filter @see: "evi_lp2.gendsp" / [evi.lp2~]
 
 require("evi_approx.genexpr");
 require("evi_interp.genexpr");
@@ -17,7 +18,7 @@ twopoleLadder2(xin0, xin1, hz, res)
     invsr05 = invsr * 0.5;
     k = res + res + res;
     k2 = sqrt2 + 0.353553 * res;
-    w = twopi * hz;         // !! do not account for 2x here...
+    w = twopi * hz;         // better retuning would go on w or g0
     g0 = ((1 / invsr) * tanA3(w * invsr05)) * invsr05;  // !! (1/invsr) not (2/invsr) for 2x...
     g1 = 1 + g0;                                        // ...because of HF tuning
     g = g0 / g1;
@@ -193,49 +194,6 @@ twopoleLadder1(xin, hz, res)// self-oscillates at res==1 but gets a bit funky up
     return ap3 * sqrt1_2;
 }
 
-// linear
-
-twopoleLadderLinearCoeff(hz, res)
-{
-    invsr = 1 / samplerate;
-    invsr05 = invsr * 0.5;
-    k = res + res;  // one less for linear
-    k2 = sqrt2 + 0.353553 * res;
-    w = twopi * hz;
-    g0 = ((2 / invsr) * tanA2(w * invsr05)) * invsr05;
-    g1 = 1 + g0;
-    g = g0 / g1;
-    ga = (g + g) - 1;
-    lp1fb = g * ga / g1;
-    lp2fb = ga / g1;
-    ap3fb = 2 / g1;
-    alpha = 1 / (1 + k * ga * g * g);
-    return g, lp1fb, lp2fb, ap3fb, alpha, k, k2;
-}
-
-twopoleLadderLinearFilter(xin, g, lp1fb, lp2fb, ap3fb, alpha, k, k2)
-{
-    History s1(0), s2(0), s3(0);
-    mK = ((s1 * lp1fb) + (s2 * lp2fb) + (s3 * ap3fb)) * -k;
-    X = mK + xin;
-    u = X * alpha;
-    // lowpass 1
-    xg = (u - s1) * g;
-    lp1 = xg + s1;
-    s1 = xg + lp1;
-    // lowpass 2
-    yg = (lp1 - s2) * g;
-    lp2 = yg + s2;
-    s2 = yg + lp2;
-    // allpass
-    zg = (lp2 - s3) * g;
-    lp3 = zg + s3;
-    hp3 = lp2 - lp3;
-    ap3 = (lp3 - hp3) * k2;
-    s3 = zg + lp3;
-    // tap
-    return ap3;
-}
 
 History prev_cf(0);
 

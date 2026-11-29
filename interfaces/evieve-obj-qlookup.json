@@ -312,7 +312,7 @@
         "module": "evieve-ref",
         "category": [ "evieve", "evieve Gen Abstractions", "evieve Filter", "evieve Filter Linear", "evieve Filter TPT" ],
         "keywords": [],
-        "seealso": [ "evi.filter~", "evi.filter.eq~", "evi.filter.shelving~", "evi.filter.morph~", "evi.filter.allpass~", "evi.filter.bandpass~", "evi.filter.bell~", "evi.filter.highpass~", "evi.filter.highshelf~", "evi.filter.lowshelf~", "evi.filter.notch~", "evi.filter.peak~", "evi.filter.resonant~", "evi.filter.tilt~" ]
+        "seealso": [ "evi.filter~", "evi.filter.eq~", "evi.filter.shelving~", "evi.filter.morph~", "evi.filter.allpass~", "evi.filter.bandpass~", "evi.filter.bell~", "evi.filter.highpass~", "evi.filter.highshelf~", "evi.filter.lowshelf~", "evi.filter.notch~", "evi.filter.peak~", "evi.filter.resonant~", "evi.filter.tilt~", "evi.lp2~" ]
     },
     "evi.filter.lowshelf~": {
         "digest": "TPT lowshelf filter",
@@ -564,14 +564,21 @@
         "module": "evieve-ref",
         "category": [ "evieve", "evieve Gen Abstractions", "evieve Filter", "evieve Filter Linear", "evieve Filter TPT", "evieve MSP Substitution" ],
         "keywords": [],
-        "seealso": [ "evi.lorez~", "evi.onepole~", "evi.reson~", "evi.svf~", "evi.cross~", "evi.phaseshift~", "evi.hilbert~", "evi.allpass~", "evi.comb~", "evi.teeth~", "evi.bp~", "evi.vcf~" ]
+        "seealso": [ "evi.lp2~", "evi.lorez~", "evi.onepole~", "evi.reson~", "evi.svf~", "evi.cross~", "evi.phaseshift~", "evi.hilbert~", "evi.allpass~", "evi.comb~", "evi.teeth~", "evi.bp~", "evi.vcf~" ]
     },
     "evi.lorez~": {
         "digest": "A novel two-pole nonlinear Ladder filter",
         "module": "evieve-ref",
         "category": [ "evieve", "evieve Gen Abstractions", "evieve Filter", "evieve Filter Nonlinear", "evieve Filter TPT", "evieve Nonlinear", "evieve Antialiased" ],
         "keywords": [],
-        "seealso": [ "evi.lores~", "evi.ladder.moog~", "evi.ladder.transistor~", "evi.ladder.poles~", "evi.ladder.diode~", "evi.korgms20.select~" ]
+        "seealso": [ "evi.lores~", "evi.lp2~", "evi.ladder.moog~", "evi.ladder.transistor~", "evi.ladder.poles~", "evi.ladder.diode~", "evi.korgms20.select~" ]
+    },
+    "evi.lp2~": {
+        "digest": "A novel two-pole linear lowpass filter with optional smoothing",
+        "module": "evieve-ref",
+        "category": [ "evieve", "evieve Gen Abstractions", "evieve Filter", "evieve Filter Linear", "evieve Filter TPT" ],
+        "keywords": [],
+        "seealso": [ "evi.lorez~", "evi.lores~", "evi.filter.lowpass~", "evi.ladder.moog~" ]
     },
     "evi.lpg~": {
         "digest": "Buchla Lowpass Gate emulation for your west coast synthesis fun \n",

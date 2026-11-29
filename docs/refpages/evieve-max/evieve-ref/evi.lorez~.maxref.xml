@@ -9,7 +9,7 @@
 		<b>evi.lorez~</b> is a 'max define' for the <o>evi_lorez</o>.gendsp gen~ abstraction.
 		Because evi.lorez~ is a 'max define' it also accepts all messages and attributes that a <o>gen~</o> object does. <br />
 		<br />
-		Nonlinear 12dB TPT Lowpass with excellent modulation properties and allpass alignment. Capable of all audio rate modulation with cutoff FM-able whilst remaining stable. Resonance stays strong even in lower frequencies. This filter has been tuned quite 'hot'. The abstraction includes code which can be extracted for parameter rate control of the coefficients calculation and linear operation if required. <br />
+		Nonlinear 12dB TPT Lowpass with excellent modulation properties and allpass alignment. Capable of all audio rate modulation with cutoff FM-able whilst remaining stable. Resonance stays strong even in lower frequencies. This filter has been tuned quite 'hot'. See <o>evi.lp2~</o> for a pure linear version of this filter. <br />
 	</description>
 	<!--METADATA-->
 	<metadatalist>
@@ -70,7 +70,7 @@
 				Flag 0/1
 			</digest>
 			<description>
-				2x oversampling if on (default), 1x if off (careful). Oversampling almost doubles the CPU usage.
+				2x oversampling if on (default), 1x if off (careful). Oversampling almost doubles the CPU usage. Note also that with oversampling on, filter tuning can suffer at high cutoff frequencies with high resonance values.
 			</description>
 			<attributelist>
 				<attribute name="default" get="0" set="0" size="1" value="1" />
@@ -84,6 +84,7 @@
 	<!--SEEALSO-->
 	<seealsolist>
 		<seealso name="evi.lores~"> </seealso>
+		<seealso name="evi.lp2~"> </seealso>
 		<seealso name="evi.ladder.moog~"> </seealso>
 		<seealso name="evi.ladder.transistor~"> </seealso>
 		<seealso name="evi.ladder.poles~"> </seealso>

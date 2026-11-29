@@ -1,0 +1,87 @@
+{
+    "object": {
+        "name": "evi.lp2~",
+        "parent": "evi_lp2",
+        "category": "evieve",
+        "tilde": "~",
+        "digest": "A novel two-pole linear lowpass filter with optional smoothing",
+        "description": "Cheap, linear, param rate version of the nonlinear and audio rate <o>evi_lorez</o>.gendsp / <o>evi.lorez~</o>. An interesting alternative shape to <o>evi_filter_lowpass</o>.gendsp / <o>evi.filter.lowpass~</o>.",
+        "discussion": ""
+    },
+    "metadata": {
+        "author": "Pete Dowling",
+        "tags": [
+            "evieve Filter",
+            "evieve Filter Linear",
+            "evieve Filter TPT"
+        ]
+    },
+    "includes": [
+        "evi_smooth_bank.genexpr"
+    ],
+    "inlets": [
+        {
+            "id": 1,
+            "type": "signal",
+            "digest": "Audio Input",
+            "description": "Audio input"
+        }
+    ],
+    "outlets": [
+        {
+            "id": 1,
+            "type": "signal",
+            "digest": "Lowpass Audio Output",
+            "description": "Audio output"
+        }
+    ],
+    "messages": [],
+    "attributes": [
+        {
+            "name": "cutoff",
+            "get": 1,
+            "type": "float",
+            "digest": "In Hz, 1..20000",
+            "description": "Filter cutoff frequency in Hz",
+            "default": {
+                "min": "1",
+                "max": "20000",
+                "value": "1000."
+            }
+        },
+        {
+            "name": "resonance",
+            "get": 1,
+            "type": "float",
+            "digest": "Normalised 0..1",
+            "description": "Resonance 0..1, multiplied down slightly internally",
+            "default": {
+                "min": "0",
+                "max": "1",
+                "value": "0.777041"
+            }
+        },
+        {
+            "name": "smooth",
+            "get": 1,
+            "type": "float",
+            "digest": "Time in ms",
+            "description": "By default smoothing is off and the filter is cheap. A value > 0 will smooth the internal coefficients by that time in ms. Smoothing takes place after coefficients calculations and before the audio rate filter core. If you want to update @cutoff and @resonance in real time you will likely need some smoothing.",
+            "default": {
+                "min": "0",
+                "max": "111",
+                "value": "0."
+            }
+        }
+    ],
+    "example": {
+        "caption": "",
+        "image": ""
+    },
+    "seealso": [
+        "evi.lorez~",
+        "evi.lores~",
+        "evi.filter.lowpass~",
+        "evi.ladder.moog~"
+    ]
+}

@@ -2571,6 +2571,30 @@
                 "auto": true
             }
         },
+        "evi_lp2.gendsp": {
+            "define": {
+                "object": true,
+                "msp": "evi.lp2~",
+                "mcwrapper": true
+            },
+            "ref": {
+                "gen": true,
+                "msp": true
+            },
+            "helpfile": {
+                "msp": true,
+                "gentab": true,
+                "genexprtab": false,
+                "areaonly": false,
+                "areas": [
+                    "filter"
+                ]
+            },
+            "db": {
+                "browser": true,
+                "auto": true
+            }
+        },
         "evi_lpg_buchla_zero.gendsp": {
             "define": {
                 "object": false,

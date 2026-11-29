@@ -1906,7 +1906,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 802.0, 669.0 ],
+                        "rect": [ 55.0, 126.0, 802.0, 669.0 ],
                         "bglocked": 1,
                         "default_fontsize": 13.0,
                         "gridonopen": 2,
@@ -2006,7 +2006,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 59.0, 112.0, 1126.0, 450.0 ],
+                                        "rect": [ 59.0, 112.0, 231.0, 136.0 ],
                                         "openrect": [ 0.0, 0.0, 231.0, 136.0 ],
                                         "openrectmode": 0,
                                         "openinpresentation": 1,
@@ -4006,7 +4006,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 429.0, 459.0, 156.0, 36.0 ],
+                                    "patching_rect": [ 429.0, 456.0, 156.0, 36.0 ],
                                     "text": "VCA Envelope (only when 'Limiter' selected)",
                                     "textjustification": 1
                                 }
@@ -4129,7 +4129,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 247.0, 459.0, 130.0, 36.0 ],
+                                    "patching_rect": [ 247.0, 456.0, 130.0, 36.0 ],
                                     "text": "Transient Shaper Envelope",
                                     "textjustification": 1
                                 }
@@ -5185,7 +5185,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 574.0, 467.0, 130.0, 21.0 ],
+                                    "patching_rect": [ 574.0, 470.0, 130.0, 21.0 ],
                                     "text": "Sustain Envelope",
                                     "textjustification": 1
                                 }
@@ -5196,7 +5196,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 432.0, 467.0, 130.0, 21.0 ],
+                                    "patching_rect": [ 432.0, 470.0, 130.0, 21.0 ],
                                     "text": "Attack Envelope",
                                     "textjustification": 1
                                 }
@@ -5208,7 +5208,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 247.0, 459.0, 130.0, 36.0 ],
+                                    "patching_rect": [ 247.0, 456.0, 130.0, 36.0 ],
                                     "text": "Transient Shaper Envelope",
                                     "textjustification": 1
                                 }
@@ -6014,7 +6014,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 574.0, 452.0, 130.0, 21.0 ],
+                                    "patching_rect": [ 574.0, 455.0, 130.0, 21.0 ],
                                     "text": "Sustain Envelope",
                                     "textjustification": 1
                                 }
@@ -6025,7 +6025,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 432.0, 452.0, 130.0, 21.0 ],
+                                    "patching_rect": [ 432.0, 455.0, 130.0, 21.0 ],
                                     "text": "Attack Envelope",
                                     "textjustification": 1
                                 }
@@ -6037,7 +6037,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 247.0, 444.0, 130.0, 36.0 ],
+                                    "patching_rect": [ 247.0, 441.0, 130.0, 36.0 ],
                                     "text": "Transient Shaper Envelope",
                                     "textjustification": 1
                                 }
@@ -6707,7 +6707,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 55.0, 148.0, 802.0, 669.0 ],
+                        "rect": [ 0.0, 26.0, 802.0, 669.0 ],
                         "bglocked": 1,
                         "default_fontsize": 13.0,
                         "gridonopen": 2,
@@ -6915,7 +6915,7 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 59.0, 112.0, 982.0, 574.0 ],
+                                        "rect": [ 59.0, 112.0, 151.0, 136.0 ],
                                         "openrect": [ 0.0, 0.0, 151.0, 136.0 ],
                                         "openrectmode": 0,
                                         "openinpresentation": 1,
@@ -8328,7 +8328,7 @@
                                                     "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "patching_rect": [ 398.0, 231.0, 208.0, 51.0 ],
+                                                    "patching_rect": [ 398.0, 231.0, 210.0, 51.0 ],
                                                     "text": "@clipping 0 = turn off (CPU-mute) all dynamics processing - we do not need it",
                                                     "textjustification": 1
                                                 }

@@ -86,6 +86,7 @@
         "evi.filter.notch~",
         "evi.filter.peak~",
         "evi.filter.resonant~",
-        "evi.filter.tilt~"
+        "evi.filter.tilt~",
+        "evi.lp2~"
     ]
 }

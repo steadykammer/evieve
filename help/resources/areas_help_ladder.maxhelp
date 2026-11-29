@@ -4,7 +4,7 @@
         "appversion": {
             "major": 9,
             "minor": 2,
-            "revision": 1,
+            "revision": 2,
             "architecture": "x64",
             "modernui": 1
         },
@@ -79,7 +79,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 1,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -323,7 +323,7 @@
                         }
                     },
                     "text": "<link href=\"; max openhelp evi.lorez~\">evi.lorez~</link> - novel two pole (12dB) nonlinear ladder with allpass alignment",
-                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                 }
             },
             {
@@ -347,7 +347,7 @@
                         }
                     },
                     "text": "<link href=\"; max openhelp evi.ladder.diode~\">evi.ladder.diode~</link> - unlike above 'transistor' ladders which scale with resonance, this is a diode ladder filter which peaks with resonance, like a Roland 303",
-                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                 }
             },
             {
@@ -371,7 +371,7 @@
                         }
                     },
                     "text": "<link href=\"; max openhelp evi.ladder.poles~\">evi.ladder.poles~</link> - transistor Ladder filter with variable poles output choices",
-                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                 }
             },
             {
@@ -395,7 +395,7 @@
                         }
                     },
                     "text": "<link href=\"; max openhelp evi.ladder.transistor~\">evi.ladder.transistor~</link> - transistor Ladder filter tuned hot and aggressive for dirty synths",
-                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                 }
             },
             {
@@ -418,8 +418,8 @@
                             "expression": "themecolor.theme_textcolor"
                         }
                     },
-                    "text": "<link href=\"; max openhelp evi.ladder.moog~\">evi.ladder.moog~</link> - clean, in tune and versatile transistor Ladder filter for all situations, a high quality Moog emulation",
-                    "textcolor": [ 0.25, 0.25, 0.25, 1.0 ]
+                    "text": "<link href=\"; max openhelp evi.ladder.moog~\">evi.ladder.moog~</link> - clean, well tuned and versatile transistor Ladder filter for all situations, a high quality Moog emulation",
+                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
                 }
             },
             {
@@ -591,7 +591,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 1,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },

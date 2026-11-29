@@ -103,6 +103,7 @@
 		<seealso name="evi.filter.peak~"> </seealso>
 		<seealso name="evi.filter.resonant~"> </seealso>
 		<seealso name="evi.filter.tilt~"> </seealso>
+		<seealso name="evi.lp2~"> </seealso>
 	</seealsolist>
     <!--DISCUSSION-->
 	<discussion>

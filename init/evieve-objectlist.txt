@@ -82,6 +82,7 @@ max oblist "evieve Gen Abstractions" evi.ladder.transistor~;
 max oblist "evieve Gen Abstractions" evi.limiterfast~;
 max oblist "evieve Gen Abstractions" evi.lores~;
 max oblist "evieve Gen Abstractions" evi.lorez~;
+max oblist "evieve Gen Abstractions" evi.lp2~;
 max oblist "evieve Gen Abstractions" evi.modalres~;
 max oblist "evieve Gen Abstractions" evi.modosc~;
 max oblist "evieve Gen Abstractions" evi.ladder.antti~;

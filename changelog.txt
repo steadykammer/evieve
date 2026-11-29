@@ -5,11 +5,13 @@ evieve 0.6.4, December 2026
 Fixed bugs:
 
 - evi_cossin.genexpr :: tptSvfQuadOsc(), correction rounding / precision fixed
+- substituted nefarious Adaa2 for Adaa1 in some internal GenExpr sinfold() usages
 
 New features:
 
 - new example, 'Paf Stack' - proper Puckette implementation of paf~
 - new object, evi.transient~ / evi_transient - transient shaper
+- new object, evi.lp2~ - linear lowpass filter extracted from evi.lorez~
 
 Improvements:
 

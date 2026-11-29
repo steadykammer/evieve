@@ -85,7 +85,7 @@
             "name": "oversample",
             "type": "int",
             "digest": "@min 0, @max 1",
-            "description": "2x oversampling if on (default), 1x if off (careful). Oversampling almost doubles the CPU usage.",
+            "description": "2x oversampling if on (default), 1x if off (careful). Oversampling almost doubles the CPU usage. Note that with high cutoff values, 1x is ever so slightly flat, 2x is slightly sharp. Resonance values have no effect on tuning.",
             "default": {
                 "type": "int",
                 "value": "1"

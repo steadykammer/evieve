@@ -245,7 +245,6 @@ x		= in1;//dcblock(in1);					// clean input, why pete?
 
 f		= clip(freq, 1, (samplerate * 0.444444444444444));	// clip at Hz level
 w		= tanA3(f * (PI / samplerate)) * (os ? 0.5 : 1);    // warp
-//w		= tanA3(f * (PI / samplerate));// * (os ? 0.5 : 1);    // warp
 if (cutoffsmooth > 0) {							// only compute if engaged
 	w	= logsmooth(w, cutoffsmooth*0.001);
 }

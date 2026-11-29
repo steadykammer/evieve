@@ -78,5 +78,6 @@
         <seealso name='evi_filter_peak' display='evi_filter_peak' type='genrefpage' />
         <seealso name='evi_filter_resonant' display='evi_filter_resonant' type='genrefpage' />
         <seealso name='evi_filter_tilt' display='evi_filter_tilt' type='genrefpage' />
+        <seealso name='evi_lp2' display='evi_lp2' type='genrefpage' />
     </seealsolist>
 </c74object>

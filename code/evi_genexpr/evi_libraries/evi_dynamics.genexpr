@@ -66,6 +66,10 @@ limiterHardSoft(xL, xR, release, knee, choochoo, a0, a1, a2, b1, b2)
 
 //	//	//	transient shapers
 
+// @see:
+// https://spl.info/fileadmin/user_upload/anleitungen/english/TransientDesigner4_9842_OM_E.pdf
+// for a discussion of the algorithm
+
 detector(xL, xR, pwr=0.1717, mul=0.51814)	// pwr/mul, these constants are specific to 'fastpow()' approximation, not very scientific
 {
 	maxAbs	= getMax(xL, xR);

@@ -184,7 +184,7 @@ tanApprox2(x)
 
 // simple calculator for single 'tptSvf()' unit as in [evi.svf~]
 tptSvfUnit(cutoff, Q, os=0)				// Q is full, must be remapped from 0..1 upstream (if required)
-{
+{	// tanApprox2() best for non-oversampled, sharp for oversampled (tanApprox1() would be better for oversampled but)
 	g 	= tanApprox2(PI * cutoff / SAMPLERATE) * (os ? 0.5 : 1);	// os == oversample flag
 	r 	= 1 / Q;
 	h	= 1 / (1 + (r + g) * g);

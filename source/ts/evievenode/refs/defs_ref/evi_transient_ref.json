@@ -6,7 +6,7 @@
         "tilde": "~",
         "digest": "Simple stereo Transient Shaper with Attack and Sustain",
         "description": "A classic anlog style Transient Shaper by differentiating envelope detectors. A dynamic shaping device whereby the attack and sustain portions of incoming audio can be artificially attenuated or boosted.",
-        "discussion": "Like Ableton 'Drum Buss' and Ableton 'Transient Shaper'. Based on an original idea by Mike Dalliot."
+        "discussion": "Like Ableton 'Drum Buss' and Ableton 'Transient Shaper'. Inspired by an original idea by Mike Dalliot."
     },
     "metadata": {
         "author": "Pete Dowling",

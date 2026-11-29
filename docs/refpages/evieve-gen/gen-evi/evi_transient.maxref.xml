@@ -153,6 +153,7 @@
         <metadata name='tag'>GenDsp</metadata>
     </metadatalist>
     <seealsolist>
+        <seealso name='evi_transient_lite' display='evi_transient_lite' type='genrefpage' />
         <seealso name='evi_limiterfast' display='evi_limiterfast' type='genrefpage' />
         <seealso name='evi_clipper' display='evi_clipper' type='genrefpage' />
         <seealso name='evi_hardclip' display='evi_hardclip' type='genrefpage' />

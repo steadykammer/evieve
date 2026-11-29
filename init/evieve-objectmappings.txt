@@ -83,6 +83,7 @@ max objectfile mc.evi.ladder.transistor~ mc.wrapper~ evi.ladder.transistor~ mc;
 max objectfile mc.evi.limiterfast~ mc.wrapper~ evi.limiterfast~ mc;
 max objectfile mc.evi.lores~ mc.wrapper~ evi.lores~ mc;
 max objectfile mc.evi.lorez~ mc.wrapper~ evi.lorez~ mc;
+max objectfile mc.evi.lp2~ mc.wrapper~ evi.lp2~ mc;
 max objectfile mc.evi.modalres~ mc.wrapper~ evi.modalres~ mc;
 max objectfile mc.evi.modosc~ mc.wrapper~ evi.modosc~ mc;
 max objectfile mc.evi.morph.trap~ mc.wrapper~ evi.morph.trap~ mc;

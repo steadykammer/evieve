@@ -192,6 +192,10 @@
     ],
     "seealso": [
         {
+            "name": "evi_transient_lite",
+            "display": "evi_transient_lite"
+        },
+        {
             "name": "evi_limiterfast",
             "display": "evi_limiterfast"
         },

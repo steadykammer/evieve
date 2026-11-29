@@ -65,6 +65,7 @@ max classnamehelpcategory evi.filter.resonant~ evifilter;
 max classnamehelpcategory evi.filter.shelving~ evifilter;
 max classnamehelpcategory evi.filter.tilt~ evifilter;
 max classnamehelpcategory evi.filter~ evifilter;
+max classnamehelpcategory evi.lp2~ evifilter;
 max classnamehelpcategory evi.multimode~ evifilter;
 max classnamehelpcategory evi.4wave~ evioscillator;
 max classnamehelpcategory evi.blitwaves~ evioscillator;

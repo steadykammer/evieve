@@ -108,6 +108,10 @@
         {
             "name": "evi_vcf",
             "display": "evi_vcf"
+        },
+        {
+            "name": "evi_lp2",
+            "display": "evi_lp2"
         }
     ]
 }

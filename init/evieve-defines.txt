@@ -217,6 +217,9 @@ max define mc.evi.lores~ mc.gen~ @gen evi_lores.gendsp @chans 2;
 max define evi.lorez~ gen~ @gen evi_lorez.gendsp;
 max define mc.evi.lorez~ mc.gen~ @gen evi_lorez.gendsp @chans 2;
 
+max define evi.lp2~ gen~ @gen evi_lp2.gendsp;
+max define mc.evi.lp2~ mc.gen~ @gen evi_lp2.gendsp @chans 2;
+
 max define evi.modalres~ gen~ @gen evi_modalres.gendsp;
 max define mc.evi.modalres~ mc.gen~ @gen evi_modalres.gendsp @chans 2;
 
