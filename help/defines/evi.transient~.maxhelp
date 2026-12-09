@@ -17,7 +17,6 @@
         "digest": "evieve helpfile",
         "showrootpatcherontab": 0,
         "showontab": 0,
-        "integercoordinates": 1,
         "boxes": [
             {
                 "box": {
@@ -1906,7 +1905,7 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 55.0, 126.0, 802.0, 669.0 ],
+                        "rect": [ 0.0, 26.0, 802.0, 669.0 ],
                         "bglocked": 1,
                         "default_fontsize": 13.0,
                         "gridonopen": 2,
@@ -1915,12 +1914,14 @@
                             {
                                 "box": {
                                     "bubble": 1,
+                                    "bubblepoint": 0.08,
+                                    "bubbleside": 2,
                                     "id": "obj-38",
                                     "linecount": 2,
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 646.0, 213.5, 119.0, 40.0 ],
+                                    "patching_rect": [ 555.0, 111.0, 119.0, 55.0 ],
                                     "text": "control shaping per band",
                                     "textjustification": 1
                                 }
@@ -1948,7 +1949,7 @@
                             },
                             {
                                 "box": {
-                                    "attr": "gain",
+                                    "attr": "drive",
                                     "id": "obj-32",
                                     "lock": 1,
                                     "maxclass": "attrui",
@@ -1972,12 +1973,16 @@
                             },
                             {
                                 "box": {
+                                    "bubble": 1,
+                                    "bubblepoint": 0.92,
+                                    "bubbleside": 2,
                                     "id": "obj-30",
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 55.0, 146.0, 164.0, 21.0 ],
-                                    "text": "Crossover Filters"
+                                    "patching_rect": [ 55.0, 118.5, 123.0, 40.0 ],
+                                    "text": "Crossover Filters",
+                                    "textjustification": 1
                                 }
                             },
                             {
@@ -2006,11 +2011,99 @@
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
-                                        "rect": [ 59.0, 112.0, 231.0, 136.0 ],
-                                        "openrect": [ 0.0, 0.0, 231.0, 136.0 ],
+                                        "rect": [ 59.0, 112.0, 309.0, 136.0 ],
+                                        "openrect": [ 0.0, 0.0, 309.0, 136.0 ],
                                         "openrectmode": 0,
                                         "openinpresentation": 1,
                                         "boxes": [
+                                            {
+                                                "box": {
+                                                    "id": "obj-28",
+                                                    "maxclass": "newobj",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 1,
+                                                    "outlettype": [ "" ],
+                                                    "patching_rect": [ 1023.0, 37.0, 54.0, 22.0 ],
+                                                    "text": "deferlow"
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "id": "obj-27",
+                                                    "maxclass": "newobj",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 1,
+                                                    "outlettype": [ "" ],
+                                                    "patching_rect": [ 1023.0, 8.0, 70.0, 22.0 ],
+                                                    "text": "loadmess 1"
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "id": "obj-25",
+                                                    "maxclass": "comment",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "patching_rect": [ 1014.5, 68.0, 69.0, 20.0 ],
+                                                    "presentation": 1,
+                                                    "presentation_rect": [ 238.5, 5.0, 71.0, 20.0 ],
+                                                    "text": "Presets",
+                                                    "textjustification": 1
+                                                }
+                                            },
+                                            {
+                                                "box": {
+                                                    "bubblesize": 12,
+                                                    "fontname": "Arial",
+                                                    "fontsize": 12.0,
+                                                    "id": "obj-17",
+                                                    "maxclass": "preset",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 5,
+                                                    "outlettype": [ "preset", "int", "preset", "int", "" ],
+                                                    "patching_rect": [ 1023.0, 90.0, 52.0, 100.0 ],
+                                                    "presentation": 1,
+                                                    "presentation_rect": [ 248.0, 33.0, 52.0, 100.0 ],
+                                                    "preset_data": [
+                                                        {
+                                                            "number": 1,
+                                                            "data": [ 5, "obj-8", "live.dial", "float", 0.0, 5, "obj-9", "live.dial", "float", 0.0, 5, "obj-4", "live.dial", "float", 0.0, 5, "obj-5", "live.dial", "float", 0.0, 5, "obj-12", "live.dial", "float", 0.0, 5, "obj-1", "live.dial", "float", 0.0 ]
+                                                        },
+                                                        {
+                                                            "number": 2,
+                                                            "data": [ 5, "obj-8", "live.dial", "float", -15.275590896606445, 5, "obj-9", "live.dial", "float", 8.740157127380371, 5, "obj-4", "live.dial", "float", 0.0, 5, "obj-5", "live.dial", "float", -6.614173412322998, 5, "obj-12", "live.dial", "float", 8.818897247314453, 5, "obj-1", "live.dial", "float", 11.574803352355957 ]
+                                                        },
+                                                        {
+                                                            "number": 3,
+                                                            "data": [ 5, "obj-8", "live.dial", "float", -20.0, 5, "obj-9", "live.dial", "float", 15.0, 5, "obj-4", "live.dial", "float", 0.0, 5, "obj-5", "live.dial", "float", -15.0, 5, "obj-12", "live.dial", "float", 10.0, 5, "obj-1", "live.dial", "float", 15.0 ]
+                                                        },
+                                                        {
+                                                            "number": 4,
+                                                            "data": [ 5, "obj-8", "live.dial", "float", -20.0, 5, "obj-9", "live.dial", "float", 12.0, 5, "obj-4", "live.dial", "float", -10.0, 5, "obj-5", "live.dial", "float", 0.0, 5, "obj-12", "live.dial", "float", 20.0, 5, "obj-1", "live.dial", "float", 15.0 ]
+                                                        },
+                                                        {
+                                                            "number": 5,
+                                                            "data": [ 5, "obj-8", "live.dial", "float", -20.0, 5, "obj-9", "live.dial", "float", 15.0, 5, "obj-4", "live.dial", "float", -20.0, 5, "obj-5", "live.dial", "float", 0.0, 5, "obj-12", "live.dial", "float", -20.0, 5, "obj-1", "live.dial", "float", 15.0 ]
+                                                        },
+                                                        {
+                                                            "number": 6,
+                                                            "data": [ 5, "obj-8", "live.dial", "float", -15.0, 5, "obj-9", "live.dial", "float", 0.0, 5, "obj-4", "live.dial", "float", -10.0, 5, "obj-5", "live.dial", "float", 10.0, 5, "obj-12", "live.dial", "float", -15.0, 5, "obj-1", "live.dial", "float", 6.0 ]
+                                                        },
+                                                        {
+                                                            "number": 7,
+                                                            "data": [ 5, "obj-8", "live.dial", "float", -20.0, 5, "obj-9", "live.dial", "float", 6.0, 5, "obj-4", "live.dial", "float", 0.0, 5, "obj-5", "live.dial", "float", 15.0, 5, "obj-12", "live.dial", "float", -20.0, 5, "obj-1", "live.dial", "float", 0.0 ]
+                                                        },
+                                                        {
+                                                            "number": 8,
+                                                            "data": [ 5, "obj-8", "live.dial", "float", 5.0, 5, "obj-9", "live.dial", "float", 0.0, 5, "obj-4", "live.dial", "float", 15.0, 5, "obj-5", "live.dial", "float", 4.0, 5, "obj-12", "live.dial", "float", 10.0, 5, "obj-1", "live.dial", "float", 0.0 ]
+                                                        },
+                                                        {
+                                                            "number": 9,
+                                                            "data": [ 5, "obj-8", "live.dial", "float", -20.0, 5, "obj-9", "live.dial", "float", -15.0, 5, "obj-4", "live.dial", "float", 0.0, 5, "obj-5", "live.dial", "float", 15.0, 5, "obj-12", "live.dial", "float", -20.0, 5, "obj-1", "live.dial", "float", -15.0 ]
+                                                        }
+                                                    ]
+                                                }
+                                            },
                                             {
                                                 "box": {
                                                     "id": "obj-20",
@@ -2450,6 +2543,48 @@
                                             },
                                             {
                                                 "patchline": {
+                                                    "destination": [ "obj-1", 0 ],
+                                                    "order": 5,
+                                                    "source": [ "obj-17", 0 ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [ "obj-12", 0 ],
+                                                    "order": 4,
+                                                    "source": [ "obj-17", 0 ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [ "obj-4", 0 ],
+                                                    "order": 2,
+                                                    "source": [ "obj-17", 0 ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [ "obj-5", 0 ],
+                                                    "order": 3,
+                                                    "source": [ "obj-17", 0 ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [ "obj-8", 0 ],
+                                                    "order": 0,
+                                                    "source": [ "obj-17", 0 ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [ "obj-9", 0 ],
+                                                    "order": 1,
+                                                    "source": [ "obj-17", 0 ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
                                                     "destination": [ "obj-14", 0 ],
                                                     "source": [ "obj-2", 0 ]
                                                 }
@@ -2464,6 +2599,18 @@
                                                 "patchline": {
                                                     "destination": [ "obj-11", 0 ],
                                                     "source": [ "obj-26", 0 ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [ "obj-28", 0 ],
+                                                    "source": [ "obj-27", 0 ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [ "obj-17", 0 ],
+                                                    "source": [ "obj-28", 0 ]
                                                 }
                                             },
                                             {
@@ -2510,7 +2657,7 @@
                                             }
                                         ]
                                     },
-                                    "patching_rect": [ 413.0, 165.5, 231.0, 136.0 ],
+                                    "patching_rect": [ 413.0, 165.5, 309.0, 136.0 ],
                                     "viewvisibility": 1
                                 }
                             },
@@ -2587,7 +2734,7 @@
                                     "numoutlets": 3,
                                     "outlettype": [ "", "", "int" ],
                                     "parameter_enable": 0,
-                                    "patching_rect": [ 518.5, 132.0, 20.0, 20.0 ],
+                                    "patching_rect": [ 518.5, 128.5, 20.0, 20.0 ],
                                     "rounded": 60.0,
                                     "saved_attribute_attributes": {
                                         "bgcolor": {
@@ -2788,7 +2935,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 219.0, 222.0, 84.0, 23.0 ],
+                                    "patching_rect": [ 251.0, 255.0, 84.0, 23.0 ],
                                     "text": "prepend high"
                                 }
                             },
@@ -2839,7 +2986,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 214.0, 169.0, 61.0, 21.0 ],
+                                    "patching_rect": [ 255.0, 169.0, 61.0, 21.0 ],
                                     "text": "High Hz",
                                     "textjustification": 1
                                 }
@@ -2850,7 +2997,7 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 158.0, 169.0, 61.0, 21.0 ],
+                                    "patching_rect": [ 167.0, 169.0, 61.0, 21.0 ],
                                     "text": "Low Hz",
                                     "textjustification": 1
                                 }
@@ -2866,7 +3013,7 @@
                                     "numoutlets": 2,
                                     "outlettype": [ "", "float" ],
                                     "parameter_enable": 1,
-                                    "patching_rect": [ 219.0, 195.0, 56.0, 18.0 ],
+                                    "patching_rect": [ 251.0, 195.0, 69.0, 18.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
                                             "parameter_exponent": 3.333333,
@@ -2895,7 +3042,7 @@
                                     "numoutlets": 2,
                                     "outlettype": [ "", "float" ],
                                     "parameter_enable": 1,
-                                    "patching_rect": [ 163.0, 195.0, 56.0, 18.0 ],
+                                    "patching_rect": [ 163.0, 195.0, 69.0, 18.0 ],
                                     "saved_attribute_attributes": {
                                         "valueof": {
                                             "parameter_exponent": 3.333333,
@@ -2934,13 +3081,27 @@
                                         "boxes": [
                                             {
                                                 "box": {
+                                                    "bubble": 1,
+                                                    "bubbleside": 3,
+                                                    "id": "obj-15",
+                                                    "linecount": 3,
+                                                    "maxclass": "comment",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "patching_rect": [ 18.0, 289.5, 150.0, 51.0 ],
+                                                    "text": "'lite' version of the transient shaper a little more manageable",
+                                                    "textjustification": 1
+                                                }
+                                            },
+                                            {
+                                                "box": {
                                                     "id": "obj-32",
                                                     "maxclass": "newobj",
                                                     "numinlets": 0,
                                                     "numoutlets": 1,
                                                     "outlettype": [ "" ],
-                                                    "patching_rect": [ 574.0, 382.0, 189.0, 22.0 ],
-                                                    "text": "param gain 0 @min -10 @max 10"
+                                                    "patching_rect": [ 574.0, 382.0, 192.0, 22.0 ],
+                                                    "text": "param drive 0 @min -10 @max 10"
                                                 }
                                             },
                                             {
@@ -3563,6 +3724,36 @@
                             },
                             {
                                 "box": {
+                                    "hidden": 1,
+                                    "id": "obj-24",
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 586.5, 433.0, 106.5, 21.0 ],
+                                    "text": "(gain)",
+                                    "textjustification": 1
+                                }
+                            },
+                            {
+                                "box": {
+                                    "background": 1,
+                                    "bubble": 1,
+                                    "bubbleside": 3,
+                                    "fontname": "Arial",
+                                    "fontsize": 13.0,
+                                    "id": "obj-1",
+                                    "linecount": 2,
+                                    "maxclass": "comment",
+                                    "numinlets": 1,
+                                    "numoutlets": 0,
+                                    "patching_rect": [ 38.0, 448.5, 125.0, 40.0 ],
+                                    "text": "Double-Click to see the example",
+                                    "textjustification": 1,
+                                    "varname": "comment_gen"
+                                }
+                            },
+                            {
+                                "box": {
                                     "background": 1,
                                     "fontname": "Lato",
                                     "fontsize": 13.0,
@@ -3570,8 +3761,8 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 10.0, 70.0, 660.0, 22.0 ],
-                                    "text": "Here we use the evieve crossover filters and a 'lite' version of evi.transient~ to make a multiband transient shaper.",
+                                    "patching_rect": [ 10.0, 70.0, 712.0, 22.0 ],
+                                    "text": "Here we use the evieve crossover filters and a 'lite' version of evi.transient~ to make a multiband transient shaper in gen~.",
                                     "varname": "digest_comment"
                                 }
                             },
@@ -3673,14 +3864,14 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-3", 1 ],
-                                    "midpoints": [ 145.5, 437.484375, 490.5, 437.484375 ],
+                                    "midpoints": [ 145.5, 434.6796875, 490.5, 434.6796875 ],
                                     "source": [ "obj-25", 1 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-3", 0 ],
-                                    "midpoints": [ 64.5, 445.578125, 172.5, 445.578125 ],
+                                    "midpoints": [ 64.5, 443.75, 172.5, 443.75 ],
                                     "source": [ "obj-25", 0 ]
                                 }
                             },
@@ -3751,6 +3942,7 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-3", 0 ],
+                                    "midpoints": [ 564.5, 490.0, 526.6171875, 490.0, 526.6171875, 411.24609375, 172.5, 411.24609375 ],
                                     "source": [ "obj-32", 0 ]
                                 }
                             },
@@ -3769,12 +3961,14 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-3", 0 ],
+                                    "midpoints": [ 260.5, 293.2578125, 172.5, 293.2578125 ],
                                     "source": [ "obj-6", 0 ]
                                 }
                             },
                             {
                                 "patchline": {
                                     "destination": [ "obj-3", 0 ],
+                                    "midpoints": [ 64.5, 293.6875, 172.5, 293.6875 ],
                                     "source": [ "obj-7", 0 ]
                                 }
                             },
@@ -3933,7 +4127,6 @@
                                 "box": {
                                     "bgcolor": [ 0.9, 0.65, 0.05, 1.0 ],
                                     "fontname": "Arial Bold",
-                                    "hidden": 1,
                                     "hint": "",
                                     "id": "obj-51",
                                     "ignoreclick": 1,
@@ -3956,7 +4149,6 @@
                             },
                             {
                                 "box": {
-                                    "hidden": 1,
                                     "id": "obj-50",
                                     "maxclass": "comment",
                                     "numinlets": 1,
@@ -3967,7 +4159,6 @@
                             },
                             {
                                 "box": {
-                                    "hidden": 1,
                                     "id": "obj-49",
                                     "maxclass": "comment",
                                     "numinlets": 1,
@@ -3978,7 +4169,6 @@
                             },
                             {
                                 "box": {
-                                    "hidden": 1,
                                     "id": "obj-48",
                                     "maxclass": "comment",
                                     "numinlets": 1,
@@ -4503,7 +4693,7 @@
                                         }
                                     },
                                     "size": 5,
-                                    "value": 1,
+                                    "value": 3,
                                     "varname": "radiogroup"
                                 }
                             },
@@ -4630,7 +4820,6 @@
                             {
                                 "box": {
                                     "attr": "release",
-                                    "hidden": 1,
                                     "id": "obj-45",
                                     "lock": 1,
                                     "maxclass": "attrui",
@@ -4645,7 +4834,6 @@
                             {
                                 "box": {
                                     "attr": "knee",
-                                    "hidden": 1,
                                     "id": "obj-46",
                                     "lock": 1,
                                     "maxclass": "attrui",
@@ -4660,7 +4848,6 @@
                             {
                                 "box": {
                                     "attr": "smooth",
-                                    "hidden": 1,
                                     "id": "obj-47",
                                     "lock": 1,
                                     "maxclass": "attrui",
@@ -5900,7 +6087,6 @@
                         "rect": [ 0.0, 26.0, 802.0, 669.0 ],
                         "default_fontsize": 13.0,
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [],
                         "lines": [],
                         "toolbaradditions": [ "audiosolo", "audiomute" ]
@@ -7703,6 +7889,7 @@
                         },
                         "classnamespace": "box",
                         "rect": [ 0.0, 26.0, 802.0, 669.0 ],
+                        "bglocked": 1,
                         "default_fontsize": 13.0,
                         "gridonopen": 2,
                         "showontab": 1,
@@ -8328,7 +8515,7 @@
                                                     "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "patching_rect": [ 398.0, 231.0, 210.0, 51.0 ],
+                                                    "patching_rect": [ 398.0, 231.0, 194.0, 51.0 ],
                                                     "text": "@clipping 0 = turn off (CPU-mute) all dynamics processing - we do not need it",
                                                     "textjustification": 1
                                                 }
@@ -8343,7 +8530,7 @@
                                                     "maxclass": "comment",
                                                     "numinlets": 1,
                                                     "numoutlets": 0,
-                                                    "patching_rect": [ 90.0, 266.0, 208.0, 52.0 ],
+                                                    "patching_rect": [ 106.0, 266.0, 192.0, 52.0 ],
                                                     "text": "no audio outs - we are just using the envelope detection",
                                                     "textjustification": 1
                                                 }

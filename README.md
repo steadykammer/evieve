@@ -108,5 +108,5 @@ Alex Harker, Rodrigo Constanzo, James Bradbury, Michael Hartung, Tom Whiston, Vi
 
 | language | files | code | comment | blank | total |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| GenExpr | 54 | 16,933 | 6,170 | 4,251 | 27,354 |
+| GenExpr | 55 | 17,061 | 6,315 | 4,283 | 27,659 |
 

@@ -14,7 +14,7 @@ atanDrive(drive)
 	return pre, post;
 }
 
-History	reset(1);
+History	sreset(1);
 
 //Param	shape(1, min=1, max=100);			// linear gain, 0..40 dB
 //Param	smoothshape(22.666, min=0, max=333);// ms
@@ -26,23 +26,23 @@ hfcomp	= int(hfcompensate);
 
 resetaa	= delta(change(adaaxx)) < 0;
 resethf	= delta(change(hfcomp)) < 0;
-reset	= resetaa + resethf;
+sreset	= resetaa + resethf;
 
 ingain, outgain = atanDrive(in2);           // must smooth in2 externally
 ataninput = in1 * ingain;// + bias;
 atanoutput	= 0;
 if (adaaxx == 1) {
-	atanoutput = atanAdaa1_2x_6POINT(ataninput, reset);
+	atanoutput = atanAdaa1_2x_6POINT(ataninput, sreset);
 } else if (adaaxx == 2) {
-	atanoutput = atanAdaa1_4x_6POINT(ataninput, reset);
+	atanoutput = atanAdaa1_4x_6POINT(ataninput, sreset);
 } else if (adaaxx == 3) {	// default
-	atanoutput = dcblock(atanAdaa2(ataninput, reset));
+	atanoutput = dcblock(atanAdaa2(ataninput, sreset));
 } else if (adaaxx == 4) {
-	atanoutput = atanAdaa2_2x_6POINT(ataninput, reset);
+	atanoutput = atanAdaa2_2x_6POINT(ataninput, sreset);
 } else if (adaaxx == 5) {
-	atanoutput = atanAdaa2_4x_6POINT(ataninput, reset);
+	atanoutput = atanAdaa2_4x_6POINT(ataninput, sreset);
 } else {					// (adaaxx == 0)
-	atanoutput = dcblock(atanAdaa1(ataninput, reset));
+	atanoutput = dcblock(atanAdaa1(ataninput, sreset));
 }
 
 if (hfcomp) {
@@ -50,5 +50,5 @@ if (hfcomp) {
 }
 
 out1	= atanoutput * outgain;// * HALFPI;
-out2	= reset;
+out2	= sreset;
 

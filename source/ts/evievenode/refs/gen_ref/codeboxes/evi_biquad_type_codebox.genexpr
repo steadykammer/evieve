@@ -1,5 +1,5 @@
 
-// this is stupid
+// this is stupid, for pedagogy only
 
 require("evi_biquads_filters.genexpr");
 

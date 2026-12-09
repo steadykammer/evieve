@@ -197,8 +197,7 @@
         Second order antiderivative soft clip function <br />
         <br />
         <b>In 1</b>: type=<i>input</i>: x, <i>Audio input</i> <br />
-        <b>In 2</b>: type=<i>input</i>: OS, <i>External oversampling factor</i> <br />
-        <b>In 3</b>: type=<i>input</i>: reset, <i>Sample accurate reset state</i> <br />
+        <b>In 2</b>: type=<i>input</i>: reset, <i></i> <br />
 
         <b>Return 1</b>: Soft clip, <i>Antialiased soft clip</i> <br />
 

@@ -110,6 +110,6 @@
 	</seealsolist>
     <!--DISCUSSION-->
 	<discussion>
-         <br />
+        One hacky way of using <o>evi.shaper~</o> is to turn a pure digital cosine/sine wave into a more 'analog' one, such as the 'sine' in <o>evi.blitwaves~</o>. <br />
 	</discussion>
 </c74object>

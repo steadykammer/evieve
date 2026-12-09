@@ -88,7 +88,7 @@
         "module": "evieve-ref",
         "category": [ "evieve", "evieve Gen Abstractions", "evieve Oscillator", "evieve Source", "evieve Antialiased" ],
         "keywords": [],
-        "seealso": [ "evi.4wave~", "evi.classic.osc~", "evi.morph.trap~" ]
+        "seealso": [ "evi.4wave~", "evi.classic.osc~", "evi.morph.trap~", "evi.shaper~" ]
     },
     "evi.bp~": {
         "digest": "Reimplementation of Pd 'bp~' filter",

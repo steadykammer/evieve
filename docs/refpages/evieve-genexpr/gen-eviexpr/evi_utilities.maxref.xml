@@ -546,6 +546,7 @@
     <!-- we use 'refpage' here not 'genrefpage' to trick Max -->
     <seealso name="evi_approx" type="refpage"/>
     <seealso name="evi_cossin" type="refpage"/>
+    <seealso name="evi_midside_template" type="refpage"/>
   </seealsolist>
   <misc name="Discussion">
     <entry name="Keywords">

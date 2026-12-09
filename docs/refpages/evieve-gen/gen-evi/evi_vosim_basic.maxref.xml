@@ -23,7 +23,7 @@
     <geninletlist>
         <geninlet name='t:' type='float' optional='1'>
             <digest>
-                Pulse Width in ms. The width of a single pulse that makes up a formant. A typical use case is to control this parameter simultaneously with &#x27;M&#x27; (inlet 2), for example on an XY pad.
+                Pulse Width in ms @min 0.001. The width of a single pulse that makes up a formant. A typical use case is to control this parameter simultaneously with &#x27;M&#x27; (inlet 2), for example on an XY pad.
             </digest>
         </geninlet>
         <geninlet name='m:' type='float' optional='1'>

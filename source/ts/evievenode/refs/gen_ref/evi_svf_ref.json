@@ -77,7 +77,7 @@
             "name": "oversample",
             "type": "int",
             "digest": "@min 0, @max 1",
-            "description": "The 2x oversampling is most useful for lowpass and bandpass outputs usage. Engaging it more closely matches the frequency response of the MSP Chamberlain SVF for those filter types.",
+            "description": "The 2x oversampling is most useful for lowpass and bandpass outputs usage. Engaging it more closely matches the frequency response of the MSP Chamberlin SVF for those filter types.",
             "default": {
                 "type": "int",
                 "value": "0"

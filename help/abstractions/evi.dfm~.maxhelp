@@ -4,7 +4,7 @@
         "appversion": {
             "major": 9,
             "minor": 2,
-            "revision": 0,
+            "revision": 2,
             "architecture": "x64",
             "modernui": 1
         },
@@ -30,7 +30,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -490,7 +490,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -683,7 +683,7 @@
                             },
                             {
                                 "box": {
-                                    "bgcolor": [ 0.15302081646526963, 0.15302077294167057, 0.15302078435152547, 1.0 ],
+                                    "bgcolor": [ 0.1706175193411693, 0.18867114808509644, 0.2356828154612053, 1.0 ],
                                     "fgcolor": [ 0.16470588235294117, 0.3215686274509804, 1.0, 1.0 ],
                                     "id": "obj-10",
                                     "maxclass": "spectroscope~",
@@ -700,7 +700,7 @@
                             },
                             {
                                 "box": {
-                                    "bgcolor": [ 0.15302081646526963, 0.15302077294167057, 0.15302078435152547, 1.0 ],
+                                    "bgcolor": [ 0.1706175193411693, 0.18867114808509644, 0.2356828154612053, 1.0 ],
                                     "fgcolor": [ 1.0, 0.1491314173, 0.0, 1.0 ],
                                     "id": "obj-6",
                                     "maxclass": "spectroscope~",
@@ -756,12 +756,12 @@
                             {
                                 "box": {
                                     "id": "obj-45",
-                                    "linecount": 3,
+                                    "linecount": 4,
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 260.0, 550.0, 343.0, 50.0 ],
-                                    "text": "Notice how the evieve is much hotter in terms of it's nonlinear behaviour. I am not sure why the abl object does not emulate this. Or maybe the evieve is wrong?"
+                                    "patching_rect": [ 260.0, 550.0, 343.0, 65.0 ],
+                                    "text": "Notice how the evieve is much hotter in terms of it's nonlinear behaviour. I am not sure why the abl object does not emulate this. Or maybe the evieve is wrong? (but I like it)."
                                 }
                             },
                             {
@@ -1289,7 +1289,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -1347,7 +1347,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -2085,7 +2085,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },

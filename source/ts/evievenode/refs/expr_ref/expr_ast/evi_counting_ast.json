@@ -56,6 +56,36 @@
                                 }
                             }
                         ]
+                    },
+                    {
+                        "type": "VariableDeclaration",
+                        "kind": "let",
+                        "declarations": [
+                            {
+                                "type": "VariableDeclarator",
+                                "id": {
+                                    "type": "Identifier",
+                                    "name": "test",
+                                    "raw": "test"
+                                },
+                                "init": {
+                                    "type": "NewExpression",
+                                    "callee": {
+                                        "type": "Identifier",
+                                        "name": "History",
+                                        "raw": "History"
+                                    },
+                                    "arguments": [
+                                        {
+                                            "type": "Literal",
+                                            "value": 0,
+                                            "raw": "0",
+                                            "gen_kind": "integer"
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
                     }
                 ],
                 [
@@ -112,8 +142,8 @@
                                     "arguments": [
                                         {
                                             "type": "Literal",
-                                            "value": 0.125,
-                                            "raw": "0.125",
+                                            "value": 0,
+                                            "raw": "0.",
                                             "gen_kind": "float"
                                         },
                                         {
@@ -618,27 +648,117 @@
                             ]
                         },
                         "alternate": {
-                            "type": "BlockStatement",
-                            "body": [
-                                {
-                                    "type": "ExpressionStatement",
-                                    "expression": {
-                                        "type": "AssignmentExpression",
-                                        "operator": "=",
-                                        "left": {
-                                            "type": "Identifier",
-                                            "name": "firstfreq",
-                                            "raw": "firstfreq"
-                                        },
-                                        "right": {
-                                            "type": "Literal",
-                                            "value": 0,
-                                            "raw": "0",
-                                            "gen_kind": "integer"
+                            "type": "IfStatement",
+                            "test": {
+                                "type": "Identifier",
+                                "name": "test",
+                                "raw": "test"
+                            },
+                            "consequent": {
+                                "type": "BlockStatement",
+                                "body": [
+                                    {
+                                        "type": "ExpressionStatement",
+                                        "expression": {
+                                            "type": "AssignmentExpression",
+                                            "operator": "=",
+                                            "left": {
+                                                "type": "Identifier",
+                                                "name": "init",
+                                                "raw": "init"
+                                            },
+                                            "right": {
+                                                "type": "Literal",
+                                                "value": 1,
+                                                "raw": "1",
+                                                "gen_kind": "integer"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "ExpressionStatement",
+                                        "expression": {
+                                            "type": "AssignmentExpression",
+                                            "operator": "=",
+                                            "left": {
+                                                "type": "Identifier",
+                                                "name": "firstfreq",
+                                                "raw": "firstfreq"
+                                            },
+                                            "right": {
+                                                "type": "ConditionalExpression",
+                                                "test": {
+                                                    "type": "Identifier",
+                                                    "name": "freqnotzero",
+                                                    "raw": "freqnotzero"
+                                                },
+                                                "consequent": {
+                                                    "type": "Literal",
+                                                    "value": 1,
+                                                    "raw": "1",
+                                                    "gen_kind": "integer"
+                                                },
+                                                "alternate": {
+                                                    "type": "Literal",
+                                                    "value": 0,
+                                                    "raw": "0",
+                                                    "gen_kind": "integer"
+                                                }
+                                            }
                                         }
                                     }
+                                ]
+                            },
+                            "alternate": {
+                                "type": "BlockStatement",
+                                "body": [
+                                    {
+                                        "type": "ExpressionStatement",
+                                        "expression": {
+                                            "type": "AssignmentExpression",
+                                            "operator": "=",
+                                            "left": {
+                                                "type": "Identifier",
+                                                "name": "firstfreq",
+                                                "raw": "firstfreq"
+                                            },
+                                            "right": {
+                                                "type": "Literal",
+                                                "value": 0,
+                                                "raw": "0",
+                                                "gen_kind": "integer"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "test",
+                                "raw": "test"
+                            },
+                            "right": {
+                                "type": "BinaryExpression",
+                                "operator": "==",
+                                "left": {
+                                    "type": "Identifier",
+                                    "name": "frequency",
+                                    "raw": "frequency"
+                                },
+                                "right": {
+                                    "type": "Literal",
+                                    "value": 0,
+                                    "raw": "0",
+                                    "gen_kind": "integer"
                                 }
-                            ]
+                            }
                         }
                     },
                     {
@@ -1256,8 +1376,8 @@
                 null,
                 {
                     "type": "Literal",
-                    "value": 0.125,
-                    "raw": "0.125",
+                    "value": 0,
+                    "raw": "0.",
                     "gen_kind": "float"
                 },
                 {
@@ -1292,6 +1412,36 @@
                                             "type": "Literal",
                                             "value": 1,
                                             "raw": "1",
+                                            "gen_kind": "integer"
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "type": "VariableDeclaration",
+                        "kind": "let",
+                        "declarations": [
+                            {
+                                "type": "VariableDeclarator",
+                                "id": {
+                                    "type": "Identifier",
+                                    "name": "test",
+                                    "raw": "test"
+                                },
+                                "init": {
+                                    "type": "NewExpression",
+                                    "callee": {
+                                        "type": "Identifier",
+                                        "name": "History",
+                                        "raw": "History"
+                                    },
+                                    "arguments": [
+                                        {
+                                            "type": "Literal",
+                                            "value": 0,
+                                            "raw": "0",
                                             "gen_kind": "integer"
                                         }
                                     ]
@@ -1519,27 +1669,117 @@
                             ]
                         },
                         "alternate": {
-                            "type": "BlockStatement",
-                            "body": [
-                                {
-                                    "type": "ExpressionStatement",
-                                    "expression": {
-                                        "type": "AssignmentExpression",
-                                        "operator": "=",
-                                        "left": {
-                                            "type": "Identifier",
-                                            "name": "firstfreq",
-                                            "raw": "firstfreq"
-                                        },
-                                        "right": {
-                                            "type": "Literal",
-                                            "value": 0,
-                                            "raw": "0",
-                                            "gen_kind": "integer"
+                            "type": "IfStatement",
+                            "test": {
+                                "type": "Identifier",
+                                "name": "test",
+                                "raw": "test"
+                            },
+                            "consequent": {
+                                "type": "BlockStatement",
+                                "body": [
+                                    {
+                                        "type": "ExpressionStatement",
+                                        "expression": {
+                                            "type": "AssignmentExpression",
+                                            "operator": "=",
+                                            "left": {
+                                                "type": "Identifier",
+                                                "name": "init",
+                                                "raw": "init"
+                                            },
+                                            "right": {
+                                                "type": "Literal",
+                                                "value": 1,
+                                                "raw": "1",
+                                                "gen_kind": "integer"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "ExpressionStatement",
+                                        "expression": {
+                                            "type": "AssignmentExpression",
+                                            "operator": "=",
+                                            "left": {
+                                                "type": "Identifier",
+                                                "name": "firstfreq",
+                                                "raw": "firstfreq"
+                                            },
+                                            "right": {
+                                                "type": "ConditionalExpression",
+                                                "test": {
+                                                    "type": "Identifier",
+                                                    "name": "freqnotzero",
+                                                    "raw": "freqnotzero"
+                                                },
+                                                "consequent": {
+                                                    "type": "Literal",
+                                                    "value": 1,
+                                                    "raw": "1",
+                                                    "gen_kind": "integer"
+                                                },
+                                                "alternate": {
+                                                    "type": "Literal",
+                                                    "value": 0,
+                                                    "raw": "0",
+                                                    "gen_kind": "integer"
+                                                }
+                                            }
                                         }
                                     }
+                                ]
+                            },
+                            "alternate": {
+                                "type": "BlockStatement",
+                                "body": [
+                                    {
+                                        "type": "ExpressionStatement",
+                                        "expression": {
+                                            "type": "AssignmentExpression",
+                                            "operator": "=",
+                                            "left": {
+                                                "type": "Identifier",
+                                                "name": "firstfreq",
+                                                "raw": "firstfreq"
+                                            },
+                                            "right": {
+                                                "type": "Literal",
+                                                "value": 0,
+                                                "raw": "0",
+                                                "gen_kind": "integer"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "test",
+                                "raw": "test"
+                            },
+                            "right": {
+                                "type": "BinaryExpression",
+                                "operator": "==",
+                                "left": {
+                                    "type": "Identifier",
+                                    "name": "freqFree",
+                                    "raw": "freqFree"
+                                },
+                                "right": {
+                                    "type": "Literal",
+                                    "value": 0,
+                                    "raw": "0",
+                                    "gen_kind": "integer"
                                 }
-                            ]
+                            }
                         }
                     },
                     {
@@ -4844,6 +5084,36 @@
                                 }
                             }
                         ]
+                    },
+                    {
+                        "type": "VariableDeclaration",
+                        "kind": "let",
+                        "declarations": [
+                            {
+                                "type": "VariableDeclarator",
+                                "id": {
+                                    "type": "Identifier",
+                                    "name": "test",
+                                    "raw": "test"
+                                },
+                                "init": {
+                                    "type": "NewExpression",
+                                    "callee": {
+                                        "type": "Identifier",
+                                        "name": "History",
+                                        "raw": "History"
+                                    },
+                                    "arguments": [
+                                        {
+                                            "type": "Literal",
+                                            "value": 0,
+                                            "raw": "0",
+                                            "gen_kind": "integer"
+                                        }
+                                    ]
+                                }
+                            }
+                        ]
                     }
                 ],
                 [
@@ -4900,8 +5170,8 @@
                                     "arguments": [
                                         {
                                             "type": "Literal",
-                                            "value": 0.125,
-                                            "raw": "0.125",
+                                            "value": 0,
+                                            "raw": "0.",
                                             "gen_kind": "float"
                                         },
                                         {
@@ -5406,27 +5676,117 @@
                             ]
                         },
                         "alternate": {
-                            "type": "BlockStatement",
-                            "body": [
-                                {
-                                    "type": "ExpressionStatement",
-                                    "expression": {
-                                        "type": "AssignmentExpression",
-                                        "operator": "=",
-                                        "left": {
-                                            "type": "Identifier",
-                                            "name": "firstfreq",
-                                            "raw": "firstfreq"
-                                        },
-                                        "right": {
-                                            "type": "Literal",
-                                            "value": 0,
-                                            "raw": "0",
-                                            "gen_kind": "integer"
+                            "type": "IfStatement",
+                            "test": {
+                                "type": "Identifier",
+                                "name": "test",
+                                "raw": "test"
+                            },
+                            "consequent": {
+                                "type": "BlockStatement",
+                                "body": [
+                                    {
+                                        "type": "ExpressionStatement",
+                                        "expression": {
+                                            "type": "AssignmentExpression",
+                                            "operator": "=",
+                                            "left": {
+                                                "type": "Identifier",
+                                                "name": "init",
+                                                "raw": "init"
+                                            },
+                                            "right": {
+                                                "type": "Literal",
+                                                "value": 1,
+                                                "raw": "1",
+                                                "gen_kind": "integer"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "ExpressionStatement",
+                                        "expression": {
+                                            "type": "AssignmentExpression",
+                                            "operator": "=",
+                                            "left": {
+                                                "type": "Identifier",
+                                                "name": "firstfreq",
+                                                "raw": "firstfreq"
+                                            },
+                                            "right": {
+                                                "type": "ConditionalExpression",
+                                                "test": {
+                                                    "type": "Identifier",
+                                                    "name": "freqnotzero",
+                                                    "raw": "freqnotzero"
+                                                },
+                                                "consequent": {
+                                                    "type": "Literal",
+                                                    "value": 1,
+                                                    "raw": "1",
+                                                    "gen_kind": "integer"
+                                                },
+                                                "alternate": {
+                                                    "type": "Literal",
+                                                    "value": 0,
+                                                    "raw": "0",
+                                                    "gen_kind": "integer"
+                                                }
+                                            }
                                         }
                                     }
+                                ]
+                            },
+                            "alternate": {
+                                "type": "BlockStatement",
+                                "body": [
+                                    {
+                                        "type": "ExpressionStatement",
+                                        "expression": {
+                                            "type": "AssignmentExpression",
+                                            "operator": "=",
+                                            "left": {
+                                                "type": "Identifier",
+                                                "name": "firstfreq",
+                                                "raw": "firstfreq"
+                                            },
+                                            "right": {
+                                                "type": "Literal",
+                                                "value": 0,
+                                                "raw": "0",
+                                                "gen_kind": "integer"
+                                            }
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "test",
+                                "raw": "test"
+                            },
+                            "right": {
+                                "type": "BinaryExpression",
+                                "operator": "==",
+                                "left": {
+                                    "type": "Identifier",
+                                    "name": "frequency",
+                                    "raw": "frequency"
+                                },
+                                "right": {
+                                    "type": "Literal",
+                                    "value": 0,
+                                    "raw": "0",
+                                    "gen_kind": "integer"
                                 }
-                            ]
+                            }
                         }
                     },
                     {

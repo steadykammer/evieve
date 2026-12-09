@@ -311,7 +311,7 @@ adHc2_4x_4POINT(XIN, reset)
 // Copyright (C) 2022-2024 Orastron Srl unipersonale
 // Stefano D'Angelo, GPL v3
 
-// @see: 'evi_valves.genexpr' for better (but more expensive|) diode resampling
+// @see: 'evi_valves.genexpr' for better (but more expensive) diode resampling
 
 w3(x)
 {
@@ -563,7 +563,7 @@ diode_8x_4POINT(XIN, k1, k2, k3, k4, k5, k6, VT, A1, reset)
 
 //	//	//	Asym Clip	//	//	//
 
-asym(xin)
+asym(xin) // should implement reset?
 {
 	History hd(0);
 	x  = adHc1(xin) * 2.058918;
@@ -695,15 +695,19 @@ funcSc0(x) // alternative tanh approx
 	return	(x > 0) ? res : -res; // >= ?
 }
 
+// only really usable for x = ±20 (±26dB) (precision issue with approximations)
 funcSc1(x) // first antiderivative, approx version for Adaa1
 {
-	return logApprox(coshApprox(x));
+	ax = abs(x);
+	return ax + log1pApprox(expApprox(-2*ax)) - LN2;
 }
 
 funcSc11(x) // first antiderivative, real version for Adaa2
 {
-	return log(cosh(x));
-//	return logApprox(coshApprox(x)); // Approxes no good for Adaa2 as do not match our tanh() Approx
+	// return log(cosh(x));
+	// cosh() no good for large inputs
+	ax = abs(x);
+	return ax + eviLog1p(exp(-2*ax)) - LN2;
 }
 
 // almost pointless because so expensive with this forced precision
@@ -711,10 +715,9 @@ funcSc2(x) // second antiderivative
 {
 //	C = 0.4112335167120566; // pow(PI,2)/24
 	expVal = exp(-2 * x);
-	logvalp1 = log(expVal + 1); // logApprox no good
+	logvalp1 = eviLog1p(expVal);
 	fsc1x = funcSc11(x);
-	return 0.5 * (Li2Approx(-expVal) - x * (x + (logvalp1 + logvalp1) - (fsc1x + fsc1x)));// + C;
-//	OR?: F1(x) = F1(x0 * sgn(x)) + ((x*x - x0*x0) / 2) * sgn(x); // need to work out this approx
+	return 0.5 * (Li2Approx(-expVal) - x * (x + (logvalp1 + logvalp1) - (fsc1x + fsc1x)));
 }
 
 adSc1(x, reset)
@@ -724,7 +727,7 @@ adSc1(x, reset)
 		x1 = 0;
 		ad1_x1 = 0;
 	}
-	TOL = 0.00001; // i've seen this in some sources as 0.018
+	TOL = 0.00001; // i've seen this in some sources as high as 0.018
 	xmx1 = x - x1;
 	illCondition = abs(xmx1) < TOL;
 	ad1_x = funcSc1(x);
@@ -742,6 +745,56 @@ adSc1(x, reset)
 	return y;
 }
 
+adSc2(x, reset)
+{
+	History x1(0), x2(0), ad2_x1(0), d2(0);
+	if (reset) {
+		x1 = 0;
+		x2 = 0;
+		ad2_x1 = 0;
+		d2 = 0;
+	}
+	TOL = 0.00001;
+//	TOL = 0.00000001;
+	xmx2 = x - x2;
+	illCondition = abs(xmx2) < TOL;
+
+	d1 = x;
+	xmx1 = x - x1;
+	d1Condition = abs(xmx1) < TOL;
+	ad2_x0 = funcSc2(x);
+	if (d1Condition) {
+		d1 = funcSc11(0.5 * (x + x1));
+	} else {
+		d1 = (ad2_x0 - ad2_x1) / xmx1;
+	}
+
+	fb = x;
+	xBar = 0.5 * (x + x2);
+	delta = xBar - x1;
+	fallbackCondition = abs(delta) < TOL;
+	if (fallbackCondition) {
+		fb = funcSc0(0.5 * (xBar + x1));
+	} else {
+		fb = (2 / delta) * (funcSc11(xBar) + (ad2_x1 - funcSc2(xBar)) / delta);
+	}
+
+	y = x;
+	if (illCondition) {
+		y = fb;
+	} else {
+		y = (2 / xmx2) * (d1 - d2);
+	}
+
+	d2 = d1;
+	x2 = x1;
+	x1 = x;
+	ad2_x1 = ad2_x0;
+
+	return y;
+}
+/*
+// LEGACY
 adSc2(x, OS, reset)
 {
 	History x1(0), x2(0), ad2_x1(0), d2(0);
@@ -793,7 +846,7 @@ adSc2(x, OS, reset)
 
 	return y;
 }
-
+*/
 // fixed 2x quasi oversampling (hermite6)
 adSc1_2x_6POINT(XIN, reset)
 {	// up 2
@@ -877,7 +930,8 @@ adSc1_4x_6POINT(XIN, reset)
 
 	return dcblock(y0_0);
 }
-
+/*
+// LEGACY
 // fixed 2x quasi oversampling (hermite6) fixed 2x
 adSc2_2x_6POINT_fix2(XIN, reset)
 {	// up 2
@@ -919,7 +973,7 @@ adSc2_2x_6POINT_fix2(XIN, reset)
 
 	return dcblock(y0_0);
 }
-
+*/
 // fixed 2x quasi oversampling (hermite6)
 adSc2_2x_6POINT(XIN, reset)
 {	// up 2
@@ -935,8 +989,8 @@ adSc2_2x_6POINT(XIN, reset)
 	x2_0	= umT2_0 + 0;
 
 	// process 2x
-	y1_0	= adSc2(x1_0, 4, reset);
-	y2_0	= adSc2(x2_0, 4, reset);
+	y1_0	= adSc2(x1_0, reset);
+	y2_0	= adSc2(x2_0, reset);
 
 	// down 2x
 	y2_0_a	= y2_0 + 0;
@@ -1019,8 +1073,8 @@ adSc2_2x_4POINT(XIN, reset)
 	x2_0	= umT1_0 + 0;
 
 	// process 2x
-	y1_0	= adSc2(x1_0, 2, reset);
-	y2_0	= adSc2(x2_0, 2, reset);
+	y1_0	= adSc2(x1_0, reset);
+	y2_0	= adSc2(x2_0, reset);
 
 	// down 2x
 	y2_0_a	= y2_0 + 0;
@@ -1060,10 +1114,10 @@ adSc2_4x_4POINT(XIN, reset)
 	x3_0	= cubic_hermite_interp(0.75,	umTm1_0, umT0_0, umT1_0, x0_0_a);
 
 	// process 4x
-	y1_0	= adSc2(x1_0, 4, reset);
-	y2_0	= adSc2(x2_0, 4, reset);
-	y3_0	= adSc2(x3_0, 4, reset);
-	y4_0	= adSc2(umT1_0 + 0, 4, reset);
+	y1_0	= adSc2(x1_0, reset);
+	y2_0	= adSc2(x2_0, reset);
+	y3_0	= adSc2(x3_0, reset);
+	y4_0	= adSc2(umT1_0 + 0, reset);
 
 	// down 4x
 	y2_0_a	= y2_0 + 0;

@@ -938,14 +938,8 @@
                 {
                     "id": 2,
                     "kind": "input",
-                    "name": "OS",
-                    "digest": "External oversampling factor"
-                },
-                {
-                    "id": 3,
-                    "kind": "input",
                     "name": "reset",
-                    "digest": "Sample accurate reset state"
+                    "digest": ""
                 }
             ],
             "returns": [
@@ -1005,32 +999,6 @@
                     "id": 1,
                     "name": "Soft clip",
                     "digest": "Antialiased soft clip"
-                }
-            ]
-        },
-        {
-            "document": false,
-            "digest": "",
-            "name": "adSc2_2x_6POINT_fix2",
-            "inputs": [
-                {
-                    "id": 1,
-                    "kind": "input",
-                    "name": "XIN",
-                    "digest": ""
-                },
-                {
-                    "id": 2,
-                    "kind": "input",
-                    "name": "reset",
-                    "digest": "Sample accurate reset state"
-                }
-            ],
-            "returns": [
-                {
-                    "id": 1,
-                    "name": "",
-                    "digest": ""
                 }
             ]
         },

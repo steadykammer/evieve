@@ -9,7 +9,7 @@ require("evi_saturators.genexpr");
 require("evi_smooth.genexpr");
 require("evi_rcfilters.genexpr");
 
-History	reset(1);
+History	sreset(1);
 
 // input filter shaping
 Param	lowcutoff(40., min=10, max=400);	// hz ...
@@ -27,7 +27,7 @@ smoothsecs		= smooth * 0.001;			// secs
 
 resetaa	= delta(change(adaaxx)) < 0;
 resethf	= delta(change(hfcomp)) < 0;
-reset	= resetaa + resethf;
+sreset	= resetaa + resethf;
 
 drive	= in2 + 0;
 iowrapper	= (abs(io) * 3) + 1;			// 1..4 = ± 12 dB
@@ -53,17 +53,17 @@ if (lowdamp > 0 || highdamp > 0) {
 tanhinput	= lp * drive * io_in;
 tanhoutput	= 0;
 if (adaaxx == 1) {
-	tanhoutput = altTanhAdaa1_2x_6POINT(tanhinput, reset);
+	tanhoutput = altTanhAdaa1_2x_6POINT(tanhinput, sreset);
 } else if (adaaxx == 2) {
-	tanhoutput = altTanhAdaa1_4x_6POINT(tanhinput, reset);
+	tanhoutput = altTanhAdaa1_4x_6POINT(tanhinput, sreset);
 } else if (adaaxx == 3) {	// default
-	tanhoutput = altTanhAdaa2(tanhinput, reset);
+	tanhoutput = altTanhAdaa2(tanhinput, sreset);
 } else if (adaaxx == 4) {
-	tanhoutput = altTanhAdaa2_2x_6POINT(tanhinput, reset);
+	tanhoutput = altTanhAdaa2_2x_6POINT(tanhinput, sreset);
 } else if (adaaxx == 5) {
-	tanhoutput = altTanhAdaa2_4x_6POINT(tanhinput, reset);
+	tanhoutput = altTanhAdaa2_4x_6POINT(tanhinput, sreset);
 } else {					// (adaaxx == 0)
-	tanhoutput = altTanhAdaa1(tanhinput, reset);
+	tanhoutput = altTanhAdaa1(tanhinput, sreset);
 }
 
 if (hfcomp) {

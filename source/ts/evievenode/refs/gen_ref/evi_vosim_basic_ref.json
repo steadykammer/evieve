@@ -16,7 +16,7 @@
             "name": "t:",
             "type": "float",
             "optional": 1,
-            "digestauto": "Pulse Width in ms",
+            "digestauto": "Pulse Width in ms @min 0.001",
             "digest": "The width of a single pulse that makes up a formant. A typical use case is to control this parameter simultaneously with 'M' (inlet 2), for example on an XY pad."
         },
         {
@@ -63,6 +63,14 @@
         },
         {
             "id": 2,
+            "name": "cosine",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "Oscillator",
+            "digest": "The Cosine oscillator used to create the Vosim, could be useful for downstream processing. Note that inlets 'A' and '∂A' have no effect on this. Also note that this oscillator can go out of bounds."
+        },
+        {
+            "id": 3,
             "name": "computed",
             "type": "float",
             "optional": 1,

@@ -20,7 +20,7 @@
         <br />
         <b>In 1</b>: type=<i>input</i>: frequency, <i>Phasor frequency in Hz</i> <br />
         <b>In 2</b>: type=<i>input</i>: reset, <i>Trigger, naive phase reset</i> <br />
-        <b>In 3</b>: type=<i>Param</i> (optional): minimumhz, default: <b>0.125</b>, min: 0, max: 1, <i>Set minimum Hz for zero reset behaviour</i> <br />
+        <b>In 3</b>: type=<i>Param</i> (optional): minimumhz, default: <b>0</b>, min: 0, max: 1, <i>Set minimum Hz for zero reset behaviour</i> <br />
         <b>In 4</b>: type=<i>Param</i> (optional): mode, default: <b>1</b>, min: 0, max: 1, <i>Zero reset behaviour off/on</i> <br />
         <b>In 5</b>: type=<i>Param</i> (optional): reverse, default: <b>1</b>, min: 0, max: 1, <i>Reverse allowed?</i> <br />
         <b>In 6</b>: type=<i>Param</i> (optional): pause, default: <b>0</b>, min: 0, max: 1, <i>Pause current ramp off/on</i> <br />
@@ -39,7 +39,7 @@
         <b>In 1</b>: type=<i>input</i>: freqFree, <i>Phasors frequency in Hz</i> <br />
         <b>In 2</b>: type=<i>input</i>: spreadFree, <i>Spread phase amount 0..1</i> <br />
         <b>In 3</b>: type=<i>input</i>: reset, <i>Trigger, naive phase reset</i> <br />
-        <b>In 4</b>: type=<i>param</i> (optional): minimumhz, default: <b>0.125</b>, <i>Set minimum Hz for zero reset behaviour</i> <br />
+        <b>In 4</b>: type=<i>param</i> (optional): minimumhz, default: <b>0</b>, <i>Set minimum Hz for zero reset behaviour</i> <br />
         <b>In 5</b>: type=<i>param</i> (optional): mode, default: <b>1</b>, <i>Zero reset behaviour off/on</i> <br />
 
         <b>Return 1</b>: thisPhasor1, <i>Phase 1 0..1</i> <br />
@@ -53,7 +53,7 @@
     </entry>
     <entry name="rateLock ( )">
       <description>
-        Rate 'lock' routine from gen~ rate source code <br />
+        Rate 'lock' routine from gen~ [rate] source code <br />
         <br />
         <b>In 1</b>: type=<i>input</i>: mainphase, <i>Phase 0..1</i> <br />
         <b>In 2</b>: type=<i>input</i>: multiplier, <i>Multiplier around 1&#x3D;&#x3D;input</i> <br />
@@ -65,7 +65,7 @@
     </entry>
     <entry name="rateOff ( )">
       <description>
-        Rate 'off' routine from gen~ rate source code <br />
+        Rate 'off' routine from gen~ [rate] source code <br />
         <br />
         <b>In 1</b>: type=<i>input</i>: mainphase, <i>Phase 0..1</i> <br />
         <b>In 2</b>: type=<i>input</i>: multiplier, <i>Multiplier around 1&#x3D;&#x3D;input</i> <br />
@@ -77,7 +77,7 @@
     </entry>
     <entry name="rateCycle ( )">
       <description>
-        Rate 'cycle' routine from gen~ rate source code <br />
+        Rate 'cycle' routine from gen~ [rate] source code <br />
         <br />
         <b>In 1</b>: type=<i>input</i>: mainphase, <i>Phase 0..1</i> <br />
         <b>In 2</b>: type=<i>input</i>: multiplier, <i>Multiplier around 1&#x3D;&#x3D;input</i> <br />
@@ -94,7 +94,7 @@
         <b>In 1</b>: type=<i>input</i>: frequency, <i>Main phasor frequency in Hz</i> <br />
         <b>In 2</b>: type=<i>input</i>: rate, <i>Main rate multiplier around 1&#x3D;&#x3D;input</i> <br />
         <b>In 3</b>: type=<i>input</i>: reset, <i>Trigger, naive phase reset</i> <br />
-        <b>In 4</b>: type=<i>Param</i> (optional): minimumhz, default: <b>0.125</b>, min: 0, max: 1, <i>Set minimum Hz for zero reset behaviour</i> <br />
+        <b>In 4</b>: type=<i>Param</i> (optional): minimumhz, default: <b>0</b>, min: 0, max: 1, <i>Set minimum Hz for zero reset behaviour</i> <br />
         <b>In 5</b>: type=<i>Param</i> (optional): mode, default: <b>1</b>, min: 0, max: 1, <i>Zero reset behaviour off/on</i> <br />
         <b>In 6</b>: type=<i>Param</i> (optional): reverse, default: <b>1</b>, min: 0, max: 1, <i>Reverse allowed?</i> <br />
         <b>In 7</b>: type=<i>Param</i> (optional): pause, default: <b>0</b>, min: 0, max: 1, <i>Pause current ramp off/on</i> <br />

@@ -21,7 +21,7 @@
         {
             "id": 1,
             "type": "signal/float",
-            "digest": "T: Pulse Width in ms",
+            "digest": "T: Pulse Width in ms @min 0.001",
             "description": "The width of a single pulse that makes up a formant. A typical use case is to control this parameter simultaneously with 'M' (inlet 2), for example on an XY pad."
         },
         {
@@ -58,6 +58,12 @@
         },
         {
             "id": 2,
+            "type": "signal",
+            "digest": "Cosine Oscillator",
+            "description": "The Cosine oscillator used to create the Vosim, could be useful for downstream processing. Note that inlets 'A' and '∂A' have no effect on this. Also note that this oscillator can go out of bounds."
+        },
+        {
+            "id": 3,
             "type": "signal",
             "digest": "Computed Frequency in Hz",
             "description": "The frequency is a result of the lower level input parameters and is outlet here for further processing downstream."

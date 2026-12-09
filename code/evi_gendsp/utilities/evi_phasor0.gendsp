@@ -4,7 +4,7 @@
         "appversion": {
             "major": 9,
             "minor": 2,
-            "revision": 0,
+            "revision": 2,
             "architecture": "x64",
             "modernui": 1
         },
@@ -12,7 +12,6 @@
         "rect": [ 162.0, 100.0, 796.0, 750.0 ],
         "gridonopen": 2,
         "subpatcher_template": "sub",
-        "integercoordinates": 1,
         "boxes": [
             {
                 "box": {
@@ -21,7 +20,7 @@
                     "numinlets": 3,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 280.0, 502.0, 79.0, 22.0 ],
+                    "patching_rect": [ 280.0, 502.0, 89.0, 22.0 ],
                     "text": "?"
                 }
             },
@@ -43,7 +42,7 @@
                     "numinlets": 1,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 310.0, 463.0, 26.0, 22.0 ],
+                    "patching_rect": [ 315.0, 463.0, 26.0, 22.0 ],
                     "text": "!- 1"
                 }
             },
@@ -115,28 +114,27 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "dsp.gen",
-                        "rect": [ 34.0, 100.0, 449.0, 479.0 ],
+                        "rect": [ 34.0, 100.0, 468.0, 648.0 ],
                         "gridonopen": 2,
                         "subpatcher_template": "sub",
-                        "integercoordinates": 1,
                         "boxes": [
                             {
                                 "box": {
-                                    "code": "\r\n// stupid !!\r\n\r\nHistory init(1);\r\ntrigger = 0;\r\nfreqnotzero = delta(change(in1)) < 0;\r\n\r\nif (freqnotzero && init) {\r\n    \r\n    trigger = 1;\r\n    init = 0;\r\n    \r\n} else {\r\n    \r\n    trigger = 0;\r\n\r\n}\r\n\r\nout1 = trigger;\r\n\r\n",
+                                    "code": "\r\n// stupid !!\r\n\r\nHistory init(1), test(0);\r\ntrigger = 0;\r\nfreqnotzero = delta(change(in1)) < 0;\r\n\r\n// for initialisation\r\nif (freqnotzero && init) {\r\n    \r\n    trigger = 1;\r\n    init = 0;\r\n\r\n// for retriggering after zero\r\n} else if (test) {\r\n    \r\n    init = 1;\r\n    trigger = freqnotzero ? 1 : 0;\r\n\r\n// all else\r\n} else {\r\n    \r\n    trigger = 0;\r\n\r\n}\r\n\r\ntest = (in1 == 0);\r\n\r\nout1 = trigger;\r\nout2 = test;\r\n\r\n",
                                     "fontface": 0,
                                     "fontname": "<Monospaced>",
                                     "fontsize": 12.0,
                                     "id": "obj-42",
                                     "maxclass": "codebox",
                                     "numinlets": 1,
-                                    "numoutlets": 1,
-                                    "outlettype": [ "" ],
-                                    "patching_rect": [ 49.0, 58.0, 348.0, 350.0 ]
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "" ],
+                                    "patching_rect": [ 49.0, 58.0, 373.0, 519.0 ]
                                 }
                             },
                             {
@@ -156,7 +154,7 @@
                                     "maxclass": "newobj",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 49.0, 425.0, 35.0, 22.0 ],
+                                    "patching_rect": [ 49.0, 594.0, 35.0, 22.0 ],
                                     "text": "out 1"
                                 }
                             }
@@ -174,10 +172,11 @@
                                     "source": [ "obj-42", 0 ]
                                 }
                             }
-                        ]
+                        ],
+                        "toolbaradditions": [ "evieve" ]
                     },
-                    "patching_rect": [ 447.0, 73.0, 66.0, 22.0 ],
-                    "text": "gen @t init"
+                    "patching_rect": [ 438.0, 73.0, 81.0, 22.0 ],
+                    "text": "gen @title init"
                 }
             },
             {
@@ -635,7 +634,7 @@
                 "patchline": {
                     "destination": [ "obj-2", 0 ],
                     "hidden": 1,
-                    "midpoints": [ 422.5, 64.5, 456.5, 64.5 ],
+                    "midpoints": [ 422.5, 64.5, 447.5, 64.5 ],
                     "order": 0,
                     "source": [ "obj-1", 0 ]
                 }
@@ -673,7 +672,7 @@
             {
                 "patchline": {
                     "destination": [ "obj-40", 0 ],
-                    "midpoints": [ 319.5, 493.5, 395.5, 493.5 ],
+                    "midpoints": [ 324.5, 493.5, 395.5, 493.5 ],
                     "order": 0,
                     "source": [ "obj-15", 0 ]
                 }
@@ -711,7 +710,7 @@
                     "color": [ 0.0, 0.0, 0.0, 1.0 ],
                     "destination": [ "obj-28", 1 ],
                     "hidden": 1,
-                    "midpoints": [ 456.5, 141.046875, 412.5, 141.046875 ],
+                    "midpoints": [ 447.5, 141.046875, 412.5, 141.046875 ],
                     "source": [ "obj-2", 0 ]
                 }
             },
@@ -953,8 +952,8 @@
                 "patchline": {
                     "color": [ 0.0, 0.5, 0.0, 1.0 ],
                     "destination": [ "obj-15", 0 ],
-                    "midpoints": [ 314.5, 454.5, 319.5, 454.5 ],
-                    "order": 4,
+                    "midpoints": [ 314.5, 454.5, 324.5, 454.5 ],
+                    "order": 3,
                     "source": [ "obj-7", 0 ]
                 }
             },
@@ -962,7 +961,7 @@
                 "patchline": {
                     "color": [ 0.0, 0.5, 0.0, 1.0 ],
                     "destination": [ "obj-16", 2 ],
-                    "midpoints": [ 314.5, 455.50390625, 349.5, 455.50390625 ],
+                    "midpoints": [ 314.5, 455.50390625, 359.5, 455.50390625 ],
                     "order": 1,
                     "source": [ "obj-7", 0 ]
                 }
@@ -979,7 +978,7 @@
                 "patchline": {
                     "color": [ 0.0, 0.5, 0.0, 1.0 ],
                     "destination": [ "obj-36", 2 ],
-                    "order": 3,
+                    "order": 4,
                     "source": [ "obj-7", 0 ]
                 }
             },
@@ -1015,6 +1014,8 @@
                     "source": [ "obj-9", 0 ]
                 }
             }
-        ]
+        ],
+        "autosave": 0,
+        "toolbaradditions": [ "evieve" ]
     }
 }

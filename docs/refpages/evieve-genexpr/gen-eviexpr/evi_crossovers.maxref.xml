@@ -254,6 +254,7 @@
     <seealso name="evi_svfs" type="refpage"/>
     <seealso name="evi_rcfilters" type="refpage"/>
     <seealso name="evi_butterworth" type="refpage"/>
+    <seealso name="evi_midside_template" type="refpage"/>
   </seealsolist>
   <misc name="Discussion">
     <entry name="Keywords">

@@ -19,12 +19,12 @@
 // evieve counting stuff
 
 // zero reset phasor with options
-eviPhasor0(frequency, reset)    // Hz, Trigger
+eviPhasor0(frequency, reset)    			// Hz, Trigger
 {
-    History init(1);
+    History init(1), test(0);
     History jump(0.);
 
-    Param   minimumhz(0.125, min=0, max=1); // minimum zero reset frequency in hz 0..1
+    Param   minimumhz(0., min=0, max=1);	// minimum zero reset frequency in hz 0..1 (allows 0 !)
     Param   mode(1, min=0, max=1);          // free running or zero reset ? 0/1
     Param   reverse(1, min=0, max=1);       // reverse allowed ? 0/1
     Param   pause(0, min=0, max=1);         // pause current ramp ? 0/1
@@ -36,12 +36,16 @@ eviPhasor0(frequency, reset)    // Hz, Trigger
 
     firstfreq   = 0;
     freqnotzero = delta(change(frequency)) < 0;
-    if (freqnotzero && init) {
+    if (freqnotzero && init) {	// for initialisation
         firstfreq   = 1;
         init        = 0;
+	} else if (test) {	// for if @minimumhz = 0
+		init		= 1;
+		firstfreq	= freqnotzero ? 1 : 0;
     } else {
         firstfreq   = 0;
     }
+	test = (frequency == 0);
 
     thisphase = wrap(jump, 0, 1);
     thisinvphase = 1 - thisphase;
@@ -64,19 +68,23 @@ eviPhasor0(frequency, reset)    // Hz, Trigger
     return  thisphasor, (freqsign * thisfrequency), thisdelta; // Phasor, Hz, Sync
 }
 
-eviPhasorTwo0(freqFree, spreadFree, reset, minimumhz=0.125, mode=1) // Hz, 0..1, trigger, minimum Hz allows zero so be careful
+eviPhasorTwo0(freqFree, spreadFree, reset, minimumhz=0., mode=1) // Hz, 0..1, trigger, minimum Hz allows zero so be careful
 {
-	History init(1), mode_init(1);
+	History init(1), test(0), mode_init(1);
     History t_phase(0), w_sync(0);                  // main phases
 
     firstfreq   = 0;
     freqnotzero = delta(change(freqFree)) < 0;
-    if (freqnotzero && init) {
+    if (freqnotzero && init) {	// for initialisation
         firstfreq   = 1;
         init        = 0;
+	} else if (test) {	// for if @minimumhz = 0
+		init		= 1;
+		firstfreq	= freqnotzero ? 1 : 0;
     } else {
         firstfreq   = 0;
     }
+	test = (freqFree == 0);
 
 	// for phasor 1 ramp (main)
 	thisPhasor1 = wrap(t_phase, 0, 1);
@@ -255,10 +263,10 @@ eviRate(mainphase, multiplier, reset, sync=0)
 // zero reset phasor/rate with options
 eviPhasorRate0(frequency, rate, reset)
 {
-    History init(1);
+    History init(1), test(0);
     History jump(0.);
 
-    Param   minimumhz(0.125, min=0, max=1); // minimum zero reset frequency in hz 0..1
+    Param   minimumhz(0., min=0, max=1);	// minimum zero reset frequency in hz 0..1
     Param   mode(1, min=0, max=1);          // free running or zero reset ? 0/1
     Param   reverse(1, min=0, max=1);       // reverse allowed ? 0/1
     Param   pause(0, min=0, max=1);         // pause current ramp ? 0/1
@@ -271,12 +279,16 @@ eviPhasorRate0(frequency, rate, reset)
 
     firstfreq   = 0;
     freqnotzero = delta(change(frequency)) < 0;
-    if (freqnotzero && init) {
+    if (freqnotzero && init) {	// for initialisation
         firstfreq   = 1;
         init        = 0;
+	} else if (test) {	// for if @minimumhz = 0
+		init		= 1;
+		firstfreq	= freqnotzero ? 1 : 0;
     } else {
         firstfreq   = 0;
     }
+	test = (frequency == 0);
 
     ratereset = 0;	// todo
 

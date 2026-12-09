@@ -4,7 +4,7 @@
         "appversion": {
             "major": 9,
             "minor": 2,
-            "revision": 0,
+            "revision": 2,
             "architecture": "x64",
             "modernui": 1
         },
@@ -30,7 +30,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -638,7 +638,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -650,6 +650,17 @@
                         "showontab": 1,
                         "integercoordinates": 1,
                         "boxes": [
+                            {
+                                "box": {
+                                    "id": "obj-15",
+                                    "maxclass": "newobj",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 25.0, 302.0, 79.0, 23.0 ],
+                                    "text": "loadmess 0."
+                                }
+                            },
                             {
                                 "box": {
                                     "id": "obj-23",
@@ -727,7 +738,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -1295,6 +1306,12 @@
                             },
                             {
                                 "patchline": {
+                                    "destination": [ "obj-25", 0 ],
+                                    "source": [ "obj-15", 0 ]
+                                }
+                            },
+                            {
+                                "patchline": {
                                     "destination": [ "obj-1", 0 ],
                                     "order": 0,
                                     "source": [ "obj-19", 0 ]
@@ -1464,7 +1481,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -1522,7 +1539,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -1589,7 +1606,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -1714,7 +1731,8 @@
                                                     "source": [ "obj-7", 0 ]
                                                 }
                                             }
-                                        ]
+                                        ],
+                                        "toolbaradditions": [ "evieve" ]
                                     },
                                     "patching_rect": [ 526.0, 348.0, 100.0, 23.0 ],
                                     "text": "gen~"
@@ -2010,12 +2028,12 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 55.0, 126.0, 802.0, 669.0 ],
+                        "rect": [ 0.0, 26.0, 802.0, 669.0 ],
                         "bglocked": 1,
                         "default_fontsize": 13.0,
                         "gridonopen": 2,
@@ -2153,7 +2171,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -2883,7 +2901,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -3204,12 +3222,12 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "dsp.gen",
-                                        "rect": [ 39.0, 204.0, 1068.0, 483.0 ],
+                                        "rect": [ 39.0, 204.0, 1081.0, 483.0 ],
                                         "integercoordinates": 1,
                                         "boxes": [
                                             {
@@ -3511,7 +3529,8 @@
                                                     "source": [ "obj-9", 0 ]
                                                 }
                                             }
-                                        ]
+                                        ],
+                                        "toolbaradditions": [ "evieve" ]
                                     },
                                     "patching_rect": [ 223.0, 321.0, 269.0, 23.0 ],
                                     "text": "gen~ @title using_evi.phasor0~_inside_gen~",
@@ -3641,7 +3660,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -3991,7 +4010,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -4043,7 +4062,7 @@
                                             },
                                             {
                                                 "box": {
-                                                    "code": "\r\n// evieve phasors and ramps are in this require file:\r\nrequire(\"evi_counting.genexpr\");\r\n\r\n\r\nParam   rate(1, min=0.125, max=8);\r\n\r\nParam   pause(0, min=0, max=1);\r\nParam   reverse(1, min=0, max=1);\r\n\r\n\r\n// the equivalent of [evi.phasor0~] is the 'eviPhasor0()' function:\r\n                           // Hz, reset\r\nout1, out2, out3 = eviPhasor0(in1, in2, pause=pause, reverse=reverse);\r\n\r\n\r\n// there are many other phasor-like functions in this file,\r\n// such as this dual phasor/rate combo:\r\nout4, out5, out6, out7, out8, out9 = eviPhasorRate0(in1, rate, in2);\r\n\r\n\r\n",
+                                                    "code": "\r\n// evieve phasors and ramps are in this require file:\r\nrequire(\"evi_counting.genexpr\");\r\n\r\n\r\nParam   rate(1, min=0.125, max=8);\r\n\r\nParam   pause(0, min=0, max=1);\r\nParam   reverse(1, min=0, max=1);\r\n\r\n\r\n// the equivalent of [evi.phasor0~] is the 'eviPhasor0()' function:\r\n                           // Hz, reset\r\nout1, out2, out3 = eviPhasor0(in1, in2, minimumhz=0, pause=pause, reverse=reverse);\r\n\r\n\r\n// there are many other phasor-like functions in this file,\r\n// such as this dual phasor/rate combo:\r\nout4, out5, out6, out7, out8, out9 = eviPhasorRate0(in1, rate, in2);\r\n\r\n\r\n",
                                                     "fontface": 0,
                                                     "fontname": "<Monospaced>",
                                                     "fontsize": 12.0,
@@ -4097,7 +4116,8 @@
                                                     "source": [ "obj-3", 2 ]
                                                 }
                                             }
-                                        ]
+                                        ],
+                                        "toolbaradditions": [ "evieve" ]
                                     },
                                     "patching_rect": [ 193.0, 321.0, 281.0, 23.0 ],
                                     "text": "gen~ @title using_evi.phasor0~_with_GenExpr",

@@ -16,22 +16,40 @@
     See the GNU General Public License for more details.
 */
 
-require("evi_smooth.genexpr");
-require("evi_trig.genexpr");
+require("evi_smooth_bank.genexpr"); // needed by evi_sinfold.gendsp
 require("evi_saturators.genexpr");
+
+//  //  //
+
+// next two repeated from "evi_trig.genexpr" to reduce require burden (load times)
+cosQ32r(x)
+{
+	c1 =  0.99940307;
+	c2 = -0.49558072;
+	c3 =  0.03679168;
+
+	x2 =  x * x;
+	return (c1 + x2 * (c2 + c3 * x2));
+}
+
+// special, for 0..HALFPI only, cheap cheat not exactly correct
+cos32quad12r(x)
+{
+	return (x < 0.636619772368) ? cosQ32r(x) : -cosQ32r(PI - x);
+}
 
 // based on an idea by jhno & Trond Lossius
 sinParam(drive)						// for param rate
 {
 	// pidrive	= drive*3.110176727054 + 0.031415926536; // sadly low bump issue
 	pidrive		= drive*2.827433388230814 + 0.314159265358979; // sadly 0 drive prominant low harmonic
-    sindrive	= 1 / cos32quad12(HALFPI - minimum(pidrive, HALFPI));
+    sindrive	= 1 / cos32quad12r(HALFPI - minimum(pidrive, HALFPI));
 	return	pidrive, sindrive;
 }
 
 //  //  //
 
-// actually different to what we end up with post-Adaa
+// for pedagogy, actually different to what we end up with post-Adaa
 sinFoldNaive(x, pidrive, sindrive)
 {
 	return sin(x * pidrive) * sindrive;
@@ -49,7 +67,7 @@ sinFoldNaive(x, pidrive, sindrive)
 // ...where "osf" is the integer oversampling factor 2, 4 or 8,
 // passed into the Adaa* function. This is horrible of course.
 
-//  //  //
+//  //  //  should only use Adaa1's at the moment
 
 sinFoldAdaa1(x, pidrive, sindrive)
 {

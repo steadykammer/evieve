@@ -204,6 +204,6 @@ out7	= vca;
     code in their devices.
     In this evieve version I've included the funky 'envelope' shape control which I wrote back in the day
     but for some reason never got released at the time. You can use the required GenExpr code to make
-    a version without it. See [evi_transient_lite] for an example of this.
+    a version without it. See [evi_transient_lite.gendsp] for an example of this.
 */
 

@@ -6,16 +6,24 @@ Fixed bugs:
 
 - evi_cossin.genexpr :: tptSvfQuadOsc(), correction rounding / precision fixed
 - substituted nefarious Adaa2 for Adaa1 in some internal GenExpr sinfold() usages
+- fixed needless additional code and better precision for adSc1() & adSc2() uses, improves evi.clipper~ & evi.softclip~
+- all minhz functions in evi_counting.genexpr now also reset correctly after return to zero (as well as on init as before), @minimumhz now defaults to '0' rather than '0.125'
 
 New features:
 
 - new example, 'Paf Stack' - proper Puckette implementation of paf~
 - new object, evi.transient~ / evi_transient - transient shaper
-- new object, evi.lp2~ - linear lowpass filter extracted from evi.lorez~
+- new object, evi.lp2~ / evi_lp2 - linear lowpass filter extracted from evi.lorez~
+- new .genexpr template for mid/side processing
 
 Improvements:
 
+- reduced require() load in evi.sinfold~
 - more tidying up of content for dynamic colours / clarity / etc
+
+Breaking change:
+
+- evi.vosim.basic~ now has a new 2nd outlet (cosine) which appears in between previous two outlets (so 'computed frequency' is now 3rd far right outlet)
 
 
 evieve 0.6.2, November 2026

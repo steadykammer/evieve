@@ -21,11 +21,11 @@ Y		= 0;
 if (cp == 1) { // soft clip
     fs = 1 - evi_logsmooth(initS, 777); // the only way
 	if (os == 1) {
-		Y = adSc2_2x_6POINT_fix2(X, reset) * 0.955101;
+		Y = adSc2_2x_6POINT(X, reset) * 0.955101;
 	} else if (os == 2) {
 		Y = adSc2_4x_6POINT(X, reset) * 0.93656;
 	} else {
-		Y = adSc2(X, 1, reset) * 0.998008;
+		Y = adSc2(X, reset) * 0.998008;
 	}
     Y = dcblock(Y * fs);
     initS = 0;

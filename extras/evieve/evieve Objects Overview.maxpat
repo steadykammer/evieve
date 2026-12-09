@@ -4,7 +4,7 @@
         "appversion": {
             "major": 9,
             "minor": 2,
-            "revision": 1,
+            "revision": 2,
             "architecture": "x64",
             "modernui": 1
         },
@@ -247,7 +247,7 @@
                     "numoutlets": 2,
                     "outlettype": [ "", "" ],
                     "patching_rect": [ 649.0, 582.0, 74.0, 22.0 ],
-                    "save": [ "#N", "thispatcher", ";", "#Q", "window", "flags", "nogrow", "close", "nozoom", "nofloat", "menu", "nominimize", ";", "#Q", "window", "constrain", 50, 50, 32768, 32768, ";", "#Q", "window", "size", 40, 98, 1007, 924, ";", "#Q", "window", "title", ";", "#Q", "window", "exec", ";", "#Q", "savewindow", 1, ";", "#Q", "end", ";" ],
+                    "save": [ "#N", "thispatcher", ";", "#Q", "window", "flags", "nogrow", "close", "nozoom", "nofloat", "menu", "nominimize", ";", "#Q", "window", "constrain", 50, 50, 32768, 32768, ";", "#Q", "window", "size", 40, 98, 1007, 927, ";", "#Q", "window", "title", ";", "#Q", "window", "exec", ";", "#Q", "savewindow", 1, ";", "#Q", "end", ";" ],
                     "text": "thispatcher"
                 }
             },
@@ -263,7 +263,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 1,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -303,7 +303,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -482,7 +482,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -705,7 +705,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -817,7 +817,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -961,7 +961,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -1072,7 +1072,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -1206,7 +1206,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -1468,7 +1468,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -2774,7 +2774,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 1,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -2823,7 +2823,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -3342,7 +3342,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 1,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -3369,7 +3369,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -3438,7 +3438,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 1,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -3496,10 +3496,10 @@
                                                     "id": "obj-11",
                                                     "maxclass": "newobj",
                                                     "numinlets": 1,
-                                                    "numoutlets": 2,
-                                                    "outlettype": [ "bang", "evieve Gen Additions" ],
-                                                    "patching_rect": [ 337.0, 139.0, 146.0, 22.0 ],
-                                                    "text": "t b \"evieve Gen Additions\""
+                                                    "numoutlets": 3,
+                                                    "outlettype": [ "bang", "evieve Gen Additions", "<separator>" ],
+                                                    "patching_rect": [ 337.0, 139.0, 214.0, 22.0 ],
+                                                    "text": "t b \"evieve Gen Additions\" <separator>"
                                                 }
                                             },
                                             {
@@ -3722,7 +3722,14 @@
                                             {
                                                 "patchline": {
                                                     "destination": [ "obj-38", 0 ],
-                                                    "midpoints": [ 473.5, 451.40234375, 232.5, 451.40234375 ],
+                                                    "midpoints": [ 541.5, 451.5859375, 232.5, 451.5859375 ],
+                                                    "source": [ "obj-11", 2 ]
+                                                }
+                                            },
+                                            {
+                                                "patchline": {
+                                                    "destination": [ "obj-38", 0 ],
+                                                    "midpoints": [ 444.0, 451.40234375, 232.5, 451.40234375 ],
                                                     "source": [ "obj-11", 1 ]
                                                 }
                                             },
@@ -4458,7 +4465,6 @@
                         }
                     },
                     "text": "evieve Objects Overview",
-                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ],
                     "textjustification": 1
                 }
             },
@@ -4466,7 +4472,7 @@
                 "box": {
                     "angle": 270.0,
                     "background": 1,
-                    "bgcolor": [ 0.09366004034220005, 0.09366000336552499, 0.09366001294931273, 1.0 ],
+                    "bgcolor": [ 0.11696760079252749, 0.13716616046294414, 0.1855962861187972, 1.0 ],
                     "bordercolor": [ 0.0, 0.0, 0.0, 1.0 ],
                     "id": "obj-2",
                     "maxclass": "panel",
@@ -4489,7 +4495,7 @@
                 "box": {
                     "angle": 270.0,
                     "background": 1,
-                    "bgcolor": [ 0.09366004034220005, 0.09366000336552499, 0.09366001294931273, 1.0 ],
+                    "bgcolor": [ 0.11696760079252749, 0.13716616046294414, 0.1855962861187972, 1.0 ],
                     "bordercolor": [ 0.0, 0.0, 0.0, 1.0 ],
                     "id": "obj-3",
                     "maxclass": "panel",
@@ -4512,7 +4518,7 @@
                 "box": {
                     "angle": 270.0,
                     "background": 1,
-                    "bgcolor": [ 0.09366004034220005, 0.09366000336552499, 0.09366001294931273, 1.0 ],
+                    "bgcolor": [ 0.11696760079252749, 0.13716616046294414, 0.1855962861187972, 1.0 ],
                     "bordercolor": [ 0.0, 0.0, 0.0, 1.0 ],
                     "id": "obj-5",
                     "maxclass": "panel",

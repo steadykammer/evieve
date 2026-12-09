@@ -24,7 +24,7 @@
 	<inletlist>
 		<inlet id="1" type="signal/float">
 			<digest>
-				Inlet #1: T: Pulse Width in ms
+				Inlet #1: T: Pulse Width in ms @min 0.001
 			</digest>
 			<description>
 				The width of a single pulse that makes up a formant. A typical use case is to control this parameter simultaneously with &#x27;M&#x27; (inlet 2), for example on an XY pad.
@@ -75,7 +75,15 @@
 		</outlet>
 		<outlet id="2" type="signal">
 			<digest>
-				Outlet #2: Computed Frequency in Hz
+				Outlet #2: Cosine Oscillator
+			</digest>
+			<description>
+				The Cosine oscillator used to create the Vosim, could be useful for downstream processing. Note that inlets &#x27;A&#x27; and &#x27;∂A&#x27; have no effect on this. Also note that this oscillator can go out of bounds.
+			</description>
+		</outlet>
+		<outlet id="3" type="signal">
+			<digest>
+				Outlet #3: Computed Frequency in Hz
 			</digest>
 			<description>
 				The frequency is a result of the lower level input parameters and is outlet here for further processing downstream.

@@ -4,7 +4,7 @@
         "appversion": {
             "major": 9,
             "minor": 2,
-            "revision": 0,
+            "revision": 2,
             "architecture": "x64",
             "modernui": 1
         },
@@ -19,6 +19,16 @@
         "subpatcher_template": "sub",
         "integercoordinates": 1,
         "boxes": [
+            {
+                "box": {
+                    "id": "obj-8",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 351.0, 793.0, 172.0, 22.0 ],
+                    "text": "out 2 (signal) Cosine Oscillator"
+                }
+            },
             {
                 "box": {
                     "id": "obj-10",
@@ -38,7 +48,7 @@
                     "numinlets": 1,
                     "numoutlets": 0,
                     "patching_rect": [ 597.0, 793.0, 227.0, 22.0 ],
-                    "text": "out 2 (signal) Computed Frequency in Hz"
+                    "text": "out 3 (signal) Computed Frequency in Hz"
                 }
             },
             {
@@ -73,8 +83,8 @@
                     "numinlets": 0,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 49.0, 13.0, 113.0, 35.0 ],
-                    "text": "in 1 (signal/float) T: Pulse Width in ms"
+                    "patching_rect": [ 49.0, 13.0, 146.0, 35.0 ],
+                    "text": "in 1 (signal/float) T: Pulse Width in ms @min 0.001"
                 }
             },
             {
@@ -91,15 +101,15 @@
             },
             {
                 "box": {
-                    "code": "\r\n// VOSIM-like oscillator (basic, mode 1)\r\n// jvkr / Gregory Taylor / Oli Larkin / stkr\r\n// This has since been put into the gen~ examples folder as 'gen~.vosim'\r\n// @see also: \"evi_paf.gendsp\"\r\n\r\nsCtrl(p, x)\r\n{\r\n\tHistory swch(0);\r\n\tctrld = p ? x : swch;\r\n\tswch = ctrld;\r\n\treturn ctrld;\r\n}\r\n\r\nmCtrl(pf, x) // todo: get rid of this silly function\r\n{\r\n\tHistory mixd(0);\r\n\tctrld = mix(x, mixd, pf);\r\n\tmixd = ctrld;\r\n\treturn ctrld;\r\n}\r\n\r\ntanhA(x)\n{\n\tx2 = x * x;\n\ta = (((x2 + 378) * x2 + 17325) * x2 + 135135) * x;\n\tb = ((28 * x2 + 3150) * x2 + 62370) * x2 + 135135;\n\treturn clamp((a / b), -1, 1);\n}\r\n\r\nvoSim1(T, M, N, A, aA)  // todo: get rid of the pow()\r\n{\r\n    History vsdummy(0);\r\n\r\n\tfreq  = abs(maximum((1000 / ((T * N) + M)), 0));\r\n\tpf    = phasor(freq);\r\n\tp     = delta(pf) < 0;\r\n\tfcoef = clip((pf * (sCtrl(p, (M / T + N)))), 0, (sCtrl(p, (maximum(N, 0)))));\r\n\r\n\tvsosc = cycle(fract(fcoef), index=\"phase\");\r\n\tvsout = (0.5 - (vsosc * 0.5)) * ((pow(tanhA(mCtrl(pf, aA)), trunc(fcoef)) * mCtrl(pf, A)));\r\n\r\n\treturn dcblock(vsout), freq;\r\n}\r\n\r\n                //  T     M    N    A    ∂A\r\nout1, out2 = voSim1(in1, in2, in3, in4, in5);\r\n",
+                    "code": "\r\n// VOSIM-like oscillator (basic, mode 1)\r\n// jvkr / Gregory Taylor / Oli Larkin / stkr\r\n// This has since been put into the gen~ examples folder as 'gen~.vosim'\r\n// @see also: \"evi_paf.gendsp\"\r\n\r\nsCtrl(p, x)\r\n{\r\n\tHistory swch(0);\r\n\tctrld = p ? x : swch;\r\n\tswch = ctrld;\r\n\treturn ctrld;\r\n}\r\n\r\nmCtrl(pf, x) // todo: get rid of this silly function\r\n{\r\n\tHistory mixd(0);\r\n\tctrld = mix(x, mixd, pf);\r\n\tmixd = ctrld;\r\n\treturn ctrld;\r\n}\r\n\r\ntanhA(x)\n{\n\tx2 = x * x;\n\ta = (((x2 + 378) * x2 + 17325) * x2 + 135135) * x;\n\tb = ((28 * x2 + 3150) * x2 + 62370) * x2 + 135135;\n\treturn clamp((a / b), -1, 1);\n}\r\n\r\nvoSim1(T, M, N, A, aA)  // todo: get rid of the pow()\r\n{\r\n    History vsdummy(0);\r\n\r\n\tfreq  = abs(maximum((1000 / ((T * N) + M)), 0));\r\n\tpf    = phasor(freq);\r\n\tp     = delta(pf) < 0;\r\n\tfcoef = clip((pf * (sCtrl(p, (M / T + N)))), 0, (sCtrl(p, (maximum(N, 0)))));\r\n\r\n\tvsosc = cycle(fract(fcoef), index=\"phase\");\r\n\tvsout = (0.5 - (vsosc * 0.5)) * ((pow(tanhA(mCtrl(pf, aA)), trunc(fcoef)) * mCtrl(pf, A)));\r\n\r\n\treturn dcblock(vsout), dcblock(vsosc), freq;\r\n}\r\n\r\n                      //  T     M    N    A    ∂A\r\nout1, out2, out3 = voSim1(in1, in2, in3, in4, in5);\r\n",
                     "fontface": 0,
                     "fontname": "<Monospaced>",
                     "fontsize": 12.0,
                     "id": "obj-3",
                     "maxclass": "codebox",
                     "numinlets": 5,
-                    "numoutlets": 2,
-                    "outlettype": [ "", "" ],
+                    "numoutlets": 3,
+                    "outlettype": [ "", "", "" ],
                     "patching_rect": [ 49.0, 58.0, 775.0, 718.0 ]
                 }
             },
@@ -144,6 +154,13 @@
                 "patchline": {
                     "destination": [ "obj-7", 0 ],
                     "midpoints": [ 814.5, 784.5, 606.5, 784.5 ],
+                    "source": [ "obj-3", 2 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-8", 0 ],
+                    "midpoints": [ 436.5, 784.5, 360.5, 784.5 ],
                     "source": [ "obj-3", 1 ]
                 }
             },
@@ -160,6 +177,7 @@
                     "source": [ "obj-6", 0 ]
                 }
             }
-        ]
+        ],
+        "autosave": 0
     }
 }

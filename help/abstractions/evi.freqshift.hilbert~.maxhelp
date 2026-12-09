@@ -17,7 +17,6 @@
         "digest": "evieve helpfile",
         "showrootpatcherontab": 0,
         "showontab": 0,
-        "integercoordinates": 1,
         "boxes": [
             {
                 "box": {
@@ -40,7 +39,6 @@
                         "default_fontsize": 13.0,
                         "gridonopen": 2,
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [
                             {
                                 "box": {
@@ -865,7 +863,6 @@
                         "default_fontsize": 13.0,
                         "gridonopen": 2,
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [
                             {
                                 "box": {
@@ -1555,7 +1552,6 @@
                         "default_fontsize": 13.0,
                         "gridonopen": 2,
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [
                             {
                                 "box": {
@@ -2091,7 +2087,6 @@
                         "rect": [ 0.0, 26.0, 802.0, 669.0 ],
                         "default_fontsize": 13.0,
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [],
                         "lines": [],
                         "toolbaradditions": [ "audiosolo", "audiomute" ]
@@ -2152,7 +2147,6 @@
                         "default_fontsize": 13.0,
                         "gridonopen": 2,
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [
                             {
                                 "box": {
@@ -2406,8 +2400,8 @@
                                     "maxclass": "comment",
                                     "numinlets": 1,
                                     "numoutlets": 0,
-                                    "patching_rect": [ 495.0, 483.0, 119.0, 36.0 ],
-                                    "text": "complex oscillator & phase"
+                                    "patching_rect": [ 495.0, 483.0, 127.0, 36.0 ],
+                                    "text": "complex oscillator, phase & reset ramp"
                                 }
                             },
                             {
@@ -2756,12 +2750,11 @@
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 0.0, 26.0, 802.0, 669.0 ],
+                        "rect": [ 55.0, 126.0, 802.0, 669.0 ],
                         "bglocked": 1,
                         "default_fontsize": 13.0,
                         "gridonopen": 2,
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [
                             {
                                 "box": {
@@ -2986,7 +2979,6 @@
                                         },
                                         "classnamespace": "dsp.gen",
                                         "rect": [ 59.0, 119.0, 1028.0, 829.0 ],
-                                        "integercoordinates": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -3084,7 +3076,7 @@
                                             },
                                             {
                                                 "box": {
-                                                    "code": "\r\n// Time domain frequency shifter by Pete for evieve. A bit like MSP [freqshift~].\r\n\r\n// Defaults for 48kHz samplerate. If using other samplerates you will need to provide \r\n// coefficients externally (e.g. from [evi.polyphaseiirhilbertcoeffs], or \r\n// 'evi_hilbert_coefficients.js' directly). @see the [evi.freqshift.hilbert~]\r\n// abstraction for an example.\r\n\r\n// @see also:\r\n// 'evi_freqshift_weaver.gendsp'\t<<-- does not rely on externally computed coefficients :-)\r\n// 'evi_hilbert.gendsp'\r\n// 'evi_ringmod.gendsp'\r\n\r\n\r\n// lib\r\n\r\nrequire(\"evi_ssb.genexpr\");\r\n\r\n// declare\r\n\r\nHistory\tautoreset(1);\r\n\r\n// 64-bit Polyphase IIR Halfband Allpass Cascade Coefficients updated\r\n// from Javascript, defaults are for 48kHz Samplerate & 40Hz bandwidth\r\n\r\n// Phase reference path c coefficients\r\nParam\tcoef1(0.486604368613682, min=-10, max=10);\r\nParam\tcoef2(0.880779435272467, min=-10, max=10);\r\nParam\tcoef3(0.977931255616324, min=-10, max=10);\r\nParam\tcoef4(0.997673861850732, min=-10, max=10);\r\n// +90 degrees path c coefficients\r\nParam\tcoef5(0.165149093559079, min=-10, max=10);\r\nParam\tcoef6(0.739829012544530, min=-10, max=10);\r\nParam\tcoef7(0.947940906329181, min=-10, max=10);\r\nParam\tcoef8(0.991209712705258, min=-10, max=10);\r\n\r\nParam\tsaturation(0, min=0, max=1);\t\t// 0/1 off/on, default off\r\nParam\tdrive(0.5, min=0, max=2);\t\t\t// % 0..1.. , if sat on\r\nParam\tresetauto(1, min=0, max=1);\t\t\t// 0/1 off/on, default on\r\nParam\tbandsmix(0.5, min=0, max=1);\t\t// % 0..1, default equal mix\r\nParam\tsmooth(22.666, min=0, max=333);\t\t// ms\r\nParam\tfreqsmooth(20., min=0, max=666);\t// ms\r\n\r\nmodclamp\t= samplerate*0.0625;\r\nsmoothsecs\t= smooth*0.001;\r\nsmoothsamps\t= smoothsecs*samplerate;\r\nsmoothfreq\t= mstosamps(freqsmooth);\r\nsat\t\t\t= int(saturation);\r\nrauto\t\t= int(resetauto);\r\nresettime\t= maximum(smoothsamps * 2, vectorsize * 8);\t\t\t\t// need to test this\r\nspread\t\t= 0.75;\t\t\t\t\t\t\t// might do funky AM stuff with this la'er\r\nmix\t\t\t= bandsmix;\r\n\r\ndrivepi, drivesin\t= sinParam(drive);\t\t// cheaper to keep out of audio branches and out of the while loop\r\n\r\n// audio rate ...\r\n\r\nx\t\t= in1;\r\nhz\t\t= in2;\r\nfm\t\t= in3;\r\nreset\t= delta(in4) < 0;\t\t\t\t\t// manual reset, will click, but useful if Hz @ zero\r\n\r\nif (smoothsecs > 0)\t\t\t\t\t\t\t// only smooth if requested\r\n{\r\n\tmix\t= logsmooth(mix, smoothsecs * 1.005);\r\n\tdrivepi, drivesin\t= expsmoothBank2(drivepi, drivesin, smoothsecs * 0.995);\r\n}\r\n\r\nif (smoothfreq > 0)\t\t\t\t\t\t\t// no need to turn off smoothing if using audio rate modulation\r\n{\r\n\thz, hn\t= eviLine(hz, smoothfreq);\r\n}\r\n\r\nhz\t\t\t= clamp(hz + fm, -modclamp, modclamp);\t\t\t\t\t// + audio rate modulation input\r\n\r\n// auto reset\r\nsync\t\t= phasor(hz, (reset + autoreset));\r\nstatic\t\t= delta(sync) != 0;\t\t\t\t// phasor is / is not moving\r\nresetramp, rrn\t= eviLine(static, resettime);\r\nautoreset\t= rauto ? ((change(rrn == 1) > 0) * (static == 0)) : 0;\t// end of down ramp only, not up\r\n\r\n// freqshift\r\nrm, im\t\t= quadratureOsc(sync, spread);\r\nreal, imag\t= eviHilbertCascade(x, coef1, coef2, coef3, coef4, coef5, coef6, coef7, coef8);\r\nusb, lsb, cosam, sinam\t= complexRing(real, imag, rm, im);\r\n\r\n// for hz zero reset\r\nusb\t\t\t= xfadeQuartApproxMono(real, usb, resetramp);\r\nlsb\t\t\t= xfadeQuartApproxMono(imag, lsb, resetramp);\r\n\r\nbands\t\t= xfadeQuartApproxMono(usb, lsb, mix);\t\t\t\t\t// mix bands\r\n\r\n// saturation\r\nif (sat) {\r\n\tout1\t= sinFoldAdaa2_4x(bands*0.984292036732, drivepi, drivesin);\t// sidebands mixed & saturated\r\n} else {\r\n\tout1\t= bands;\r\n}\r\n\r\n// extra stuff\r\nout2\t= usb;\t\t// positive sideband\r\nout3\t= lsb;\t\t// negative sideband\r\n\r\nout4 \t= rm;\t\t// quad osc cos\r\nout5 \t= im;\t\t// quad osc sin\r\n\r\nout6\t= sync;\r\n\r\n",
+                                                    "code": "\r\n// Time domain frequency shifter by Pete for evieve. A bit like MSP [freqshift~].\r\n\r\n// Defaults for 48kHz samplerate. If using other samplerates you will need to provide \r\n// coefficients externally (e.g. from [evi.polyphaseiirhilbertcoeffs], or \r\n// 'evi_hilbert_coefficients.js' directly). @see the [evi.freqshift.hilbert~]\r\n// abstraction for an example.\r\n\r\n// @see also:\r\n// 'evi_freqshift_weaver.gendsp'\t<<-- does not rely on externally computed coefficients :-)\r\n// 'evi_hilbert.gendsp'\r\n// 'evi_ringmod.gendsp'\r\n\r\n\r\n// lib\r\n\r\nrequire(\"evi_ssb.genexpr\");\r\n\r\n// declare\r\n\r\nHistory\tautoreset(1);\r\n\r\n// 64-bit Polyphase IIR Halfband Allpass Cascade Coefficients updated\r\n// from Javascript, defaults are for 48kHz Samplerate & 40Hz bandwidth\r\n\r\n// Phase reference path c coefficients\r\nParam\tcoef1(0.486604368613682, min=-10, max=10);\r\nParam\tcoef2(0.880779435272467, min=-10, max=10);\r\nParam\tcoef3(0.977931255616324, min=-10, max=10);\r\nParam\tcoef4(0.997673861850732, min=-10, max=10);\r\n// +90 degrees path c coefficients\r\nParam\tcoef5(0.165149093559079, min=-10, max=10);\r\nParam\tcoef6(0.739829012544530, min=-10, max=10);\r\nParam\tcoef7(0.947940906329181, min=-10, max=10);\r\nParam\tcoef8(0.991209712705258, min=-10, max=10);\r\n\r\nParam\tsaturation(0, min=0, max=1);\t\t// 0/1 off/on, default off\r\nParam\tdrive(0.5, min=0, max=2);\t\t\t// % 0..1.. , if sat on\r\nParam\tresetauto(1, min=0, max=1);\t\t\t// 0/1 off/on, default on\r\nParam\tbandsmix(0.5, min=0, max=1);\t\t// % 0..1, default equal mix\r\nParam\tsmooth(22.666, min=0, max=333);\t\t// ms\r\nParam\tfreqsmooth(20., min=0, max=666);\t// ms\r\n\r\nmodclamp\t= samplerate*0.0625;\r\nsmoothsecs\t= smooth*0.001;\r\nsmoothsamps\t= smoothsecs*samplerate;\r\nsmoothfreq\t= mstosamps(freqsmooth);\r\nsat\t\t\t= int(saturation);\r\nrauto\t\t= int(resetauto);\r\nresettime\t= maximum(smoothsamps * 2, vectorsize * 8);\t\t\t\t// need to test this\r\nspread\t\t= 0.75;\t\t\t\t\t\t\t// might do funky AM stuff with this la'er\r\nmix\t\t\t= bandsmix;\r\n\r\ndrivepi, drivesin\t= sinParam(drive);\t\t// cheaper to keep out of audio branches and out of the while loop\r\n\r\n// audio rate ...\r\n\r\nx\t\t= in1;\r\nhz\t\t= in2;\r\nfm\t\t= in3;\r\nreset\t= delta(in4) < 0;\t\t\t\t\t// manual reset, will click, but useful if Hz @ zero\r\n\r\nif (smoothsecs > 0)\t\t\t\t\t\t\t// only smooth if requested\r\n{\r\n\tmix\t= logsmooth(mix, smoothsecs * 1.005);\r\n\tdrivepi, drivesin\t= expsmoothBank2(drivepi, drivesin, smoothsecs * 0.995);\r\n}\r\n\r\nif (smoothfreq > 0)\t\t\t\t\t\t\t// no need to turn off smoothing if using audio rate modulation\r\n{\r\n\thz, hn\t= evi_line(hz, smoothfreq);\r\n}\r\n\r\nhz\t\t\t= clamp(hz + fm, -modclamp, modclamp);\t\t\t\t\t// + audio rate modulation input\r\n\r\n// auto reset\r\nsync\t\t= phasor(hz, (reset + autoreset));\r\nstatic\t\t= delta(sync) != 0;\t\t\t\t// phasor is / is not moving\r\nresetramp, rrn\t= evi_line(static, resettime);\r\nautoreset\t= rauto ? ((change(rrn == 1) > 0) * (static == 0)) : 0;\t// end of down ramp only, not up\r\n\r\n// freqshift\r\nrm, im\t\t= quadratureOsc(sync, spread);\r\nreal, imag\t= eviHilbertCascade(x, coef1, coef2, coef3, coef4, coef5, coef6, coef7, coef8);\r\nusb, lsb, cosam, sinam\t= complexRing(real, imag, rm, im);\r\n\r\n// for hz zero reset\r\nusb\t\t\t= xfadeQuartApproxMono(real, usb, resetramp);\r\nlsb\t\t\t= xfadeQuartApproxMono(imag, lsb, resetramp);\r\n\r\nbands\t\t= xfadeQuartApproxMono(usb, lsb, mix);\t\t\t\t\t// mix bands\r\n\r\n// saturation\r\nif (sat) {\r\n\tout1\t= sinFoldAdaa2_4x(bands*0.984292036732, drivepi, drivesin);\t// sidebands mixed & saturated\r\n} else {\r\n\tout1\t= bands;\r\n}\r\n\r\n// extra stuff\r\nout2\t= usb;\t\t// positive sideband\r\nout3\t= lsb;\t\t// negative sideband\r\n\r\nout4 \t= rm;\t\t// quad osc cos\r\nout5 \t= im;\t\t// quad osc sin\r\n\r\nout6\t= sync;\r\n\r\n",
                                                     "fontface": 0,
                                                     "fontname": "<Monospaced>",
                                                     "fontsize": 12.0,
@@ -3233,7 +3225,6 @@
                                         },
                                         "classnamespace": "dsp.gen",
                                         "rect": [ 59.0, 119.0, 600.0, 450.0 ],
-                                        "integercoordinates": 1,
                                         "boxes": [
                                             {
                                                 "box": {

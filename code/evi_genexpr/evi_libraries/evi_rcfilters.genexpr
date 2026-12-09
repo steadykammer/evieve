@@ -33,7 +33,7 @@ rcPreWarp2(cutoff)
 	return	g0 / (1 + g0);
 }
 
-//	//	//	filters linear
+//	//	//	filters linear, 'g' is output of 'rcPreWarp1()' or 'rcPreWarp2()'
 
 // linear OnePole RC filter (trapezoidal), 1 mul 1 div
 rcFilter(Vin, g)
@@ -193,7 +193,7 @@ rcDampCoeffs2(cutoff, damp)				// damp -1..1
 	return g1, d1;						// rc filter warped cf (g)	// rc filter warped gain (k)
 }
 
-//	//	//	damp filters linear
+//	//	//	damp filters linear, 'g' & 'k' are returns of 'rcDampCoeffsX()'
 
 // High or Low Pass if k == 1, Bypass if k == 0, else Low or High Shelf attenuation
 rcFilterDamp(Vin, g, k)

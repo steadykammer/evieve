@@ -783,6 +783,7 @@
     "seealso": [
         "evi_svfs",
         "evi_rcfilters",
-        "evi_butterworth"
+        "evi_butterworth",
+        "evi_midside_template"
     ]
 }

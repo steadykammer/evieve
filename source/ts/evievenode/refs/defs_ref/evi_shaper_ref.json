@@ -6,7 +6,7 @@
         "tilde": "~",
         "digest": "An interpolated choice of even or odd harmonics waveshaping",
         "description": "A simple object to cleanly add harmonics to an audio chain when required. A choice of up to 8-ish harmonics either even or odd can be smoothly interpolated onto the audio signal. Note, this may have no perceivable effect on your signal - it really depends on the source material :-)",
-        "discussion": ""
+        "discussion": "One hacky way of using <o>evi.shaper~</o> is to turn a pure digital cosine/sine wave into a more 'analog' one, such as the 'sine' in <o>evi.blitwaves~</o>."
     },
     "metadata": {
         "author": "Pete Dowling",

@@ -3,7 +3,7 @@
         "fileversion": 1,
         "appversion": {
             "major": 9,
-            "minor": 2,
+            "minor": 3,
             "revision": 0,
             "architecture": "x64",
             "modernui": 1
@@ -11,8 +11,8 @@
         "classnamespace": "dsp.gen",
         "rect": [ 231.0, 193.0, 1020.0, 495.0 ],
         "gridonopen": 2,
+        "snaptopixelonopen": 1,
         "subpatcher_template": "sub",
-        "integercoordinates": 1,
         "boxes": [
             {
                 "box": {
@@ -25,7 +25,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 2,
+                            "minor": 3,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -256,7 +256,7 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
+                                            "minor": 3,
                                             "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
@@ -733,7 +733,7 @@
                         ]
                     },
                     "patching_rect": [ 235.0, 225.0, 130.0, 22.0 ],
-                    "text": "gen @t holdmul"
+                    "text": "gen @title holdmul"
                 }
             },
             {
@@ -801,7 +801,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 2,
+                            "minor": 3,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -1044,8 +1044,8 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 392.0, 79.0, 89.0, 22.0 ],
-                    "text": "gen @t holdset"
+                    "patching_rect": [ 392.0, 79.0, 105.0, 22.0 ],
+                    "text": "gen @title holdset"
                 }
             },
             {
@@ -1081,7 +1081,7 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 2,
+                            "minor": 3,
                             "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
@@ -1089,8 +1089,8 @@
                         "classnamespace": "dsp.gen",
                         "rect": [ 575.0, 265.0, 688.0, 404.0 ],
                         "gridonopen": 2,
+                        "snaptopixelonopen": 1,
                         "subpatcher_template": "sub",
-                        "integercoordinates": 1,
                         "boxes": [
                             {
                                 "box": {
@@ -1414,8 +1414,8 @@
                             }
                         ]
                     },
-                    "patching_rect": [ 275.0, 303.0, 100.0, 22.0 ],
-                    "text": "gen @t override"
+                    "patching_rect": [ 284.0, 303.0, 116.0, 22.0 ],
+                    "text": "gen @title override"
                 }
             },
             {
@@ -1681,7 +1681,7 @@
                     "numinlets": 4,
                     "numoutlets": 1,
                     "outlettype": [ "" ],
-                    "patching_rect": [ 235.0, 342.0, 140.0, 22.0 ],
+                    "patching_rect": [ 235.0, 342.0, 165.0, 22.0 ],
                     "text": "evi_controlcircuit_buchla"
                 }
             },
@@ -1999,7 +1999,6 @@
                     "source": [ "obj-9", 0 ]
                 }
             }
-        ],
-        "autosave": 0
+        ]
     }
 }

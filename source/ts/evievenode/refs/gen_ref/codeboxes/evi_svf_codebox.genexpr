@@ -10,7 +10,7 @@ os      = bool(oversample);
 maxHz   = os ? 16001 : samplerate*0.49;
 
 // + (cheap) remap res so that 0..1 input maintains compatibility
-// with MSP Chamberlain version (they are the same @ sqrt1_2)
+// with MSP Chamberlin version (they are the same @ sqrt1_2)
 res = ((in3 * in3) * 19) + 1;
 cutoff = minimum(in2, maxHz);           // schade, but important
                     //      Hz,  res

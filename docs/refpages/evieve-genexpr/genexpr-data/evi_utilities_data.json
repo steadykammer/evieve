@@ -1641,6 +1641,7 @@
     ],
     "seealso": [
         "evi_approx",
-        "evi_cossin"
+        "evi_cossin",
+        "evi_midside_template"
     ]
 }

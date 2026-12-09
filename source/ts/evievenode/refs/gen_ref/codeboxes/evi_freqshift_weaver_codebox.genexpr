@@ -57,18 +57,18 @@ pidrive, sindrive	= sinParam(drive);	// cheaper to keep out of "sat" branches an
 
 filterShift	= logsmooth(minimum(qt1r*fixedfreq, qt2r*fixedfreq), smoothsecs);
 
-oscshift	= eviLine(shiftmode, smoothsamps);
+oscshift	= evi_line(shiftmode, smoothsamps); // (pete note: using abstraction here makes evi_sinfold load faster)
 quadraturedetune1, quadraturedetune2	= expsmoothBank2(qt1f, qt2f, smoothsecs);
 
 freqshift	= in2;
 if (freqsmooth > 0) {
-	freqshift	= eviLine(freqshift, mstosamps(freqsmooth));
+	freqshift	= evi_line(freqshift, mstosamps(freqsmooth));   // (see note above)
 }
 freqshift = clamp(freqshift + in3, -fixedclamp, fixedclamp);			// + audio rate modultion input
 
 // smooth and sample accurate auto reset
 rstatic		= freqshift != 0;			// is this weak? (yes)
-resetramp, rrn	= eviSline(rstatic, resettime);
+resetramp, rrn	= evi_sline(rstatic, resettime);    // (see note above)
 autoreset	= rauto ? ((change(rrn == 1) > 0) * (rstatic == 0)) : 0;	// end of down ramp only, not up
 reset		= delta(in4) < 0;			// manual reset, will click, but useful if Hz zero & resetauto zero
 thisreset	= reset + autoreset;

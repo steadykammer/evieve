@@ -68,7 +68,7 @@ if (smoothsecs > 0)							// only smooth if requested
 
 if (smoothfreq > 0)							// no need to turn off smoothing if using audio rate modulation
 {
-	hz, hn	= eviLine(hz, smoothfreq);
+	hz, hn	= evi_line(hz, smoothfreq);     // (pete note: using abstraction here makes evi_sinfold load faster)
 }
 
 hz			= clamp(hz + fm, -modclamp, modclamp);					// + audio rate modulation input
@@ -76,7 +76,7 @@ hz			= clamp(hz + fm, -modclamp, modclamp);					// + audio rate modulation input
 // auto reset
 sync		= phasor(hz, (reset + autoreset));
 static		= delta(sync) != 0;				// phasor is / is not moving
-resetramp, rrn	= eviLine(static, resettime);
+resetramp, rrn	= evi_line(static, resettime);  // (see note above)
 autoreset	= rauto ? ((change(rrn == 1) > 0) * (static == 0)) : 0;	// end of down ramp only, not up
 
 // freqshift

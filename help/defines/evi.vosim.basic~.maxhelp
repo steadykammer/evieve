@@ -4,7 +4,7 @@
         "appversion": {
             "major": 9,
             "minor": 2,
-            "revision": 0,
+            "revision": 2,
             "architecture": "x64",
             "modernui": 1
         },
@@ -30,7 +30,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -138,8 +138,8 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 477.0, 132.0, 100.0, 23.0 ],
-                                    "text": "loadmess 5 100"
+                                    "patching_rect": [ 477.0, 132.0, 102.0, 23.0 ],
+                                    "text": "loadmess -9 -80"
                                 }
                             },
                             {
@@ -154,7 +154,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -445,7 +445,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -813,7 +813,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -922,7 +922,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -1227,8 +1227,8 @@
                                     "id": "obj-1",
                                     "maxclass": "newobj",
                                     "numinlets": 5,
-                                    "numoutlets": 2,
-                                    "outlettype": [ "signal", "signal" ],
+                                    "numoutlets": 3,
+                                    "outlettype": [ "signal", "signal", "signal" ],
                                     "patching_rect": [ 362.0, 472.0, 134.0, 23.0 ],
                                     "text": "evi.vosim.basic~"
                                 }
@@ -1504,7 +1504,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -1644,6 +1644,10 @@
                                         {
                                             "number": 8,
                                             "data": [ 6, "obj-3", "pictslider", "list", 5, 100, 5, "obj-14", "number", "int", 3, 6, "obj-24", "pictslider", "list", 64, 64 ]
+                                        },
+                                        {
+                                            "number": 9,
+                                            "data": [ 6, "obj-3", "pictslider", "list", -13, -92, 5, "obj-14", "number", "int", 60, 6, "obj-24", "pictslider", "list", 69, 91 ]
                                         }
                                     ]
                                 }
@@ -1783,7 +1787,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -2289,7 +2293,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -2454,7 +2458,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -2642,8 +2646,8 @@
                                     "id": "obj-1",
                                     "maxclass": "newobj",
                                     "numinlets": 5,
-                                    "numoutlets": 2,
-                                    "outlettype": [ "signal", "signal" ],
+                                    "numoutlets": 3,
+                                    "outlettype": [ "signal", "signal", "signal" ],
                                     "patching_rect": [ 362.0, 457.0, 104.0, 23.0 ],
                                     "text": "evi.vosim.basic~"
                                 }
@@ -2946,7 +2950,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -3004,7 +3008,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -3399,8 +3403,8 @@
                                     "id": "obj-5",
                                     "maxclass": "newobj",
                                     "numinlets": 5,
-                                    "numoutlets": 2,
-                                    "outlettype": [ "signal", "signal" ],
+                                    "numoutlets": 3,
+                                    "outlettype": [ "signal", "signal", "signal" ],
                                     "patching_rect": [ 80.0, 457.0, 104.0, 23.0 ],
                                     "text": "evi.vosim.basic~",
                                     "varname": "evieveObject"
@@ -3489,7 +3493,7 @@
                             {
                                 "patchline": {
                                     "destination": [ "obj-18", 0 ],
-                                    "source": [ "obj-5", 1 ]
+                                    "source": [ "obj-5", 2 ]
                                 }
                             },
                             {
@@ -3544,7 +3548,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -3637,7 +3641,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -3740,7 +3744,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -3970,7 +3974,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -4347,7 +4351,7 @@
                                             "appversion": {
                                                 "major": 9,
                                                 "minor": 2,
-                                                "revision": 0,
+                                                "revision": 2,
                                                 "architecture": "x64",
                                                 "modernui": 1
                                             },
@@ -4813,7 +4817,7 @@
                                     "outlettype": [ "multichannelsignal", "multichannelsignal", "multichannelsignal", "multichannelsignal" ],
                                     "patching_rect": [ 300.0, 276.0, 208.0, 23.0 ],
                                     "text": "mc.gen~ @chans 7",
-                                    "wrapper_uniquekey": "u604018666"
+                                    "wrapper_uniquekey": "u347003255"
                                 }
                             },
                             {
@@ -4959,8 +4963,8 @@
                                     "id": "obj-5",
                                     "maxclass": "newobj",
                                     "numinlets": 5,
-                                    "numoutlets": 2,
-                                    "outlettype": [ "multichannelsignal", "multichannelsignal" ],
+                                    "numoutlets": 3,
+                                    "outlettype": [ "multichannelsignal", "multichannelsignal", "multichannelsignal" ],
                                     "patching_rect": [ 215.0, 436.0, 188.0, 23.0 ],
                                     "text": "mc.evi.vosim.basic~ @chans 7",
                                     "varname": "evieveObjectMc"
@@ -5206,7 +5210,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -5437,8 +5441,8 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 434.0, 116.0, 100.0, 23.0 ],
-                                    "text": "loadmess 5 100"
+                                    "patching_rect": [ 434.0, 116.0, 102.0, 23.0 ],
+                                    "text": "loadmess -9 -80"
                                 }
                             },
                             {
@@ -5566,7 +5570,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -5819,7 +5823,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -6093,7 +6097,7 @@
                                         "appversion": {
                                             "major": 9,
                                             "minor": 2,
-                                            "revision": 0,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -6189,7 +6193,7 @@
                                                         "appversion": {
                                                             "major": 9,
                                                             "minor": 2,
-                                                            "revision": 0,
+                                                            "revision": 2,
                                                             "architecture": "x64",
                                                             "modernui": 1
                                                         },
@@ -6290,8 +6294,8 @@
                                                     "id": "obj-5",
                                                     "maxclass": "newobj",
                                                     "numinlets": 5,
-                                                    "numoutlets": 2,
-                                                    "outlettype": [ "", "" ],
+                                                    "numoutlets": 3,
+                                                    "outlettype": [ "", "", "" ],
                                                     "patching_rect": [ 176.0, 248.0, 97.0, 22.0 ],
                                                     "text": "evi_vosim_basic"
                                                 }
@@ -6613,7 +6617,7 @@
                         "appversion": {
                             "major": 9,
                             "minor": 2,
-                            "revision": 0,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },

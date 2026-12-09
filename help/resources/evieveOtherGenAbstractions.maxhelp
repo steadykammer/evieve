@@ -231,12 +231,45 @@
                         "boxes": [
                             {
                                 "box": {
+                                    "id": "obj-50",
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "" ],
+                                    "patching_rect": [ 473.0, 349.0, 104.0, 22.0 ],
+                                    "text": "evi_swan_options"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-49",
+                                    "maxclass": "newobj",
+                                    "numinlets": 2,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "" ],
+                                    "patching_rect": [ 473.0, 325.0, 93.0, 22.0 ],
+                                    "text": "evi_swan_basic"
+                                }
+                            },
+                            {
+                                "box": {
+                                    "id": "obj-48",
+                                    "maxclass": "newobj",
+                                    "numinlets": 3,
+                                    "numoutlets": 2,
+                                    "outlettype": [ "", "" ],
+                                    "patching_rect": [ 94.0, 205.0, 67.0, 22.0 ],
+                                    "text": "evi_ecurve"
+                                }
+                            },
+                            {
+                                "box": {
                                     "id": "obj-43",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
                                     "numoutlets": 6,
                                     "outlettype": [ "", "", "", "", "", "" ],
-                                    "patching_rect": [ 94.0, 373.0, 99.0, 22.0 ],
+                                    "patching_rect": [ 94.0, 397.0, 99.0, 22.0 ],
                                     "text": "evi_transient_lite"
                                 }
                             },
@@ -258,7 +291,7 @@
                                     "numinlets": 3,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 94.0, 349.0, 105.0, 22.0 ],
+                                    "patching_rect": [ 94.0, 373.0, 105.0, 22.0 ],
                                     "text": "evi_vactrol_shape"
                                 }
                             },
@@ -269,7 +302,7 @@
                                     "numinlets": 1,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 94.0, 325.0, 85.0, 22.0 ],
+                                    "patching_rect": [ 94.0, 349.0, 85.0, 22.0 ],
                                     "text": "evi_vactrol_fix"
                                 }
                             },
@@ -325,7 +358,7 @@
                                     "numinlets": 7,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 94.0, 301.0, 82.0, 22.0 ],
+                                    "patching_rect": [ 94.0, 325.0, 82.0, 22.0 ],
                                     "text": "evi_tpqm"
                                 }
                             },
@@ -347,7 +380,7 @@
                                     "numinlets": 3,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 94.0, 253.0, 93.0, 22.0 ],
+                                    "patching_rect": [ 94.0, 277.0, 93.0, 22.0 ],
                                     "text": "evi_smoothstep"
                                 }
                             },
@@ -391,7 +424,7 @@
                                     "numinlets": 3,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 94.0, 229.0, 134.0, 22.0 ],
+                                    "patching_rect": [ 94.0, 253.0, 134.0, 22.0 ],
                                     "text": "evi_rampsmoothupdate"
                                 }
                             },
@@ -402,7 +435,7 @@
                                     "numinlets": 3,
                                     "numoutlets": 2,
                                     "outlettype": [ "", "" ],
-                                    "patching_rect": [ 94.0, 205.0, 97.0, 22.0 ],
+                                    "patching_rect": [ 94.0, 229.0, 97.0, 22.0 ],
                                     "text": "evi_rampsmooth"
                                 }
                             },
@@ -446,7 +479,7 @@
                                     "numinlets": 5,
                                     "numoutlets": 1,
                                     "outlettype": [ "" ],
-                                    "patching_rect": [ 94.0, 277.0, 61.0, 22.0 ],
+                                    "patching_rect": [ 94.0, 301.0, 61.0, 22.0 ],
                                     "text": "evi_map"
                                 }
                             },
@@ -761,7 +794,8 @@
                                 }
                             }
                         ],
-                        "lines": []
+                        "lines": [],
+                        "toolbaradditions": [ "evieve" ]
                     },
                     "patching_rect": [ 49.0, 82.0, 172.0, 26.0 ],
                     "text": "gen~ @title \"evieve Additional\""

@@ -3,8 +3,8 @@
         "fileversion": 1,
         "appversion": {
             "major": 9,
-            "minor": 2,
-            "revision": 1,
+            "minor": 3,
+            "revision": 0,
             "architecture": "x64",
             "modernui": 1
         },
@@ -14,10 +14,10 @@
         "bglocked": 1,
         "default_fontsize": 13.0,
         "gridonopen": 2,
+        "snaptopixelonopen": 1,
         "digest": "evieve helpfile",
         "showrootpatcherontab": 0,
         "showontab": 0,
-        "integercoordinates": 1,
         "boxes": [
             {
                 "box": {
@@ -65,16 +65,16 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 2,
-                            "revision": 1,
+                            "minor": 3,
+                            "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
                         "rect": [ 0.0, 26.0, 802.0, 669.0 ],
                         "default_fontsize": 13.0,
+                        "snaptopixelonopen": 1,
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [],
                         "lines": [],
                         "toolbaradditions": [ "audiosolo", "audiomute" ]
@@ -123,8 +123,8 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 2,
-                            "revision": 1,
+                            "minor": 3,
+                            "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -134,8 +134,8 @@
                         "bglocked": 1,
                         "default_fontsize": 13.0,
                         "gridonopen": 2,
+                        "snaptopixelonopen": 1,
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [
                             {
                                 "box": {
@@ -238,16 +238,6 @@
                                     },
                                     "text": "1",
                                     "textcolor": [ 0.34902, 0.34902, 0.34902, 1.0 ]
-                                }
-                            },
-                            {
-                                "box": {
-                                    "id": "obj-38",
-                                    "maxclass": "comment",
-                                    "numinlets": 1,
-                                    "numoutlets": 0,
-                                    "patching_rect": [ 444.0, 242.0, 228.0, 21.0 ],
-                                    "text": "from the MSP [teeth~] helpfile"
                                 }
                             },
                             {
@@ -387,7 +377,7 @@
                                     "maxclass": "preset",
                                     "numinlets": 1,
                                     "numoutlets": 5,
-                                    "outlettype": [ "preset", "int", "preset", "int", "" ],
+                                    "outlettype": [ "preset", "float", "preset", "int", "" ],
                                     "patching_rect": [ 446.0, 417.0, 95.0, 22.0 ],
                                     "preset_data": [
                                         {
@@ -767,6 +757,30 @@
                             },
                             {
                                 "box": {
+                                    "border": 1,
+                                    "evaluatehref": 1,
+                                    "fontface": 0,
+                                    "fontname": "Arial",
+                                    "fontsize": 13.0,
+                                    "id": "obj-40",
+                                    "linkbold": 1,
+                                    "linkcolor": [ 0.203922, 0.47451, 0.780392, 1.0 ],
+                                    "maxclass": "markup",
+                                    "numinlets": 1,
+                                    "numoutlets": 1,
+                                    "outlettype": [ "" ],
+                                    "patching_rect": [ 447.0, 244.0, 185.0, 22.0 ],
+                                    "saved_attribute_attributes": {
+                                        "textcolor": {
+                                            "expression": "themecolor.theme_textcolor"
+                                        }
+                                    },
+                                    "text": "from the MSP <link href=\"; max openhelp teeth~\">teeth~</link> helpfile",
+                                    "textcolor": [ 0.9, 0.9, 0.9, 1.0 ]
+                                }
+                            },
+                            {
+                                "box": {
                                     "id": "obj-7",
                                     "local": 1,
                                     "maxclass": "ezdac~",
@@ -1016,8 +1030,8 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 2,
-                            "revision": 1,
+                            "minor": 3,
+                            "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -1026,8 +1040,8 @@
                         "bglocked": 1,
                         "default_fontsize": 13.0,
                         "gridonopen": 2,
+                        "snaptopixelonopen": 1,
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [
                             {
                                 "box": {
@@ -1311,23 +1325,23 @@
                                             "fileversion": 1,
                                             "appversion": {
                                                 "major": 9,
-                                                "minor": 2,
-                                                "revision": 1,
+                                                "minor": 3,
+                                                "revision": 0,
                                                 "architecture": "x64",
                                                 "modernui": 1
                                             },
                                             "classnamespace": "dsp.gen",
                                             "rect": [ 59.0, 119.0, 600.0, 450.0 ],
-                                            "integercoordinates": 1,
+                                            "snaptopixelonopen": 1,
                                             "boxes": [
                                                 {
                                                     "box": {
                                                         "maxclass": "comment",
                                                         "text": "see the 'gen' tab",
                                                         "patching_rect": [ 35.0, 62.0, 108.0, 20.0 ],
-                                                        "numoutlets": 0,
                                                         "id": "obj-21",
-                                                        "numinlets": 1
+                                                        "numinlets": 1,
+                                                        "numoutlets": 0
                                                     }
                                                 },
                                                 {
@@ -1335,9 +1349,9 @@
                                                         "maxclass": "newobj",
                                                         "text": "out 2",
                                                         "patching_rect": [ 246.0, 340.0, 35.0, 22.0 ],
-                                                        "numoutlets": 0,
                                                         "id": "obj-20",
-                                                        "numinlets": 1
+                                                        "numinlets": 1,
+                                                        "numoutlets": 0
                                                     }
                                                 },
                                                 {
@@ -1345,10 +1359,10 @@
                                                         "maxclass": "newobj",
                                                         "text": "in 1",
                                                         "patching_rect": [ 423.0, 62.0, 28.0, 22.0 ],
-                                                        "numoutlets": 1,
                                                         "id": "obj-19",
                                                         "outlettype": [ "" ],
-                                                        "numinlets": 0
+                                                        "numinlets": 0,
+                                                        "numoutlets": 1
                                                     }
                                                 },
                                                 {
@@ -1356,9 +1370,9 @@
                                                         "maxclass": "newobj",
                                                         "text": "out 5",
                                                         "patching_rect": [ 423.0, 340.0, 35.0, 22.0 ],
-                                                        "numoutlets": 0,
                                                         "id": "obj-18",
-                                                        "numinlets": 1
+                                                        "numinlets": 1,
+                                                        "numoutlets": 0
                                                     }
                                                 },
                                                 {
@@ -1366,9 +1380,9 @@
                                                         "maxclass": "newobj",
                                                         "text": "out 4",
                                                         "patching_rect": [ 359.0, 340.0, 35.0, 22.0 ],
-                                                        "numoutlets": 0,
                                                         "id": "obj-5",
-                                                        "numinlets": 1
+                                                        "numinlets": 1,
+                                                        "numoutlets": 0
                                                     }
                                                 },
                                                 {
@@ -1376,10 +1390,10 @@
                                                         "maxclass": "newobj",
                                                         "text": "0.71",
                                                         "patching_rect": [ 305.0, 217.0, 32.0, 22.0 ],
-                                                        "numoutlets": 1,
                                                         "id": "obj-3",
                                                         "outlettype": [ "" ],
-                                                        "numinlets": 0
+                                                        "numinlets": 0,
+                                                        "numoutlets": 1
                                                     }
                                                 },
                                                 {
@@ -1388,9 +1402,9 @@
                                                         "text": "like preset 2 from the 'basic' tab",
                                                         "linecount": 2,
                                                         "patching_rect": [ 246.0, 56.0, 108.0, 33.0 ],
-                                                        "numoutlets": 0,
                                                         "id": "obj-15",
-                                                        "numinlets": 1
+                                                        "numinlets": 1,
+                                                        "numoutlets": 0
                                                     }
                                                 },
                                                 {
@@ -1398,9 +1412,9 @@
                                                         "maxclass": "newobj",
                                                         "text": "out 3",
                                                         "patching_rect": [ 305.0, 340.0, 35.0, 22.0 ],
-                                                        "numoutlets": 0,
                                                         "id": "obj-13",
-                                                        "numinlets": 1
+                                                        "numinlets": 1,
+                                                        "numoutlets": 0
                                                     }
                                                 },
                                                 {
@@ -1408,10 +1422,10 @@
                                                         "maxclass": "newobj",
                                                         "text": "0.71",
                                                         "patching_rect": [ 359.0, 217.0, 32.0, 22.0 ],
-                                                        "numoutlets": 1,
                                                         "id": "obj-12",
                                                         "outlettype": [ "" ],
-                                                        "numinlets": 0
+                                                        "numinlets": 0,
+                                                        "numoutlets": 1
                                                     }
                                                 },
                                                 {
@@ -1419,10 +1433,10 @@
                                                         "maxclass": "newobj",
                                                         "text": "param hz 1.49 @min 0.01 @max 9.99",
                                                         "patching_rect": [ 203.0, 100.0, 212.0, 22.0 ],
-                                                        "numoutlets": 1,
                                                         "id": "obj-11",
                                                         "outlettype": [ "" ],
-                                                        "numinlets": 0
+                                                        "numinlets": 0,
+                                                        "numoutlets": 1
                                                     }
                                                 },
                                                 {
@@ -1430,10 +1444,10 @@
                                                         "maxclass": "newobj",
                                                         "text": "cycle",
                                                         "patching_rect": [ 203.0, 139.0, 36.0, 22.0 ],
-                                                        "numoutlets": 2,
                                                         "id": "obj-10",
                                                         "outlettype": [ "", "" ],
-                                                        "numinlets": 1
+                                                        "numinlets": 1,
+                                                        "numoutlets": 2
                                                     }
                                                 },
                                                 {
@@ -1441,10 +1455,10 @@
                                                         "maxclass": "newobj",
                                                         "text": "0.89",
                                                         "patching_rect": [ 192.0, 61.0, 32.0, 22.0 ],
-                                                        "numoutlets": 1,
                                                         "id": "obj-9",
                                                         "outlettype": [ "" ],
-                                                        "numinlets": 0
+                                                        "numinlets": 0,
+                                                        "numoutlets": 1
                                                     }
                                                 },
                                                 {
@@ -1452,10 +1466,10 @@
                                                         "maxclass": "newobj",
                                                         "text": "1.03",
                                                         "patching_rect": [ 246.0, 178.0, 32.0, 22.0 ],
-                                                        "numoutlets": 1,
                                                         "id": "obj-8",
                                                         "outlettype": [ "" ],
-                                                        "numinlets": 0
+                                                        "numinlets": 0,
+                                                        "numoutlets": 1
                                                     }
                                                 },
                                                 {
@@ -1463,10 +1477,10 @@
                                                         "maxclass": "newobj",
                                                         "text": "+",
                                                         "patching_rect": [ 192.0, 217.0, 30.0, 22.0 ],
-                                                        "numoutlets": 1,
                                                         "id": "obj-7",
                                                         "outlettype": [ "" ],
-                                                        "numinlets": 2
+                                                        "numinlets": 2,
+                                                        "numoutlets": 1
                                                     }
                                                 },
                                                 {
@@ -1474,10 +1488,10 @@
                                                         "maxclass": "newobj",
                                                         "text": "*",
                                                         "patching_rect": [ 192.0, 178.0, 30.0, 22.0 ],
-                                                        "numoutlets": 1,
                                                         "id": "obj-6",
                                                         "outlettype": [ "" ],
-                                                        "numinlets": 2
+                                                        "numinlets": 2,
+                                                        "numoutlets": 1
                                                     }
                                                 },
                                                 {
@@ -1485,24 +1499,53 @@
                                                         "maxclass": "newobj",
                                                         "text": "out 1",
                                                         "patching_rect": [ 192.0, 340.0, 35.0, 22.0 ],
-                                                        "numoutlets": 0,
                                                         "id": "obj-4",
-                                                        "numinlets": 1
+                                                        "numinlets": 1,
+                                                        "numoutlets": 0
                                                     }
                                                 }
                                             ],
                                             "lines": [
                                                 {
                                                     "patchline": {
-                                                        "source": [ "obj-19", 0 ],
-                                                        "destination": [ "obj-18", 0 ]
+                                                        "source": [ "obj-3", 0 ],
+                                                        "destination": [ "obj-13", 0 ]
                                                     }
                                                 },
                                                 {
                                                     "patchline": {
-                                                        "source": [ "obj-8", 0 ],
-                                                        "destination": [ "obj-7", 1 ],
-                                                        "order": 1
+                                                        "source": [ "obj-12", 0 ],
+                                                        "destination": [ "obj-5", 0 ]
+                                                    }
+                                                },
+                                                {
+                                                    "patchline": {
+                                                        "source": [ "obj-7", 0 ],
+                                                        "destination": [ "obj-4", 0 ]
+                                                    }
+                                                },
+                                                {
+                                                    "patchline": {
+                                                        "source": [ "obj-10", 0 ],
+                                                        "destination": [ "obj-6", 1 ]
+                                                    }
+                                                },
+                                                {
+                                                    "patchline": {
+                                                        "source": [ "obj-6", 0 ],
+                                                        "destination": [ "obj-7", 0 ]
+                                                    }
+                                                },
+                                                {
+                                                    "patchline": {
+                                                        "source": [ "obj-9", 0 ],
+                                                        "destination": [ "obj-6", 0 ]
+                                                    }
+                                                },
+                                                {
+                                                    "patchline": {
+                                                        "source": [ "obj-11", 0 ],
+                                                        "destination": [ "obj-10", 0 ]
                                                     }
                                                 },
                                                 {
@@ -1514,44 +1557,15 @@
                                                 },
                                                 {
                                                     "patchline": {
-                                                        "source": [ "obj-11", 0 ],
-                                                        "destination": [ "obj-10", 0 ]
+                                                        "source": [ "obj-8", 0 ],
+                                                        "destination": [ "obj-7", 1 ],
+                                                        "order": 1
                                                     }
                                                 },
                                                 {
                                                     "patchline": {
-                                                        "source": [ "obj-9", 0 ],
-                                                        "destination": [ "obj-6", 0 ]
-                                                    }
-                                                },
-                                                {
-                                                    "patchline": {
-                                                        "source": [ "obj-6", 0 ],
-                                                        "destination": [ "obj-7", 0 ]
-                                                    }
-                                                },
-                                                {
-                                                    "patchline": {
-                                                        "source": [ "obj-10", 0 ],
-                                                        "destination": [ "obj-6", 1 ]
-                                                    }
-                                                },
-                                                {
-                                                    "patchline": {
-                                                        "source": [ "obj-7", 0 ],
-                                                        "destination": [ "obj-4", 0 ]
-                                                    }
-                                                },
-                                                {
-                                                    "patchline": {
-                                                        "source": [ "obj-12", 0 ],
-                                                        "destination": [ "obj-5", 0 ]
-                                                    }
-                                                },
-                                                {
-                                                    "patchline": {
-                                                        "source": [ "obj-3", 0 ],
-                                                        "destination": [ "obj-13", 0 ]
+                                                        "source": [ "obj-19", 0 ],
+                                                        "destination": [ "obj-18", 0 ]
                                                     }
                                                 }
                                             ]
@@ -1564,7 +1578,7 @@
                                     "outlettype": [ "multichannelsignal", "multichannelsignal", "multichannelsignal", "multichannelsignal", "multichannelsignal" ],
                                     "patching_rect": [ 304.0, 340.0, 205.0, 23.0 ],
                                     "text": "mc.gen~ @title preset2 @chans 4",
-                                    "wrapper_uniquekey": "u930004173"
+                                    "wrapper_uniquekey": "u995002248"
                                 }
                             },
                             {
@@ -1786,31 +1800,31 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 2,
-                            "revision": 1,
+                            "minor": 3,
+                            "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
                         "classnamespace": "box",
-                        "rect": [ 55.0, 126.0, 802.0, 669.0 ],
+                        "rect": [ 0.0, 26.0, 802.0, 669.0 ],
                         "bglocked": 1,
                         "default_fontsize": 13.0,
                         "gridonopen": 2,
+                        "snaptopixelonopen": 1,
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [
                             {
                                 "box": {
-                                    "activebgcolor": [ 0.65, 0.675, 0.7, 1.0 ],
-                                    "activegridcolor": [ 0.6119762305329474, 0.6303627994116404, 0.6488824629219533, 1.0 ],
-                                    "activelinecolor": [ 0.15017656899675316, 0.3070829270469606, 0.48494811788450226, 1.0 ],
-                                    "bgcolor": [ 0.716, 0.733, 0.75, 1.0 ],
+                                    "activebgcolor": [ 0.15, 0.17, 0.22, 1.0 ],
+                                    "activegridcolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
+                                    "activelinecolor": [ 0.6189349783285454, 0.744701397656435, 0.9537501082553762, 1.0 ],
+                                    "bgcolor": [ 0.24, 0.26, 0.31, 1.0 ],
                                     "grid": 3,
-                                    "gridcolor": [ 0.6119762305329474, 0.6303627994116404, 0.6488824629219533, 1.0 ],
+                                    "gridcolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "horizonal_divisions": 8,
                                     "horizontal_divisions": 8,
                                     "id": "obj-10",
-                                    "linecolor": [ 0.6119762305329474, 0.6303627994116404, 0.6488824629219533, 1.0 ],
+                                    "linecolor": [ 0.18734464918766006, 0.20129428935446375, 0.23982421911245905, 1.0 ],
                                     "maxclass": "live.scope~",
                                     "numinlets": 2,
                                     "numoutlets": 1,
@@ -2123,14 +2137,14 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 2,
-                                            "revision": 1,
+                                            "minor": 3,
+                                            "revision": 0,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "dsp.gen",
                                         "rect": [ 723.0, 231.0, 600.0, 450.0 ],
-                                        "integercoordinates": 1,
+                                        "snaptopixelonopen": 1,
                                         "boxes": [
                                             {
                                                 "box": {
@@ -2539,8 +2553,8 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 2,
-                            "revision": 1,
+                            "minor": 3,
+                            "revision": 0,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -2549,8 +2563,8 @@
                         "bglocked": 1,
                         "default_fontsize": 13.0,
                         "gridonopen": 2,
+                        "snaptopixelonopen": 1,
                         "showontab": 1,
-                        "integercoordinates": 1,
                         "boxes": [
                             {
                                 "box": {

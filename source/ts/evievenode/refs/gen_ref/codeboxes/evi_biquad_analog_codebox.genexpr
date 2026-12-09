@@ -3,7 +3,7 @@ require("evi_biquads_union");
 require("evi_biquads_filters.genexpr");
 
 /*
-    filter  calculator                              	    parameters
+    filter  calculator                              	parameters
     0       bypass                                  	none
 	1		eviBiquadCoeffLowpassAnalog1				cutoff, Q
 	2 		eviBiquadCoeffLowpassAnalog2	(default)	cutoff, Q

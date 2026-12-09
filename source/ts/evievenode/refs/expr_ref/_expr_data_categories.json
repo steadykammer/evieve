@@ -27,6 +27,7 @@
     "evi_dynamics.genexpr": "Library",
     "evi_env.genexpr": "Library",
     "evi_lfo.genexpr": "Library",
+    "evi_midside_template.genexpr": "Library",
     "evi_polyblep.genexpr": "Library",
     "evi_polyblep_four.genexpr": "Library",
     "evi_polyblep_shapes.genexpr": "Library",

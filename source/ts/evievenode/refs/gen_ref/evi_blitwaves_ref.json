@@ -141,6 +141,10 @@
         {
             "name": "evi_morph_trap",
             "display": "evi_morph_trap"
+        },
+        {
+            "name": "evi_shaper",
+            "display": "evi_shaper"
         }
     ]
 }

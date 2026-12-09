@@ -50,7 +50,7 @@
             "name": "history",
             "arg": [
                 {
-                    "name": "reset",
+                    "name": "sreset",
                     "type": "int",
                     "units": "default: 1",
                     "optional": 1

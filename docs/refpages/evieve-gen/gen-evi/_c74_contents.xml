@@ -51,6 +51,7 @@
 <refpage name='evi_dbtoaapprox.maxref.xml'/>
 <refpage name='evi_detune.maxref.xml'/>
 <refpage name='evi_detune_wrap.maxref.xml'/>
+<refpage name='evi_ecurve.maxref.xml'/>
 <refpage name='evi_eq3.maxref.xml'/>
 <refpage name='evi_eq3_stereo.maxref.xml'/>
 <refpage name='evi_eq5.maxref.xml'/>
@@ -159,6 +160,7 @@
 <refpage name='evi_svfinputmix.maxref.xml'/>
 <refpage name='evi_svfsmooth.maxref.xml'/>
 <refpage name='evi_svfsynth.maxref.xml'/>
+<refpage name='evi_swan_basic.maxref.xml'/>
 <refpage name='evi_swan_options.maxref.xml'/>
 <refpage name='evi_teeth.maxref.xml'/>
 <refpage name='evi_thirian_allpass.maxref.xml'/>
