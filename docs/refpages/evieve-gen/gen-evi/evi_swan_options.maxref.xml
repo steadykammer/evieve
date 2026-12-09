@@ -10,7 +10,7 @@
                  <br />
         evi_swan_options is also available in MSP as: <o>evi.swan~</o>. <br />
          <br />
-	    Miller Puckette's famous 'Switch and Ramp' de-clicking algorithm, implemented with various options for different use cases. <br />
+	    Miller Puckette's 'Switch and Ramp' de-clicking algorithm, implemented with various options for different use cases. See <o>evi_swan_basic</o>.gendsp for a simpler and cheaper version. <br />
     </description>
     <methodlist />
     <constructorlist>
@@ -84,6 +84,7 @@
         <metadata name='tag'>GenDsp</metadata>
     </metadatalist>
     <seealsolist>
+        <seealso name='evi_swan_basic' display='evi_swan_basic' type='genrefpage' />
         <seealso name='evi_phasor0' display='evi_phasor0' type='genrefpage' />
         <seealso name='evi_ramp0' display='evi_ramp0' type='genrefpage' />
         <seealso name='evi_randy' display='evi_randy' type='genrefpage' />

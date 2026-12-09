@@ -1,0 +1,126 @@
+{
+    "description": "Simple generic mid/side processing template utility. This is for copy/pasting into a gen~ codebox, not for require(). It provides a basic structure for performing Mid/Side processing with optional 'width' and 'balance' controls.",
+    "requires": [],
+    "functions": [
+        {
+            "document": true,
+            "digest": "Input normalised 0..1 control ('width' or 'balance') and return two linear amplitudes for the 'midSideProcess()' function. Can be entirely param rate.",
+            "name": "ctrlProcess",
+            "inputs": [
+                {
+                    "id": 1,
+                    "kind": "input",
+                    "name": "ctrl",
+                    "digest": "Normalised 0..1, width or balance"
+                }
+            ],
+            "returns": [
+                {
+                    "id": 1,
+                    "name": "Unipolar",
+                    "digest": "Linear amplitude 1"
+                },
+                {
+                    "id": 2,
+                    "name": "Bipolar",
+                    "digest": "Linear amplitude 2"
+                }
+            ]
+        },
+        {
+            "document": true,
+            "digest": "Mid/Side or Left/Right processing of input signals",
+            "name": "midSideProcess",
+            "inputs": [
+                {
+                    "id": 1,
+                    "kind": "input",
+                    "name": "leftmid",
+                    "digest": "Input Left or Mid signal"
+                },
+                {
+                    "id": 2,
+                    "kind": "input",
+                    "name": "rightside",
+                    "digest": "Input Right or Side signal"
+                },
+                {
+                    "id": 3,
+                    "kind": "input",
+                    "name": "unipolar",
+                    "digest": "Linear amplitude 1"
+                },
+                {
+                    "id": 4,
+                    "kind": "input",
+                    "name": "bipolar",
+                    "digest": "Linear amplitude 2"
+                }
+            ],
+            "returns": [
+                {
+                    "id": 1,
+                    "name": "midleft",
+                    "digest": "Return Left or Mid signal"
+                },
+                {
+                    "id": 2,
+                    "name": "sideright",
+                    "digest": "Return Right or Side signal"
+                }
+            ]
+        },
+        {
+            "document": true,
+            "digest": "Mid/Side or Left/Right processing of input signals with linear amplitudes as Params with defaults",
+            "name": "midSideProcessParam",
+            "inputs": [
+                {
+                    "id": 1,
+                    "kind": "input",
+                    "name": "leftmid",
+                    "digest": "Input Left or Mid signal"
+                },
+                {
+                    "id": 2,
+                    "kind": "input",
+                    "name": "rightside",
+                    "digest": "Input Right or Side signal"
+                },
+                {
+                    "id": 3,
+                    "kind": "param",
+                    "name": "unipolar",
+                    "default": 0.5,
+                    "type": "float",
+                    "digest": "Linear amplitude 1"
+                },
+                {
+                    "id": 4,
+                    "kind": "param",
+                    "name": "bipolar",
+                    "default": 0.707107,
+                    "type": "float",
+                    "digest": "Linear amplitude 2"
+                }
+            ],
+            "returns": [
+                {
+                    "id": 1,
+                    "name": "midleft",
+                    "digest": "Return Left or Mid signal"
+                },
+                {
+                    "id": 2,
+                    "name": "sideright",
+                    "digest": "Return Right or Side signal"
+                }
+            ]
+        }
+    ],
+    "seealso": [
+        "evi_utilities",
+        "evi_crossovers",
+        "evi_rcfilters"
+    ]
+}

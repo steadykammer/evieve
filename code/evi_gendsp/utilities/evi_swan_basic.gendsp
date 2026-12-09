@@ -1,0 +1,102 @@
+{
+    "patcher": {
+        "fileversion": 1,
+        "appversion": {
+            "major": 9,
+            "minor": 2,
+            "revision": 2,
+            "architecture": "x64",
+            "modernui": 1
+        },
+        "classnamespace": "dsp.gen",
+        "rect": [ 275.0, 93.0, 811.0, 481.0 ],
+        "gridonopen": 2,
+        "subpatcher_template": "sub",
+        "boxes": [
+            {
+                "box": {
+                    "id": "obj-5",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 662.0, 434.0, 113.0, 22.0 ],
+                    "text": "out 2 (signal) Ramp"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-1",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 49.0, 19.0, 158.0, 22.0 ],
+                    "text": "in 1 (signal) Input to de-click"
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-2",
+                    "maxclass": "newobj",
+                    "numinlets": 0,
+                    "numoutlets": 1,
+                    "outlettype": [ "" ],
+                    "patching_rect": [ 662.0, 19.0, 141.0, 22.0 ],
+                    "text": "in 2 (signal) Sync Trigger"
+                }
+            },
+            {
+                "box": {
+                    "code": "\r\n// 'switch & ramp' basic linear version,\r\n// @see 'evi_swan_options.gendsp' for more options\r\n\r\n\r\nHistory ramp(0);\r\n\r\nParam   time(240, min=1, max=samplerate*0.25); // ramp time in samples\r\n\r\nx = in1;\r\ntrig = delta(in2) < 0;\r\nlatchedin = latch(delta(x), trig);\r\n\r\nramp = maximum((trig ? 1 : (ramp-1/time)), 0);\r\nramped = (latchedin * ramp);\r\n\r\nout1 = (x - ramped);\r\nout2 = ramped;\r\n\r\n",
+                    "fontface": 0,
+                    "fontname": "<Monospaced>",
+                    "fontsize": 12.0,
+                    "id": "obj-3",
+                    "maxclass": "codebox",
+                    "numinlets": 2,
+                    "numoutlets": 2,
+                    "outlettype": [ "", "" ],
+                    "patching_rect": [ 49.0, 58.0, 632.0, 359.0 ]
+                }
+            },
+            {
+                "box": {
+                    "id": "obj-4",
+                    "maxclass": "newobj",
+                    "numinlets": 1,
+                    "numoutlets": 0,
+                    "patching_rect": [ 49.0, 434.0, 175.0, 22.0 ],
+                    "text": "out 1 (signal) de-clicked Output"
+                }
+            }
+        ],
+        "lines": [
+            {
+                "patchline": {
+                    "destination": [ "obj-3", 0 ],
+                    "source": [ "obj-1", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-3", 1 ],
+                    "source": [ "obj-2", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-4", 0 ],
+                    "source": [ "obj-3", 0 ]
+                }
+            },
+            {
+                "patchline": {
+                    "destination": [ "obj-5", 0 ],
+                    "source": [ "obj-3", 1 ]
+                }
+            }
+        ],
+        "autosave": 0,
+        "toolbaradditions": [ "evieve" ]
+    }
+}

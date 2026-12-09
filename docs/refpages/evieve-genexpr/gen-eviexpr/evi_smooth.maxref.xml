@@ -565,6 +565,32 @@
 
       </description>
     </entry>
+    <entry name="wCurve ( )">
+      <description>
+        'w' stands for 'Wakefield', as in this is an original piece of code by Graham Wakefield, taken from the gen~ examples folder, but as a reusable object, evieve adds some approximations and a proper initialisation method. This is similar to (but not the same as) MSP [curve~] and 'eviCurve()', as it uses the 'scale()' curvature rather than the [curve~] curvature, but it is much cheaper, and maintains exact ramp destination capability. For a 'better' curvature see 'eCurve()' in this file. <br />
+        <br />
+        <b>In 1</b>: type=<i>input</i>: target, <i>Destination value</i> <br />
+        <b>In 2</b>: type=<i>input</i>: duration, <i>Ramp time in SAMPLES</i> <br />
+        <b>In 3</b>: type=<i>input</i>: curvature, <i>Ramp power -1..1, 0&#x3D;&#x3D;linear</i> <br />
+
+        <b>Return 1</b>: Ramp, <i>Output ramp, or target value if ramp is complete</i> <br />
+        <b>Return 2</b>: Notify, <i>1 When Ramp Reaches Destination (0 During Ramp)</i> <br />
+
+      </description>
+    </entry>
+    <entry name="eCurve ( )">
+      <description>
+        Like 'wCurve()', but with a 'better' true exponential curvature, closer to the MSP [curve~] curve (and 'eviCurve()') but still not identical. Exact destination ramp. Also available as the [evi_ecurve] .gendsp abstraction. <br />
+        <br />
+        <b>In 1</b>: type=<i>input</i>: target, <i>Destination value</i> <br />
+        <b>In 2</b>: type=<i>input</i>: duration, <i>Ramp time in SAMPLES</i> <br />
+        <b>In 3</b>: type=<i>input</i>: curvature, <i>Ramp curvature -1..1, 0&#x3D;&#x3D;linear</i> <br />
+
+        <b>Return 1</b>: Ramp, <i>Output ramp, or target value if ramp is complete</i> <br />
+        <b>Return 2</b>: Notify, <i>1 When Ramp Reaches Destination (0 During Ramp)</i> <br />
+
+      </description>
+    </entry>
     <entry name="likeAvactrol ( )">
       <description>
         A digital model of a vactrol filter, quasi 'analog' in behaviour <br />

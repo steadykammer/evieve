@@ -26,7 +26,7 @@
         </geninlet>
         <geninlet name='ramp' type='float' optional='1'>
             <digest>
-                Time in SAMPLES. Amount of time the value takes to reach it&#x27;s destination. evi_curve reaches it&#x27;s destination exactly in this time.
+                Time in SAMPLES @min 0. Amount of time the value takes to reach it&#x27;s destination. evi_curve reaches it&#x27;s destination exactly in this time.
             </digest>
         </geninlet>
         <geninlet name='curve' type='float' optional='1'>
@@ -47,6 +47,7 @@
         <seealso name='evi_expsmooth' display='evi_expsmooth' type='genrefpage' />
         <seealso name='evi_lagsmooth' display='evi_lagsmooth' type='genrefpage' />
         <seealso name='evi_cfsmooth' display='evi_cfsmooth' type='genrefpage' />
+        <seealso name='evi_ecurve' display='evi_ecurve' type='genrefpage' />
         <seealso name='evi_line' display='evi_line' type='genrefpage' />
         <seealso name='evi_sline' display='evi_sline' type='genrefpage' />
         <seealso name='evi_rampsmooth' display='evi_rampsmooth' type='genrefpage' />

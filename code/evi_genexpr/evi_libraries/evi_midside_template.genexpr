@@ -1,0 +1,55 @@
+
+// simple generic mid/side processing template utility
+// this is for copy/pasting into a gen~ codebox, not for require()
+
+// ctrl must be default 0.5, must be clipped 0..1
+ctrlProcess(ctrl)
+{
+    ctrlleftmid = 1 - ctrl;
+    ctrlrightside = sqrt(ctrl);
+    return ctrlleftmid, ctrlrightside;
+}
+
+// unipolar/bipolar must be default 0.5/sqrt1_2, must be clipped 0..1
+midSideProcess(leftmid, rightside, unipolar, bipolar)
+{
+    midleft = (leftmid * unipolar) + (rightside * unipolar);
+    sideright = (leftmid * bipolar) - (rightside * bipolar);
+    return midleft, sideright;
+}
+
+// unipolar/bipolar must be clipped 0..1
+midSideProcessParam(leftmid, rightside, unipolar=0.5, bipolar=0.707107)
+{
+    midleft = (leftmid * unipolar) + (rightside * unipolar);
+    sideright = (leftmid * bipolar) - (rightside * bipolar);
+    return midleft, sideright;
+}
+
+// optional, defaults are for standard mid/side processing
+Param   width(0.5, min=0, max=1);
+Param   balance(0.5, min=0, max=1);
+
+// param rate...
+
+widthleft, widthright = ctrlProcess(width);
+balancemid, balanceside = ctrlProcess(balance);
+
+// audio rate...
+
+// smoothing of ctrls returns would go here if used
+
+// left/right are in1/in2
+processMid, processSide = midSideProcess(in1, in2, widthleft, widthright);
+// if not using width you could just use 'midSideProcessParam(in1, in2)'
+
+
+//
+// now do your processing with processMid/processSide
+//
+
+
+// now return left/right
+out1, out2 = midSideProcess(processMid, processSide, balancemid, balanceside);
+// if not using balance you could just use 'midSideProcessParam(processMid, processSide)'
+

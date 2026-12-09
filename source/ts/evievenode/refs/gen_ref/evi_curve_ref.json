@@ -24,7 +24,7 @@
             "name": "ramp",
             "type": "float",
             "optional": 1,
-            "digestauto": "Time in SAMPLES",
+            "digestauto": "Time in SAMPLES @min 0",
             "digest": "Amount of time the value takes to reach it's destination. evi_curve reaches it's destination exactly in this time."
         },
         {
@@ -71,6 +71,10 @@
         {
             "name": "evi_cfsmooth",
             "display": "evi_cfsmooth"
+        },
+        {
+            "name": "evi_ecurve",
+            "display": "evi_ecurve"
         },
         {
             "name": "evi_line",

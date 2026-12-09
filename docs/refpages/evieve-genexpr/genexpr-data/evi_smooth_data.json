@@ -2010,6 +2010,80 @@
             ]
         },
         {
+            "document": true,
+            "digest": "'w' stands for 'Wakefield', as in this is an original piece of code by Graham Wakefield, taken from the gen~ examples folder, but as a reusable object, evieve adds some approximations and a proper initialisation method. This is similar to (but not the same as) MSP [curve~] and 'eviCurve()', as it uses the 'scale()' curvature rather than the [curve~] curvature, but it is much cheaper, and maintains exact ramp destination capability. For a 'better' curvature see 'eCurve()' in this file.",
+            "name": "wCurve",
+            "inputs": [
+                {
+                    "id": 1,
+                    "kind": "input",
+                    "name": "target",
+                    "digest": "Destination value"
+                },
+                {
+                    "id": 2,
+                    "kind": "input",
+                    "name": "duration",
+                    "digest": "Ramp time in SAMPLES"
+                },
+                {
+                    "id": 3,
+                    "kind": "input",
+                    "name": "curvature",
+                    "digest": "Ramp power -1..1, 0==linear"
+                }
+            ],
+            "returns": [
+                {
+                    "id": 1,
+                    "name": "Ramp",
+                    "digest": "Output ramp, or target value if ramp is complete"
+                },
+                {
+                    "id": 2,
+                    "name": "Notify",
+                    "digest": "1 When Ramp Reaches Destination (0 During Ramp)"
+                }
+            ]
+        },
+        {
+            "document": true,
+            "digest": "Like 'wCurve()', but with a 'better' true exponential curvature, closer to the MSP [curve~] curve (and 'eviCurve()') but still not identical. Exact destination ramp. Also available as the [evi_ecurve] .gendsp abstraction.",
+            "name": "eCurve",
+            "inputs": [
+                {
+                    "id": 1,
+                    "kind": "input",
+                    "name": "target",
+                    "digest": "Destination value"
+                },
+                {
+                    "id": 2,
+                    "kind": "input",
+                    "name": "duration",
+                    "digest": "Ramp time in SAMPLES"
+                },
+                {
+                    "id": 3,
+                    "kind": "input",
+                    "name": "curvature",
+                    "digest": "Ramp curvature -1..1, 0==linear"
+                }
+            ],
+            "returns": [
+                {
+                    "id": 1,
+                    "name": "Ramp",
+                    "digest": "Output ramp, or target value if ramp is complete"
+                },
+                {
+                    "id": 2,
+                    "name": "Notify",
+                    "digest": "1 When Ramp Reaches Destination (0 During Ramp)"
+                }
+            ]
+        },
+        {
             "document": false,
             "digest": "Use native 'slide()' instead",
             "name": "eviSlide",

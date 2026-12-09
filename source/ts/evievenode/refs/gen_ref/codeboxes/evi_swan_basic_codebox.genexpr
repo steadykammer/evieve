@@ -1,0 +1,19 @@
+
+// 'switch & ramp' basic linear version,
+// @see 'evi_swan_options.gendsp' for more options
+
+
+History ramp(0);
+
+Param   time(240, min=1, max=samplerate*0.25); // ramp time in samples
+
+x = in1;
+trig = delta(in2) < 0;
+latchedin = latch(delta(x), trig);
+
+ramp = maximum((trig ? 1 : (ramp-1/time)), 0);
+ramped = (latchedin * ramp);
+
+out1 = (x - ramped);
+out2 = ramped;
+

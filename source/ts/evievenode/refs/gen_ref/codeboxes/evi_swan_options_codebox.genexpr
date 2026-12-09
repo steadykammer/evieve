@@ -1,5 +1,6 @@
 
 // 'switch & ramp' with options, overexpensive evieve style
+// @see 'evi_swan_basic.gendsp' for a more sensible and cheaper version
 
 quartParOneApprox(modphase)
 {

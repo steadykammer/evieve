@@ -1293,6 +1293,28 @@
                 "auto": false
             }
         },
+        "evi_ecurve.gendsp": {
+            "define": {
+                "object": false,
+                "msp": "",
+                "mcwrapper": false
+            },
+            "ref": {
+                "gen": true,
+                "msp": false
+            },
+            "helpfile": {
+                "msp": false,
+                "gentab": false,
+                "genexprtab": false,
+                "areaonly": false,
+                "areas": []
+            },
+            "db": {
+                "browser": false,
+                "auto": false
+            }
+        },
         "evi_eq3_stereo.gendsp": {
             "define": {
                 "object": true,
@@ -4231,6 +4253,28 @@
             "db": {
                 "browser": true,
                 "auto": true
+            }
+        },
+        "evi_swan_basic.gendsp": {
+            "define": {
+                "object": true,
+                "msp": "evi.swan.basic~",
+                "mcwrapper": true
+            },
+            "ref": {
+                "gen": true,
+                "msp": false
+            },
+            "helpfile": {
+                "msp": false,
+                "gentab": false,
+                "genexprtab": false,
+                "areaonly": false,
+                "areas": []
+            },
+            "db": {
+                "browser": false,
+                "auto": false
             }
         },
         "evi_swan_options.gendsp": {

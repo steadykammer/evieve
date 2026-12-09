@@ -1,0 +1,723 @@
+{
+    "type": "TranslationUnit",
+    "commands": [],
+    "functions": [
+        {
+            "type": "FunctionDeclaration",
+            "id": {
+                "type": "Identifier",
+                "name": "ctrlProcess",
+                "raw": "ctrlProcess"
+            },
+            "params": [
+                {
+                    "type": "Identifier",
+                    "name": "ctrl",
+                    "raw": "ctrl"
+                }
+            ],
+            "defaults": [
+                null
+            ],
+            "decls": [],
+            "body": {
+                "type": "BlockStatement",
+                "body": [
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "ctrlleftmid",
+                                "raw": "ctrlleftmid"
+                            },
+                            "right": {
+                                "type": "BinaryExpression",
+                                "operator": "-",
+                                "left": {
+                                    "type": "Literal",
+                                    "value": 1,
+                                    "raw": "1",
+                                    "gen_kind": "integer"
+                                },
+                                "right": {
+                                    "type": "Identifier",
+                                    "name": "ctrl",
+                                    "raw": "ctrl"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "ctrlrightside",
+                                "raw": "ctrlrightside"
+                            },
+                            "right": {
+                                "type": "CallExpression",
+                                "arguments": [
+                                    {
+                                        "type": "Identifier",
+                                        "name": "ctrl",
+                                        "raw": "ctrl"
+                                    }
+                                ],
+                                "callee": {
+                                    "type": "Identifier",
+                                    "name": "sqrt",
+                                    "raw": "sqrt"
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ReturnStatement",
+                        "argument": {
+                            "type": "ArrayExpression",
+                            "elements": [
+                                {
+                                    "type": "Identifier",
+                                    "name": "ctrlleftmid",
+                                    "raw": "ctrlleftmid"
+                                },
+                                {
+                                    "type": "Identifier",
+                                    "name": "ctrlrightside",
+                                    "raw": "ctrlrightside"
+                                }
+                            ]
+                        },
+                        "isjump": true
+                    }
+                ]
+            },
+            "generator": false,
+            "expression": false
+        },
+        {
+            "type": "FunctionDeclaration",
+            "id": {
+                "type": "Identifier",
+                "name": "midSideProcess",
+                "raw": "midSideProcess"
+            },
+            "params": [
+                {
+                    "type": "Identifier",
+                    "name": "leftmid",
+                    "raw": "leftmid"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "rightside",
+                    "raw": "rightside"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "unipolar",
+                    "raw": "unipolar"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "bipolar",
+                    "raw": "bipolar"
+                }
+            ],
+            "defaults": [
+                null,
+                null,
+                null,
+                null
+            ],
+            "decls": [],
+            "body": {
+                "type": "BlockStatement",
+                "body": [
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "midleft",
+                                "raw": "midleft"
+                            },
+                            "right": {
+                                "type": "BinaryExpression",
+                                "operator": "+",
+                                "left": {
+                                    "type": "BinaryExpression",
+                                    "operator": "*",
+                                    "left": {
+                                        "type": "Identifier",
+                                        "name": "leftmid",
+                                        "raw": "leftmid"
+                                    },
+                                    "right": {
+                                        "type": "Identifier",
+                                        "name": "unipolar",
+                                        "raw": "unipolar"
+                                    }
+                                },
+                                "right": {
+                                    "type": "BinaryExpression",
+                                    "operator": "*",
+                                    "left": {
+                                        "type": "Identifier",
+                                        "name": "rightside",
+                                        "raw": "rightside"
+                                    },
+                                    "right": {
+                                        "type": "Identifier",
+                                        "name": "unipolar",
+                                        "raw": "unipolar"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "sideright",
+                                "raw": "sideright"
+                            },
+                            "right": {
+                                "type": "BinaryExpression",
+                                "operator": "-",
+                                "left": {
+                                    "type": "BinaryExpression",
+                                    "operator": "*",
+                                    "left": {
+                                        "type": "Identifier",
+                                        "name": "leftmid",
+                                        "raw": "leftmid"
+                                    },
+                                    "right": {
+                                        "type": "Identifier",
+                                        "name": "bipolar",
+                                        "raw": "bipolar"
+                                    }
+                                },
+                                "right": {
+                                    "type": "BinaryExpression",
+                                    "operator": "*",
+                                    "left": {
+                                        "type": "Identifier",
+                                        "name": "rightside",
+                                        "raw": "rightside"
+                                    },
+                                    "right": {
+                                        "type": "Identifier",
+                                        "name": "bipolar",
+                                        "raw": "bipolar"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ReturnStatement",
+                        "argument": {
+                            "type": "ArrayExpression",
+                            "elements": [
+                                {
+                                    "type": "Identifier",
+                                    "name": "midleft",
+                                    "raw": "midleft"
+                                },
+                                {
+                                    "type": "Identifier",
+                                    "name": "sideright",
+                                    "raw": "sideright"
+                                }
+                            ]
+                        },
+                        "isjump": true
+                    }
+                ]
+            },
+            "generator": false,
+            "expression": false
+        },
+        {
+            "type": "FunctionDeclaration",
+            "id": {
+                "type": "Identifier",
+                "name": "midSideProcessParam",
+                "raw": "midSideProcessParam"
+            },
+            "params": [
+                {
+                    "type": "Identifier",
+                    "name": "leftmid",
+                    "raw": "leftmid"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "rightside",
+                    "raw": "rightside"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "unipolar",
+                    "raw": "unipolar"
+                },
+                {
+                    "type": "Identifier",
+                    "name": "bipolar",
+                    "raw": "bipolar"
+                }
+            ],
+            "defaults": [
+                null,
+                null,
+                {
+                    "type": "Literal",
+                    "value": 0.5,
+                    "raw": "0.5",
+                    "gen_kind": "float"
+                },
+                {
+                    "type": "Literal",
+                    "value": 0.707107,
+                    "raw": "0.707107",
+                    "gen_kind": "float"
+                }
+            ],
+            "decls": [],
+            "body": {
+                "type": "BlockStatement",
+                "body": [
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "midleft",
+                                "raw": "midleft"
+                            },
+                            "right": {
+                                "type": "BinaryExpression",
+                                "operator": "+",
+                                "left": {
+                                    "type": "BinaryExpression",
+                                    "operator": "*",
+                                    "left": {
+                                        "type": "Identifier",
+                                        "name": "leftmid",
+                                        "raw": "leftmid"
+                                    },
+                                    "right": {
+                                        "type": "Identifier",
+                                        "name": "unipolar",
+                                        "raw": "unipolar"
+                                    }
+                                },
+                                "right": {
+                                    "type": "BinaryExpression",
+                                    "operator": "*",
+                                    "left": {
+                                        "type": "Identifier",
+                                        "name": "rightside",
+                                        "raw": "rightside"
+                                    },
+                                    "right": {
+                                        "type": "Identifier",
+                                        "name": "unipolar",
+                                        "raw": "unipolar"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ExpressionStatement",
+                        "expression": {
+                            "type": "AssignmentExpression",
+                            "operator": "=",
+                            "left": {
+                                "type": "Identifier",
+                                "name": "sideright",
+                                "raw": "sideright"
+                            },
+                            "right": {
+                                "type": "BinaryExpression",
+                                "operator": "-",
+                                "left": {
+                                    "type": "BinaryExpression",
+                                    "operator": "*",
+                                    "left": {
+                                        "type": "Identifier",
+                                        "name": "leftmid",
+                                        "raw": "leftmid"
+                                    },
+                                    "right": {
+                                        "type": "Identifier",
+                                        "name": "bipolar",
+                                        "raw": "bipolar"
+                                    }
+                                },
+                                "right": {
+                                    "type": "BinaryExpression",
+                                    "operator": "*",
+                                    "left": {
+                                        "type": "Identifier",
+                                        "name": "rightside",
+                                        "raw": "rightside"
+                                    },
+                                    "right": {
+                                        "type": "Identifier",
+                                        "name": "bipolar",
+                                        "raw": "bipolar"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    {
+                        "type": "ReturnStatement",
+                        "argument": {
+                            "type": "ArrayExpression",
+                            "elements": [
+                                {
+                                    "type": "Identifier",
+                                    "name": "midleft",
+                                    "raw": "midleft"
+                                },
+                                {
+                                    "type": "Identifier",
+                                    "name": "sideright",
+                                    "raw": "sideright"
+                                }
+                            ]
+                        },
+                        "isjump": true
+                    }
+                ]
+            },
+            "generator": false,
+            "expression": false
+        }
+    ],
+    "decls": [
+        {
+            "type": "VariableDeclaration",
+            "kind": "let",
+            "declarations": [
+                {
+                    "type": "VariableDeclarator",
+                    "id": {
+                        "type": "Identifier",
+                        "name": "width",
+                        "raw": "width"
+                    },
+                    "init": {
+                        "type": "NewExpression",
+                        "callee": {
+                            "type": "Identifier",
+                            "name": "Param",
+                            "raw": "Param"
+                        },
+                        "arguments": [
+                            {
+                                "type": "Literal",
+                                "value": 0.5,
+                                "raw": "0.5",
+                                "gen_kind": "float"
+                            },
+                            {
+                                "type": "AssignmentExpression",
+                                "operator": "=",
+                                "left": {
+                                    "type": "Identifier",
+                                    "name": "min",
+                                    "raw": "min"
+                                },
+                                "right": {
+                                    "type": "Literal",
+                                    "value": 0,
+                                    "raw": "0",
+                                    "gen_kind": "integer"
+                                },
+                                "gen_kind": "attribute"
+                            },
+                            {
+                                "type": "AssignmentExpression",
+                                "operator": "=",
+                                "left": {
+                                    "type": "Identifier",
+                                    "name": "max",
+                                    "raw": "max"
+                                },
+                                "right": {
+                                    "type": "Literal",
+                                    "value": 1,
+                                    "raw": "1",
+                                    "gen_kind": "integer"
+                                },
+                                "gen_kind": "attribute"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "type": "VariableDeclaration",
+            "kind": "let",
+            "declarations": [
+                {
+                    "type": "VariableDeclarator",
+                    "id": {
+                        "type": "Identifier",
+                        "name": "balance",
+                        "raw": "balance"
+                    },
+                    "init": {
+                        "type": "NewExpression",
+                        "callee": {
+                            "type": "Identifier",
+                            "name": "Param",
+                            "raw": "Param"
+                        },
+                        "arguments": [
+                            {
+                                "type": "Literal",
+                                "value": 0.5,
+                                "raw": "0.5",
+                                "gen_kind": "float"
+                            },
+                            {
+                                "type": "AssignmentExpression",
+                                "operator": "=",
+                                "left": {
+                                    "type": "Identifier",
+                                    "name": "min",
+                                    "raw": "min"
+                                },
+                                "right": {
+                                    "type": "Literal",
+                                    "value": 0,
+                                    "raw": "0",
+                                    "gen_kind": "integer"
+                                },
+                                "gen_kind": "attribute"
+                            },
+                            {
+                                "type": "AssignmentExpression",
+                                "operator": "=",
+                                "left": {
+                                    "type": "Identifier",
+                                    "name": "max",
+                                    "raw": "max"
+                                },
+                                "right": {
+                                    "type": "Literal",
+                                    "value": 1,
+                                    "raw": "1",
+                                    "gen_kind": "integer"
+                                },
+                                "gen_kind": "attribute"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ],
+    "body": [
+        {
+            "type": "ExpressionStatement",
+            "expression": {
+                "type": "AssignmentExpression",
+                "operator": "=",
+                "left": {
+                    "type": "ArrayPattern",
+                    "elements": [
+                        {
+                            "type": "Identifier",
+                            "name": "widthleft",
+                            "raw": "widthleft"
+                        },
+                        {
+                            "type": "Identifier",
+                            "name": "widthright",
+                            "raw": "widthright"
+                        }
+                    ]
+                },
+                "right": {
+                    "type": "CallExpression",
+                    "arguments": [
+                        {
+                            "type": "Identifier",
+                            "name": "width",
+                            "raw": "width"
+                        }
+                    ],
+                    "callee": {
+                        "type": "Identifier",
+                        "name": "ctrlProcess",
+                        "raw": "ctrlProcess"
+                    }
+                }
+            }
+        },
+        {
+            "type": "ExpressionStatement",
+            "expression": {
+                "type": "AssignmentExpression",
+                "operator": "=",
+                "left": {
+                    "type": "ArrayPattern",
+                    "elements": [
+                        {
+                            "type": "Identifier",
+                            "name": "balancemid",
+                            "raw": "balancemid"
+                        },
+                        {
+                            "type": "Identifier",
+                            "name": "balanceside",
+                            "raw": "balanceside"
+                        }
+                    ]
+                },
+                "right": {
+                    "type": "CallExpression",
+                    "arguments": [
+                        {
+                            "type": "Identifier",
+                            "name": "balance",
+                            "raw": "balance"
+                        }
+                    ],
+                    "callee": {
+                        "type": "Identifier",
+                        "name": "ctrlProcess",
+                        "raw": "ctrlProcess"
+                    }
+                }
+            }
+        },
+        {
+            "type": "ExpressionStatement",
+            "expression": {
+                "type": "AssignmentExpression",
+                "operator": "=",
+                "left": {
+                    "type": "ArrayPattern",
+                    "elements": [
+                        {
+                            "type": "Identifier",
+                            "name": "processMid",
+                            "raw": "processMid"
+                        },
+                        {
+                            "type": "Identifier",
+                            "name": "processSide",
+                            "raw": "processSide"
+                        }
+                    ]
+                },
+                "right": {
+                    "type": "CallExpression",
+                    "arguments": [
+                        {
+                            "type": "Identifier",
+                            "name": "in1",
+                            "raw": "in1"
+                        },
+                        {
+                            "type": "Identifier",
+                            "name": "in2",
+                            "raw": "in2"
+                        },
+                        {
+                            "type": "Identifier",
+                            "name": "widthleft",
+                            "raw": "widthleft"
+                        },
+                        {
+                            "type": "Identifier",
+                            "name": "widthright",
+                            "raw": "widthright"
+                        }
+                    ],
+                    "callee": {
+                        "type": "Identifier",
+                        "name": "midSideProcess",
+                        "raw": "midSideProcess"
+                    }
+                }
+            }
+        },
+        {
+            "type": "ExpressionStatement",
+            "expression": {
+                "type": "AssignmentExpression",
+                "operator": "=",
+                "left": {
+                    "type": "ArrayPattern",
+                    "elements": [
+                        {
+                            "type": "Identifier",
+                            "name": "out1",
+                            "raw": "out1"
+                        },
+                        {
+                            "type": "Identifier",
+                            "name": "out2",
+                            "raw": "out2"
+                        }
+                    ]
+                },
+                "right": {
+                    "type": "CallExpression",
+                    "arguments": [
+                        {
+                            "type": "Identifier",
+                            "name": "processMid",
+                            "raw": "processMid"
+                        },
+                        {
+                            "type": "Identifier",
+                            "name": "processSide",
+                            "raw": "processSide"
+                        },
+                        {
+                            "type": "Identifier",
+                            "name": "balancemid",
+                            "raw": "balancemid"
+                        },
+                        {
+                            "type": "Identifier",
+                            "name": "balanceside",
+                            "raw": "balanceside"
+                        }
+                    ],
+                    "callee": {
+                        "type": "Identifier",
+                        "name": "midSideProcess",
+                        "raw": "midSideProcess"
+                    }
+                }
+            }
+        }
+    ]
+}

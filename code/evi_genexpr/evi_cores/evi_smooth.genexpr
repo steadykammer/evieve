@@ -32,9 +32,9 @@ stepsmooth(x, y, a)	// in x, in y, interp 0..1
 	return step * step * (3 - (2 * step));
 }
 
-// like Faust [smooth], like 'expsmooth()' without 'tauA()' time compensation
-// not useful in most circumstances
-polesmooth(x, s)	// x = value			// s = smoothing amount, pole range, e.g. 0.999
+// like Faust [smooth], like evieve 'expsmooth()' without 'tauA()' time compensation
+// not useful in most circumstances, this innaccurate solution (setting the pole) seems to be what most people do in gen~
+polesmooth(x, s)	// x = value			// s = smoothing amount as pole range, e.g. 0.999
 {
 	History y0(0);
 	y1 = (s * y0) + (x * (1 - s));
@@ -750,6 +750,39 @@ eviCurve(target, duration, curvature)		// target, duration in samples, curvature
 	init = 0;
 	return value, notify;
 }
+
+// 'w' stands for 'Wakefield', as in this is an original piece
+// of code by Graham Wakefield, taken from the gen~ examples folder.
+// I wanted it as a reusable object, evieve adds some approximations
+// and a proper initialisation method.
+// this is similar to (but not the same as) MSP [curve~], as it uses
+// the 'scale()' curvature rather than the [curve~] curvature, but it
+// is much cheaper, and maintains exact ramp destination capability.
+wCurve(target, duration, curvature) // duration in samples, curvature -1..1
+{
+	History val(0), init(1);
+    trigger	= change(target);
+    ramp	= clamp(accum((1 / latch(duration, trigger)), trigger, resetmode="pre"), 0, 1);
+    curve 	= scale(ramp, 0, 1, latch((val + (target * init)), trigger), latch(target, trigger), latch(expP(curvature), trigger));
+    val 	= curve;
+	init	= 0;
+	return  curve, (ramp == 1);
+}
+
+// like 'wCurve()' above, but with a 'better' true exponential curvature,
+// closer to the MSP [curve~] curve (but still not identical).
+eCurve(target, duration, curvature) // duration in samples, curvature -1..1
+{
+	History val(0), init(1);
+    trigger	= change(target);
+    ramp	= clamp(accum((1 / latch(duration, trigger)), trigger, resetmode="pre"), 0, 1);
+    curve   = warpExp(ramp, latch(curvature, trigger));
+    env 	= eviMap(curve, 0, 1, latch((val + (target * init)), trigger), latch(target, trigger));
+    val 	= env;
+	init	= 0;
+	return  env, (ramp == 1);
+}
+// ^^ 4 latch() are still cheaper than 1 if() ?
 
 // like MSP [slide~], i.e. NOT exact destination
 // !! not needed anymore, Graham Wakefield put this into gen~ native as 'slide()'

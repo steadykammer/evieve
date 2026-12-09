@@ -1,0 +1,71 @@
+
+// slightly more accurate than 'expA()'
+// about 1.5 x faster than library exp()
+expApprox(x)
+{
+	x = 1 + (0.062500309 + (0.0019527233 + (0.0000408663 + (0.00000060184965 + 0.000000010856791*x)*x)*x)*x)*x;
+	x *= x; x *= x; x *= x;
+	return x*x;
+}
+
+// 1.7 to 2 x faster than library log2()
+log2Approx(x)
+{	// sorry
+	return (-0.2119568027628040757e-1 + (-0.38815224340108325886 + (-0.8900051141728954376 + (0.4001641794691007527
+			+ (0.79615191430677253059 + 0.10303694407435362078*x)*x)*x)*x)*x)
+				/ (0.298115002929551095e-2 + (0.1066700361116609290 + (0.6070463053447878628 + (0.8584931203106122717
+					+ (0.30170842595823793523 + 0.16863931436090069014e-1*x)*x)*x)*x)*x);
+}
+
+logApprox(x)
+{
+	return LN2 * log2Approx(x);
+}
+
+// mirror exponent, unlike evi_fastskew.genexpr or the various Max [scale] like objects
+// basically like [abl.dsp.expshaper~]
+// x must be clamped 0..1, warp = -1..1 around 0
+// (there must be a better way to do this)
+warpExp(x, warp)
+{
+    y = x;
+    if (warp != 0) {
+        wp = warp * 0.88; // mult down because approximations
+        wa = abs(wp);
+        ma = 1 / (1 - wa);
+        if (wp > 0) {
+            y = expApprox(logApprox(x) * ma);
+        }
+        else {
+            y = 1 - expApprox(logApprox(1 - x) * ma);
+        }
+    }
+    return y;
+}
+
+// basic linear scaling like linear part of [scale], for when only linear is needed
+// only about 1.15 x faster than using library scale(), but still worth it
+eviMap(valueIn, inLow, inHigh, outLow, outHigh)
+{
+    multiplier = (outLow - outHigh) / (inLow - inHigh);
+    return (valueIn - inLow) * multiplier + outLow;
+}
+
+// like 'wCurve()' in 'evi_smooth.genexpr', but with a 'better' true exponential curvature,
+// closer to the MSP [curve~] curve (but still not identical), but does
+// maintain exact destination ramp capability.
+eCurve(target, duration, curvature) // duration in samples, curvature -1..1
+{
+	History val(0), init(1);
+    trigger	= change(target);
+    ramp	= clamp(accum((1 / latch(duration, trigger)), trigger, resetmode="pre"), 0, 1);
+    curve   = warpExp(ramp, latch(curvature, trigger));
+    env 	= eviMap(curve, 0, 1, latch((val + (target * init)), trigger), latch(target, trigger));
+    val 	= env;
+	init	= 0;
+	return  env, (ramp == 1);
+}
+// ^^ 4 latch() are still cheaper than 1 if()
+
+out1, out2 = eCurve(in1, in2, in3);
+

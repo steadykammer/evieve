@@ -1,0 +1,83 @@
+{
+    "object": {
+        "name": "evi_swan_basic",
+        "child": "evi.swan.basic~",
+        "category": "evieve",
+        "digest": "Switch and Ramp implementation",
+        "description": "Miller Puckette's 'Switch and Ramp' de-clicking algorithm, in simplest linear form. See <o>evi_swan_options</o>.gendsp for a version with more options."
+    },
+    "constructor": {
+        "inlets": "input, sync"
+    },
+    "includes": [],
+    "inlets": [
+        {
+            "id": 1,
+            "name": "input",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "to de-click",
+            "digest": "Audio input requiring de-clicking"
+        },
+        {
+            "id": 2,
+            "name": "sync",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "Trigger",
+            "digest": "Sync input (e.g. phasor 0..1) to create sync signal for triggering the de-clicking algorithm"
+        }
+    ],
+    "outlets": [
+        {
+            "id": 1,
+            "name": "de-clicked",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "Output",
+            "digest": "Audio output as input but with de-clicking applied"
+        },
+        {
+            "id": 2,
+            "name": "ramp",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "",
+            "digest": "The linear ramp output on de-click, post amplitude correction"
+        }
+    ],
+    "attributes": [
+        {
+            "name": "time",
+            "type": "int",
+            "digest": "@min 1, @max samplerate*0.25",
+            "description": "De-clicking ramp time in samples",
+            "default": {
+                "type": "int",
+                "value": "240"
+            }
+        }
+    ],
+    "seealso": [
+        {
+            "name": "evi_swan_options",
+            "display": "evi_swan_options"
+        },
+        {
+            "name": "evi_phasor0",
+            "display": "evi_phasor0"
+        },
+        {
+            "name": "evi_ramp0",
+            "display": "evi_ramp0"
+        },
+        {
+            "name": "evi_randy",
+            "display": "evi_randy"
+        },
+        {
+            "name": "evi_zeroxcount",
+            "display": "evi_zeroxcount"
+        }
+    ]
+}

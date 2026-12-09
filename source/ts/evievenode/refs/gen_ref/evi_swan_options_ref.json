@@ -4,7 +4,7 @@
         "child": "evi.swan~",
         "category": "evieve",
         "digest": "Switch and Ramp implementation",
-        "description": "Miller Puckette's famous 'Switch and Ramp' de-clicking algorithm, implemented with various options for different use cases."
+        "description": "Miller Puckette's 'Switch and Ramp' de-clicking algorithm, implemented with various options for different use cases. See <o>evi_swan_basic</o>.gendsp for a simpler and cheaper version."
     },
     "constructor": {
         "inlets": "input, sync"
@@ -89,6 +89,10 @@
         }
     ],
     "seealso": [
+        {
+            "name": "evi_swan_basic",
+            "display": "evi_swan_basic"
+        },
         {
             "name": "evi_phasor0",
             "display": "evi_phasor0"
