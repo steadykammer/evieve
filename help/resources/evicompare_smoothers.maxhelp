@@ -3,8 +3,8 @@
         "fileversion": 1,
         "appversion": {
             "major": 9,
-            "minor": 3,
-            "revision": 0,
+            "minor": 2,
+            "revision": 2,
             "architecture": "x64",
             "modernui": 1
         },
@@ -12,7 +12,6 @@
         "rect": [ 29.0, 97.0, 1325.0, 857.0 ],
         "bglocked": 1,
         "gridonopen": 2,
-        "snaptopixelonopen": 1,
         "toolbarvisible": 0,
         "lefttoolbarpinned": 2,
         "toptoolbarpinned": 2,
@@ -79,8 +78,8 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 3,
-                            "revision": 0,
+                            "minor": 2,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -88,7 +87,6 @@
                         "rect": [ 0.0, 26.0, 1325.0, 831.0 ],
                         "bglocked": 1,
                         "gridonopen": 2,
-                        "snaptopixelonopen": 1,
                         "subpatcher_template": "sub",
                         "showontab": 1,
                         "boxes": [
@@ -580,15 +578,14 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 3,
-                                            "revision": 0,
+                                            "minor": 2,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "dsp.gen",
                                         "rect": [ 34.0, 100.0, 735.0, 579.0 ],
                                         "gridonopen": 2,
-                                        "snaptopixelonopen": 1,
                                         "subpatcher_template": "sub",
                                         "boxes": [
                                             {
@@ -938,8 +935,8 @@
                                     "id": "obj-29",
                                     "maxclass": "newobj",
                                     "numinlets": 2,
-                                    "numoutlets": 3,
-                                    "outlettype": [ "bang", "int", "bang" ],
+                                    "numoutlets": 1,
+                                    "outlettype": [ "bang" ],
                                     "patching_rect": [ 889.0, 404.0, 129.0, 22.0 ],
                                     "text": "metro 166 @active 1"
                                 }
@@ -2123,8 +2120,8 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 3,
-                            "revision": 0,
+                            "minor": 2,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -2132,7 +2129,6 @@
                         "rect": [ 0.0, 26.0, 1325.0, 831.0 ],
                         "bglocked": 1,
                         "gridonopen": 2,
-                        "snaptopixelonopen": 1,
                         "subpatcher_template": "sub",
                         "showontab": 1,
                         "boxes": [
@@ -2226,15 +2222,14 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 3,
-                                            "revision": 0,
+                                            "minor": 2,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 34.0, 100.0, 868.0, 579.0 ],
                                         "gridonopen": 2,
-                                        "snaptopixelonopen": 1,
                                         "subpatcher_template": "sub",
                                         "boxes": [
                                             {
@@ -2398,15 +2393,14 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 3,
-                                            "revision": 0,
+                                            "minor": 2,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 34.0, 100.0, 791.0, 500.0 ],
                                         "gridonopen": 2,
-                                        "snaptopixelonopen": 1,
                                         "subpatcher_template": "sub",
                                         "boxes": [
                                             {
@@ -2430,15 +2424,14 @@
                                                         "fileversion": 1,
                                                         "appversion": {
                                                             "major": 9,
-                                                            "minor": 3,
-                                                            "revision": 0,
+                                                            "minor": 2,
+                                                            "revision": 2,
                                                             "architecture": "x64",
                                                             "modernui": 1
                                                         },
                                                         "classnamespace": "box",
                                                         "rect": [ 34.0, 100.0, 381.0, 303.0 ],
                                                         "gridonopen": 2,
-                                                        "snaptopixelonopen": 1,
                                                         "subpatcher_template": "sub",
                                                         "boxes": [
                                                             {
@@ -2897,8 +2890,8 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 3,
-                            "revision": 0,
+                            "minor": 2,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -2906,7 +2899,6 @@
                         "rect": [ 0.0, 26.0, 1325.0, 831.0 ],
                         "bglocked": 1,
                         "gridonopen": 2,
-                        "snaptopixelonopen": 1,
                         "subpatcher_template": "sub",
                         "showontab": 1,
                         "boxes": [
@@ -4247,8 +4239,8 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 3,
-                            "revision": 0,
+                            "minor": 2,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -4256,7 +4248,6 @@
                         "rect": [ 29.0, 123.0, 1325.0, 831.0 ],
                         "bglocked": 1,
                         "gridonopen": 2,
-                        "snaptopixelonopen": 1,
                         "subpatcher_template": "sub",
                         "showontab": 1,
                         "boxes": [
@@ -4577,15 +4568,14 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 3,
-                                            "revision": 0,
+                                            "minor": 2,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "dsp.gen",
                                         "rect": [ 21.0, 85.0, 871.0, 848.0 ],
                                         "gridonopen": 2,
-                                        "snaptopixelonopen": 1,
                                         "lefttoolbarpinned": 2,
                                         "toptoolbarpinned": 2,
                                         "righttoolbarpinned": 2,
@@ -4739,15 +4729,14 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 3,
-                                            "revision": 0,
+                                            "minor": 2,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "box",
                                         "rect": [ 34.0, 100.0, 244.0, 384.0 ],
                                         "gridonopen": 2,
-                                        "snaptopixelonopen": 1,
                                         "subpatcher_template": "sub",
                                         "boxes": [
                                             {
@@ -4997,8 +4986,8 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 3,
-                                            "revision": 0,
+                                            "minor": 2,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -5095,8 +5084,8 @@
                                                         "fileversion": 1,
                                                         "appversion": {
                                                             "major": 9,
-                                                            "minor": 3,
-                                                            "revision": 0,
+                                                            "minor": 2,
+                                                            "revision": 2,
                                                             "architecture": "x64",
                                                             "modernui": 1
                                                         },
@@ -5327,8 +5316,8 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 3,
-                                            "revision": 0,
+                                            "minor": 2,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
@@ -5425,8 +5414,8 @@
                                                         "fileversion": 1,
                                                         "appversion": {
                                                             "major": 9,
-                                                            "minor": 3,
-                                                            "revision": 0,
+                                                            "minor": 2,
+                                                            "revision": 2,
                                                             "architecture": "x64",
                                                             "modernui": 1
                                                         },
@@ -5697,15 +5686,14 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 3,
-                                            "revision": 0,
+                                            "minor": 2,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "dsp.gen",
                                         "rect": [ 21.0, 85.0, 871.0, 848.0 ],
                                         "gridonopen": 2,
-                                        "snaptopixelonopen": 1,
                                         "lefttoolbarpinned": 2,
                                         "toptoolbarpinned": 2,
                                         "righttoolbarpinned": 2,
@@ -5844,15 +5832,14 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 3,
-                                            "revision": 0,
+                                            "minor": 2,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "dsp.gen",
                                         "rect": [ 21.0, 85.0, 871.0, 848.0 ],
                                         "gridonopen": 2,
-                                        "snaptopixelonopen": 1,
                                         "lefttoolbarpinned": 2,
                                         "toptoolbarpinned": 2,
                                         "righttoolbarpinned": 2,
@@ -6071,7 +6058,8 @@
                                                     "source": [ "obj-3", 3 ]
                                                 }
                                             }
-                                        ]
+                                        ],
+                                        "toolbaradditions": [ "evieve" ]
                                     },
                                     "patching_rect": [ 440.0, 182.0, 226.0, 22.0 ],
                                     "text": "gen~ @title basic_GenExpr_abstractions"
@@ -6296,15 +6284,14 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 3,
-                                            "revision": 0,
+                                            "minor": 2,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "dsp.gen",
                                         "rect": [ 21.0, 85.0, 871.0, 848.0 ],
                                         "gridonopen": 2,
-                                        "snaptopixelonopen": 1,
                                         "lefttoolbarpinned": 2,
                                         "toptoolbarpinned": 2,
                                         "righttoolbarpinned": 2,
@@ -6312,6 +6299,20 @@
                                         "toolbars_unpinned_last_save": 7,
                                         "subpatcher_template": "sub",
                                         "boxes": [
+                                            {
+                                                "box": {
+                                                    "bubble": 1,
+                                                    "bubbleside": 0,
+                                                    "id": "obj-14",
+                                                    "linecount": 2,
+                                                    "maxclass": "comment",
+                                                    "numinlets": 1,
+                                                    "numoutlets": 0,
+                                                    "patching_rect": [ 351.0, 790.0, 88.0, 52.0 ],
+                                                    "text": "5, eCurve not used here",
+                                                    "textjustification": 1
+                                                }
+                                            },
                                             {
                                                 "box": {
                                                     "id": "obj-12",
@@ -6507,7 +6508,8 @@
                                                     "source": [ "obj-3", 3 ]
                                                 }
                                             }
-                                        ]
+                                        ],
+                                        "toolbaradditions": [ "evieve" ]
                                     },
                                     "patching_rect": [ 275.0, 260.0, 555.0, 22.0 ],
                                     "text": "gen~ @title basic_GenExpr_functions"
@@ -7403,8 +7405,8 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 3,
-                            "revision": 0,
+                            "minor": 2,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -7412,7 +7414,6 @@
                         "rect": [ 0.0, 26.0, 1325.0, 831.0 ],
                         "bglocked": 1,
                         "gridonopen": 2,
-                        "snaptopixelonopen": 1,
                         "subpatcher_template": "sub",
                         "showontab": 1,
                         "boxes": [
@@ -8175,15 +8176,14 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 3,
-                                            "revision": 0,
+                                            "minor": 2,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "dsp.gen",
                                         "rect": [ 34.0, 100.0, 1005.0, 579.0 ],
                                         "gridonopen": 2,
-                                        "snaptopixelonopen": 1,
                                         "subpatcher_template": "sub",
                                         "boxes": [
                                             {
@@ -8752,15 +8752,14 @@
                                         "fileversion": 1,
                                         "appversion": {
                                             "major": 9,
-                                            "minor": 3,
-                                            "revision": 0,
+                                            "minor": 2,
+                                            "revision": 2,
                                             "architecture": "x64",
                                             "modernui": 1
                                         },
                                         "classnamespace": "dsp.gen",
                                         "rect": [ 34.0, 100.0, 959.0, 579.0 ],
                                         "gridonopen": 2,
-                                        "snaptopixelonopen": 1,
                                         "subpatcher_template": "sub",
                                         "boxes": [
                                             {
@@ -9839,8 +9838,8 @@
                         "fileversion": 1,
                         "appversion": {
                             "major": 9,
-                            "minor": 3,
-                            "revision": 0,
+                            "minor": 2,
+                            "revision": 2,
                             "architecture": "x64",
                             "modernui": 1
                         },
@@ -9848,7 +9847,6 @@
                         "rect": [ 0.0, 26.0, 1325.0, 831.0 ],
                         "bglocked": 1,
                         "gridonopen": 2,
-                        "snaptopixelonopen": 1,
                         "subpatcher_template": "sub",
                         "showontab": 1,
                         "boxes": [

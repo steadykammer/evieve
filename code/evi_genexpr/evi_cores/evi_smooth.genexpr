@@ -33,7 +33,7 @@ stepsmooth(x, y, a)	// in x, in y, interp 0..1
 }
 
 // like Faust [smooth], like evieve 'expsmooth()' without 'tauA()' time compensation
-// not useful in most circumstances, this innaccurate solution (setting the pole) seems to be what most people do in gen~
+// not useful in most circumstances, this innaccurate solution (setting the pole) seems to be what most people do in gen~ :-(
 polesmooth(x, s)	// x = value			// s = smoothing amount as pole range, e.g. 0.999
 {
 	History y0(0);

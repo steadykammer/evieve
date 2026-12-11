@@ -1,0 +1,135 @@
+{
+    "object": {
+        "name": "evi_wavewind",
+        "child": "",
+        "category": "evieve",
+        "digest": "Classic Max windowed clickless audio buffer~ playback device",
+        "description": "Classic Max windowed clickless stereo audio buffer~ playback. Can be used on it's own in gen~, but works best with the evieve 'evi_wavewindows_LUT.wav' for windowing to be of most use. The <o>evi.wavewind.wrap~</o> abstraction is the best example of using <o>evi_wavewind</o>.gendsp."
+    },
+    "constructor": {
+        "inlets": "sample, loop, loop"
+    },
+    "includes": [],
+    "inlets": [
+        {
+            "id": 1,
+            "name": "sample",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "Playback Increment",
+            "digest": "'1' = play forwards at normal speed, like the groove~ increment, but here refers explicitly to the current loop."
+        },
+        {
+            "id": 2,
+            "name": "loop",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "Start ms",
+            "digest": "Loop start time in ms"
+        },
+        {
+            "id": 3,
+            "name": "loop",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "End ms",
+            "digest": "Loop end time in ms"
+        }
+    ],
+    "outlets": [
+        {
+            "id": 1,
+            "name": "left",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "",
+            "digest": "Left audio output"
+        },
+        {
+            "id": 2,
+            "name": "right",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "",
+            "digest": "Right audio output"
+        },
+        {
+            "id": 3,
+            "name": "output",
+            "type": "float",
+            "optional": 1,
+            "digestauto": "depends on 'sigout' attribute\\, default: Loop phase 0..1",
+            "digest": "'sigout' attribute chooses 3rd outlet as one of: global phase, global sync, window index, window, global switch osc"
+        }
+    ],
+    "attributes": [
+        {
+            "name": "audiobuffersamplerate",
+            "type": "int",
+            "digest": "audio file samplerate",
+            "description": "Requires the samplerate of the audio file loaded into the currently referenced buffer~ object in order to correctly map mstosamps conversion for the embedded gen~ [wave] object.",
+            "default": {
+                "type": "float",
+                "value": null
+            }
+        },
+        {
+            "name": "sigout",
+            "type": "int",
+            "digest": "Select 0, 1, 2, 3, 4, 5",
+            "description": "This attribute chooses 3rd outlet as one of: global phase, global sync, window index, window, global switch osc.",
+            "default": {
+                "type": "float",
+                "value": "1",
+                "min": 0,
+                "max": 5
+            }
+        },
+        {
+            "name": "swanramp",
+            "type": "float",
+            "digest": "Time in ms",
+            "description": "The ramp time in ms for the 'switch and ramp' algorithm which is used to window the audio when loop sizes are greater than about 1 second in length (if evieve window LUT is used).",
+            "default": {
+                "type": "float",
+                "value": "5.",
+                "min": 0,
+                "max": 1000
+            }
+        },
+        {
+            "name": "syncupdate",
+            "type": "int",
+            "digest": "Flag 0/1",
+            "description": "Like the 'syncupdate' attribute of MSP [phasor~], 'off' will result in pitch artifacts as loop size changes, 'on' (the default) only switches playback on internal phasor boundaries.",
+            "default": {
+                "type": "float",
+                "value": "1",
+                "min": 0,
+                "max": 1
+            }
+        },
+        {
+            "name": "windowrate",
+            "type": "float",
+            "digest": "Multiplier",
+            "description": "The [rate] multiplier of the base [phasor] used to clicklessly window and sync loop size changes to the global phasor. This should really remain at '1' or '2'.",
+            "default": {
+                "type": "float",
+                "value": "2.",
+                "min": 0.125,
+                "max": 8
+            }
+        }
+    ],
+    "seealso": [
+        {
+            "name": "evi_phasor0",
+            "display": "evi_phasor0"
+        },
+        {
+            "name": "evi_swan_basic",
+            "display": "evi_swan_basic"
+        }
+    ]
+}

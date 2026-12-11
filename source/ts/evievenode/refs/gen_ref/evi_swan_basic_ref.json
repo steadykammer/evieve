@@ -78,6 +78,10 @@
         {
             "name": "evi_zeroxcount",
             "display": "evi_zeroxcount"
+        },
+        {
+            "name": "evi_wavewind",
+            "display": "evi_wavewind"
         }
     ]
 }

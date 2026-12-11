@@ -6,7 +6,7 @@
 	"authors" : [  ],
 	"description" : "A library of GenExpr audio code with a particular focus on TPT linear and nonlinear filtering, Adaa antialiased saturation, and signal smoothing.",
 	"tags" : [ "audio", "msp", "gen", "gen~", "Gen", "GenExpr", "genexpr" ],
-	"package_icon" : "icon_toolbar.png",
+	"package_icon" : "evieve_toolbar.svg",
 	"website" : "http://www.steadykammer.net",
 	"extends" : "",
 	"extensible" : 0,

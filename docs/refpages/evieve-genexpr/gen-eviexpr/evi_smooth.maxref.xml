@@ -31,7 +31,7 @@
     </entry>
     <entry name="polesmooth ( )">
       <description>
-        A simple onepole smoother. Like Faust smooth(), like 'expsmooth()' without the time compensation <br />
+        A simple onepole smoother. Like Faust [smooth], like evieve 'expsmooth()' without 'tauA()' time compensation. Not useful in most circumstances, this innaccurate solution (setting the pole) seems to be what most people do in gen~ :-( <br />
         <br />
         <b>In 1</b>: type=<i>input</i>: x, <i>Value to smooth</i> <br />
         <b>In 2</b>: type=<i>input</i>: s, <i>Pole range, e.g. 0.999 (must be &lt; 1)</i> <br />
@@ -580,7 +580,7 @@
     </entry>
     <entry name="eCurve ( )">
       <description>
-        Like 'wCurve()', but with a 'better' true exponential curvature, closer to the MSP [curve~] curve (and 'eviCurve()') but still not identical. Exact destination ramp. Also available as the [evi_ecurve] .gendsp abstraction. <br />
+        Like 'wCurve()' (in this file), but with a 'better' true exponential curvature, closer to the MSP [curve~] curve (and 'eviCurve()') but still not identical. Exact destination ramp. Also available as the [evi_ecurve].gendsp abstraction. <br />
         <br />
         <b>In 1</b>: type=<i>input</i>: target, <i>Destination value</i> <br />
         <b>In 2</b>: type=<i>input</i>: duration, <i>Ramp time in SAMPLES</i> <br />

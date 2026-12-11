@@ -38,7 +38,7 @@
         },
         {
             "document": true,
-            "digest": "A simple onepole smoother. Like Faust smooth(), like 'expsmooth()' without the time compensation",
+            "digest": "A simple onepole smoother. Like Faust [smooth], like evieve 'expsmooth()' without 'tauA()' time compensation. Not useful in most circumstances, this innaccurate solution (setting the pole) seems to be what most people do in gen~ :-(",
             "name": "polesmooth",
             "inputs": [
                 {
@@ -2048,7 +2048,7 @@
         },
         {
             "document": true,
-            "digest": "Like 'wCurve()', but with a 'better' true exponential curvature, closer to the MSP [curve~] curve (and 'eviCurve()') but still not identical. Exact destination ramp. Also available as the [evi_ecurve] .gendsp abstraction.",
+            "digest": "Like 'wCurve()' (in this file), but with a 'better' true exponential curvature, closer to the MSP [curve~] curve (and 'eviCurve()') but still not identical. Exact destination ramp. Also available as the [evi_ecurve].gendsp abstraction.",
             "name": "eCurve",
             "inputs": [
                 {
